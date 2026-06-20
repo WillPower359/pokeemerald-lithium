@@ -1,0 +1,48 @@
+{
+  "id": "MAP_CERULEAN_DEPTHS_DIVE",
+  "name": "CeruleanDepthsDive",
+  "layout": "LAYOUT_CERULEAN_DEPTHS_DIVE",
+  "music": "MUS_UNDERWATER",
+  "region_map_section": "MAPSEC_CERULEAN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_UNDERWATER_BUBBLES",
+  "map_type": "MAP_TYPE_UNDERWATER",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_CERULEAN_CAVE2",
+      "offset": 0,
+      "direction": "emerge"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CAVE_DEPTHS",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 11,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CAVE_DEPTHS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CAVE_DEPTHS",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

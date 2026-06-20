@@ -8,6 +8,66 @@ Route121_EventScript_Woman::
 Route121_EventScript_MtPyrePierSign::
 	msgbox Route121_Text_MtPyrePierSign, MSGBOX_SIGN
 	end
+	
+Route121_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route121_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 17, PalletTown_Mayor				//new
+call Route121_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route121_EventScript_Resetcall:
+cleartrainerflag 0x12c   //Vanessa
+cleartrainerflag 0xfe   //Walter 1
+cleartrainerflag 0x6b   //Tammy
+cleartrainerflag 0x11e   //Kate and Joy
+cleartrainerflag 0x7f   //Jessica 1
+cleartrainerflag 0x2fc   //Cale
+cleartrainerflag 0x2fd   //Myles
+cleartrainerflag 0x2fe   //Pat
+cleartrainerflag 0xb   //Marcel
+cleartrainerflag 0x2ff   //Cristin 1
+return
+
+
+
+Route121_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x12c   //Vanessa
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0xfe   //Walter 1
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x6b   //Tammy
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x11e   //Kate and Joy
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x7f   //Jessica 1
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x2fc   //Cale
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x2fd   //Myles
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x2fe   //Pat
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0xb   //Marcel
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x2ff   //Cristin 1
+   call_if FALSE, RouteMod_EventScript_Increment 
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 5
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route121_EventScript_SafariZoneSign::
 	msgbox Route121_Text_SafariZoneSign, MSGBOX_SIGN
@@ -80,6 +140,7 @@ Route121_EventScript_Walter::
 
 Route121_EventScript_RegisterWalter::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route121_Text_WalterRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_WALTER_1
@@ -116,6 +177,7 @@ Route121_EventScript_Jessica::
 
 Route121_EventScript_RegisterJessica::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route121_Text_JessicaRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_JESSICA_1
@@ -157,6 +219,7 @@ Route121_EventScript_Cristin::
 
 Route121_EventScript_RegisterCristin::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route121_Text_CristinRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_CRISTIN_1

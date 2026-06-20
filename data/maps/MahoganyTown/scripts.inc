@@ -1,0 +1,27 @@
+MahoganyTown_MapScripts::
+	.byte 0
+
+EventScriptTownspeople_MahoganyBlackthorn::		
+lock
+faceplayer
+checkflag FLAG_DOMESTIC_MAHOGANY
+goto_if TRUE, PostOffice_Eventscripts_RecieveDomesticMahogany
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomJohto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomJohto
+checkflag FLAG_DOMESTIC_CARRYINGJOHTO
+goto_if TRUE, EventScriptTownspeople_MahoganyTravel
+msgbox Townspeople_Text_BlackthornMail, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setflag FLAG_DOMESTIC_BLACKTHORN
+setflag FLAG_DOMESTIC_CARRYINGJOHTO
+release
+end
+
+PostOffice_Eventscripts_RecieveDomesticMahogany:
+clearflag FLAG_DOMESTIC_MAHOGANY
+clearflag FLAG_DOMESTIC_CARRYINGJOHTO
+goto PostOffice_Eventscripts_RecieveDomestic
+
+
+

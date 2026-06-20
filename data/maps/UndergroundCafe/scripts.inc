@@ -1,0 +1,28 @@
+UndergroundCafe_MapScripts::
+	.byte 0
+	
+EventScriptTownspeople_UCPallet::		
+lock
+faceplayer
+checkflag FLAG_DOMESTIC_UNDERGROUNDCITY
+goto_if TRUE, PostOffice_Eventscripts_RecieveDomesticUC
+goto_if_eq VAR_TEMP_6, 0, EventScriptTownspeople_CinnabarCombustion
+goto_if_eq VAR_TEMP_6, 1, EventScriptTownspeople_CinnabarCombustion2
+goto_if_eq VAR_TEMP_6, 2, EventScriptTownspeople_CinnabarCombustion3
+checkflag FLAG_DOMESTIC_CARRYINGKANTO
+goto_if TRUE, EventScriptTownspeople_CinnabarFD
+msgbox Townspeople_Text_PalletMail, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setflag FLAG_DOMESTIC_PALLETTOWN
+setflag FLAG_DOMESTIC_CARRYINGKANTO
+release
+end
+
+
+PostOffice_Eventscripts_RecieveDomesticUC:
+clearflag FLAG_DOMESTIC_UNDERGROUNDCITY
+clearflag FLAG_DOMESTIC_CARRYINGKANTO
+goto PostOffice_Eventscripts_RecieveDomestic
+
+

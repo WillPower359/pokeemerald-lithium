@@ -261,6 +261,19 @@ static void PlayerPartnerHandleDrawTrainerPic(u32 battler)
 
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
+//spectator mode hook
+// NEW: Treat player-left as real player during AI-vs-AI
+if (IsAiVsAiBattle() && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
+{
+    trainerPicId = gSaveBlock2Ptr->playerGender + TRAINER_BACK_PIC_BRENDAN;
+    xPos = 80;
+    yPos = (8 - gTrainerBacksprites[trainerPicId].coordinates.size) * 4 + 80;
+    isFrontPic = FALSE;
+
+    BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1);
+    return;
+}
+//spectator mode hook
     if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
         trainerPicId = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
@@ -392,6 +405,15 @@ static void PlayerPartnerHandleIntroTrainerBallThrow(u32 battler)
 {
     const u16 *trainerPal;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
+
+//spectator mode hook
+if (IsAiVsAiBattle() && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
+{
+    trainerPal = gTrainerBacksprites[gSaveBlock2Ptr->playerGender + TRAINER_BACK_PIC_BRENDAN].palette.data;
+    BtlController_HandleIntroTrainerBallThrow(battler, 0xD6F9, trainerPal, 24, Controller_PlayerPartnerShowIntroHealthbox);
+    return;
+}
+//SPECTATOR MODE HOOK
 
     if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
         trainerPal = gTrainerBacksprites[gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic].palette.data;

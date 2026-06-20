@@ -1,17 +1,17 @@
-const u8 gGiftRibbonDescriptionPart1_2003RegionalTourney[] = _("2003 REGIONAL TOURNEY");
-const u8 gGiftRibbonDescriptionPart2_Champion[] = _("CHAMPION RIBBON");
-const u8 gGiftRibbonDescriptionPart1_2003NationalTourney[] = _("2003 NATIONAL TOURNEY");
-const u8 gGiftRibbonDescriptionPart1_2003GlobalCup[] = _("2003 GLOBAL CUP");
-const u8 gGiftRibbonDescriptionPart2_RunnerUp[] = _("Runner-up RIBBON");
-const u8 gGiftRibbonDescriptionPart2_Semifinalist[] = _("Semifinalist RIBBON");
-const u8 gGiftRibbonDescriptionPart1_2004RegionalTourney[] = _("2004 REGIONAL TOURNEY");
-const u8 gGiftRibbonDescriptionPart1_2004NationalTourney[] = _("2004 NATIONAL TOURNEY");
-const u8 gGiftRibbonDescriptionPart1_2004GlobalCup[] = _("2004 GLOBAL CUP");
-const u8 gGiftRibbonDescriptionPart1_2005RegionalTourney[] = _("2005 REGIONAL TOURNEY");
-const u8 gGiftRibbonDescriptionPart1_2005NationalTourney[] = _("2005 NATIONAL TOURNEY");
-const u8 gGiftRibbonDescriptionPart1_2005GlobalCup[] = _("2005 GLOBAL CUP");
-const u8 gGiftRibbonDescriptionPart1_PokemonBattleCup[] = _("POKéMON BATTLE CUP");
-const u8 gGiftRibbonDescriptionPart2_Participation[] = _("Participation RIBBON");
+const u8 gGiftRibbonDescriptionPart1_2003RegionalTourney[] = _("Ascended");     //ascension: setvar VAR_0x8000, 25 @ MARINE_RIBBON
+const u8 gGiftRibbonDescriptionPart2_Champion[] = _("Born again Legend");     //ascension: setvar VAR_0x8000, 25 @ MARINE_RIBBON
+const u8 gGiftRibbonDescriptionPart1_2003NationalTourney[] = _("Class: Guardian");      //class: Defender setvar VAR_0x8000, 26  @ LAND_RIBBON
+const u8 gGiftRibbonDescriptionPart1_2003GlobalCup[] = _("Stands in harms way");  //class: Defender setvar VAR_0x8000, 26  @ LAND_RIBBON
+const u8 gGiftRibbonDescriptionPart2_RunnerUp[] = _("Class: Hunter");  //class: Tactician setvar VAR_0x8000, 27  @ SKY_RIBBON
+const u8 gGiftRibbonDescriptionPart2_Semifinalist[] = _("Independent and resourceful");  //class: Tactician setvar VAR_0x8000, 27  @ SKY_RIBBON
+const u8 gGiftRibbonDescriptionPart1_2004RegionalTourney[] = _("Class: Hero");   //class: Champion/Hero setvar VAR_0x8000, 28  @ COUNTRY_RIBBON
+const u8 gGiftRibbonDescriptionPart1_2004NationalTourney[] = _("Fierce and reckless");  //class: Champion/Hero setvar VAR_0x8000, 28  @ COUNTRY_RIBBON
+const u8 gGiftRibbonDescriptionPart1_2004GlobalCup[] = _("Class: Dancer");    //class: Dancer setvar VAR_0x8000, 29  @ NATIONAL_RIBBON 
+const u8 gGiftRibbonDescriptionPart1_2005RegionalTourney[] = _("Deft and deadly");   //class: Dancer setvar VAR_0x8000, 29  @ NATIONAL_RIBBON
+const u8 gGiftRibbonDescriptionPart1_2005NationalTourney[] = _("Class: Enforcer");    //class: Enforcer setvar VAR_0x8000, 30  @EARTH_RIBBON
+const u8 gGiftRibbonDescriptionPart1_2005GlobalCup[] = _("Turns the tide");    //class: Enforcer setvar VAR_0x8000, 30  @EARTH_RIBBON
+const u8 gGiftRibbonDescriptionPart1_PokemonBattleCup[] = _("Class: Warlock");   //class: Warlock setvar VAR_0x8000, 31  @WORLD_RIBBON
+const u8 gGiftRibbonDescriptionPart2_Participation[] = _("Consumed with power");  //class: Warlock setvar VAR_0x8000, 31  @WORLD_RIBBON
 const u8 gGiftRibbonDescriptionPart1_PokemonLeague[] = _("POKéMON LEAGUE");
 const u8 gGiftRibbonDescriptionPart1_AdvanceCup[] = _("ADVANCE CUP");
 const u8 gGiftRibbonDescriptionPart1_PokemonTournament[] = _("POKéMON Tournament");
@@ -48,13 +48,13 @@ const u8 gGiftRibbonDescriptionPart2_LoveForPokemon[] = _("love for POKéMON.");
 
 const u8 *const gGiftRibbonDescriptionPointers[MAX_GIFT_RIBBON][2] =
 {
-    {gGiftRibbonDescriptionPart1_2003RegionalTourney,   gGiftRibbonDescriptionPart2_Champion},
-    {gGiftRibbonDescriptionPart1_2003NationalTourney,   gGiftRibbonDescriptionPart2_Champion},
-    {gGiftRibbonDescriptionPart1_2003GlobalCup,         gGiftRibbonDescriptionPart2_Champion},
-    {gGiftRibbonDescriptionPart1_2003RegionalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
-    {gGiftRibbonDescriptionPart1_2003NationalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
-    {gGiftRibbonDescriptionPart1_2003GlobalCup,         gGiftRibbonDescriptionPart2_RunnerUp},
-    {gGiftRibbonDescriptionPart1_2003RegionalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2003RegionalTourney,   gGiftRibbonDescriptionPart2_Champion},  //ascension: setvar VAR_0x8000, 25  @ MARINE_RIBBON 
+    {gGiftRibbonDescriptionPart1_2003NationalTourney,   gGiftRibbonDescriptionPart1_2003GlobalCup}, //class: Defender setvar VAR_0x8000, 26  @ LAND_RIBBON 
+    {gGiftRibbonDescriptionPart2_RunnerUp,         gGiftRibbonDescriptionPart2_Semifinalist}, //class: Tactician setvar VAR_0x8000, 27  @ SKY_RIBBON 
+    {gGiftRibbonDescriptionPart1_2004RegionalTourney,   gGiftRibbonDescriptionPart1_2004NationalTourney}, //class: Champion/Hero setvar VAR_0x8000, 28  @ COUNTRY_RIBBON 
+    {gGiftRibbonDescriptionPart1_2004GlobalCup,   gGiftRibbonDescriptionPart1_2005RegionalTourney}, //class: Dancer setvar VAR_0x8000, 29  @ NATIONAL_RIBBON 
+    {gGiftRibbonDescriptionPart1_2005NationalTourney,         gGiftRibbonDescriptionPart1_2005GlobalCup}, //class: Enforcer setvar VAR_0x8000, 30  @EARTH_RIBBON 
+    {gGiftRibbonDescriptionPart1_PokemonBattleCup,   gGiftRibbonDescriptionPart2_Participation}, //class: Warlock setvar VAR_0x8000, 31  @WORLD_RIBBON 
     {gGiftRibbonDescriptionPart1_2003NationalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
     {gGiftRibbonDescriptionPart1_2003GlobalCup,         gGiftRibbonDescriptionPart2_Semifinalist},
     {gGiftRibbonDescriptionPart1_2004RegionalTourney,   gGiftRibbonDescriptionPart2_Champion},

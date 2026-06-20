@@ -22,6 +22,10 @@ static void CoordEventWeather_Shade(void);
 static void CoordEventWeather_Drought(void);
 static void CoordEventWeather_Route119Cycle(void);
 static void CoordEventWeather_Route123Cycle(void);
+//hail & windy hook
+static void CoordEventWeather_Hail(void);
+static void CoordEventWeather_StrongWinds(void);
+//hail & windy hook
 
 static const struct CoordEventWeather sCoordEventWeatherFuncs[] =
 {
@@ -38,6 +42,10 @@ static const struct CoordEventWeather sCoordEventWeatherFuncs[] =
     { COORD_EVENT_WEATHER_DROUGHT,           CoordEventWeather_Drought },
     { COORD_EVENT_WEATHER_ROUTE119_CYCLE,    CoordEventWeather_Route119Cycle },
     { COORD_EVENT_WEATHER_ROUTE123_CYCLE,    CoordEventWeather_Route123Cycle },
+//hail & windy hook
+	{ COORD_EVENT_WEATHER_HAIL,             CoordEventWeather_Hail },
+    { COORD_EVENT_WEATHER_STRONG_WINDS,     CoordEventWeather_StrongWinds },
+//hail & windy hook
 };
 
 static void CoordEventWeather_Clouds(void)
@@ -104,6 +112,18 @@ static void CoordEventWeather_Route123Cycle(void)
 {
     SetWeather(WEATHER_ROUTE123_CYCLE);
 }
+
+//hail & windy hook
+static void CoordEventWeather_Hail(void)
+{
+    SetWeather(WEATHER_HAIL);
+}
+
+static void CoordEventWeather_StrongWinds(void)
+{
+    SetWeather(WEATHER_STRONG_WINDS);
+}
+//hail & windy hook
 
 void DoCoordEventWeather(u8 coordEventWeather)
 {

@@ -21,6 +21,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
+
 static void FieldCallback_SweetScent(void);
 static void TrySweetScentEncounter(u8 taskId);
 static void FailSweetScentEncounter(u8 taskId);
@@ -121,5 +122,22 @@ static void FailSweetScentEncounter(u8 taskId)
     }
 }
 
+//follower Field move hooks
+//sweet scent follower hook
+void FieldMoveSweetScent(void)
+{
+    // Use the active party slot (wraps if >5)
+    gFieldEffectArguments[0] = GetCursorSelectionMonId() % PARTY_SIZE;
+
+    // Or, if you ever want strictly the lead:
+    // gFieldEffectArguments[0] = 0;
+
+    FieldEffectStart(FLDEFF_SWEET_SCENT);
+}
+
+
+
+//fly special hook
+//sweet scent follower hook
 #undef tPalBuffer1
 #undef tPalBuffer2

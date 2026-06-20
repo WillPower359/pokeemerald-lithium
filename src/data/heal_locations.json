@@ -131,6 +131,156 @@
       "map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
       "x": 3,
       "y": 52
+    },
+    {
+      "id": "HEAL_LOCATION_CERULEAN_LAKE",
+      "map": "MAP_CERULEAN_LAKE",
+      "x": 25,
+      "y": 28
+    },
+    {
+      "id": "HEAL_LOCATION_PALLET_TOWN",
+      "map": "MAP_PALLET_TOWN",
+      "x": 6,
+      "y": 9
+    },
+    {
+      "id": "HEAL_LOCATION_PEWTER_CITY",
+      "map": "MAP_PEWTER_CITY",
+      "x": 30,
+      "y": 22
+    },
+    {
+      "id": "HEAL_LOCATION_ROUTE25",
+      "map": "MAP_ROUTE25",
+      "x": 47,
+      "y": 15
+    },
+    {
+      "id": "HEAL_LOCATION_ROUTE3",
+      "map": "MAP_ROUTE3",
+      "x": 76,
+      "y": 7
+    },
+    {
+      "id": "HEAL_LOCATION_VIRDIAN_CITY",
+      "map": "MAP_VIRDIAN_CITY",
+      "x": 31,
+      "y": 29
+    },
+    {
+      "id": "HEAL_LOCATION_ROUTE10",
+      "map": "MAP_ROUTE10",
+      "x": 15,
+      "y": 36
+    },
+    {
+      "id": "HEAL_LOCATION_VERMILION_CITY",
+      "map": "MAP_VERMILION_CITY",
+      "x": 23,
+      "y": 31
+    },
+    {
+      "id": "HEAL_LOCATION_CELADON_CITY",
+      "map": "MAP_CELADON_CITY",
+      "x": 10,
+      "y": 16
+    },
+    {
+      "id": "HEAL_LOCATION_LAVENDER_TOWN",
+      "map": "MAP_LAVENDER_TOWN",
+      "x": 8,
+      "y": 13
+    },
+    {
+      "id": "HEAL_LOCATION_SAFFRON_CITY",
+      "map": "MAP_SAFFRON_CITY",
+      "x": 13,
+      "y": 24
+    },
+    {
+      "id": "HEAL_LOCATION_CINNABAR_ISLAND",
+      "map": "MAP_CINNABAR_ISLAND",
+      "x": 30,
+      "y": 43
+    },
+    {
+      "id": "HEAL_LOCATION_FUCHSIA_CITY",
+      "map": "MAP_FUCHSIA_CITY",
+      "x": 23,
+      "y": 27
+    },
+    {
+      "id": "HEAL_LOCATION_CIANWOOD_CITY",
+      "map": "MAP_CIANWOOD_CITY",
+      "x": 16,
+      "y": 40
+    },
+    {
+      "id": "HEAL_LOCATION_ECRUTEAK_CITY",
+      "map": "MAP_ECRUTEAK_CITY",
+      "x": 26,
+      "y": 49
+    },
+    {
+      "id": "HEAL_LOCATION_MAHOGANY_TOWN",
+      "map": "MAP_MAHOGANY_TOWN",
+      "x": 21,
+      "y": 25
+    },
+    {
+      "id": "HEAL_LOCATION_OLIVINE_CITY",
+      "map": "MAP_OLIVINE_CITY",
+      "x": 25,
+      "y": 30
+    },
+    {
+      "id": "HEAL_LOCATION_AZALEA_TOWN",
+      "map": "MAP_AZALEA_TOWN",
+      "x": 13,
+      "y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_BLACKTHORN_CITY",
+      "map": "MAP_BLACKTHORN_CITY",
+      "x": 24,
+      "y": 30
+    },
+    {
+      "id": "HEAL_LOCATION_CHERRYGROVE_CITY",
+      "map": "MAP_CHERRYGROVE_CITY",
+      "x": 29,
+      "y": 6
+    },
+    {
+      "id": "HEAL_LOCATION_GOLDENROD_CITY",
+      "map": "MAP_GOLDENROD_CITY",
+      "x": 21,
+      "y": 39
+    },
+    {
+      "id": "HEAL_LOCATION_KOBE",
+      "map": "MAP_KOBE",
+      "x": 30,
+      "y": 11
+    },
+    {
+      "id": "HEAL_LOCATION_NEW_BARK_TOWN",
+      "map": "MAP_NEW_BARK_TOWN",
+      "x": 15,
+      "y": 8
+    },
+    {
+      "id": "HEAL_LOCATION_VIOLET_CITY",
+      "map": "MAP_VIOLET_CITY",
+      "x": 23,
+      "y": 34
+    },
+    {
+      "id": "HEAL_LOCATION_ROUTE32",
+      "map": "MAP_ROUTE32",
+      "x": 17,
+      "y": 76
     }
   ]
 }

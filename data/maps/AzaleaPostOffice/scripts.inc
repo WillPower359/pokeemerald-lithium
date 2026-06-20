@@ -1,0 +1,189 @@
+AzaleaPostOffice_MapScripts::
+	.byte 0
+
+//Azalea
+Azalea_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Azalea_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Azalea_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_AZALEA
+	goto_if TRUE, Azalea_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Azalea_Eventscripts_International
+		
+Azalea_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_AZALEA
+	clearflag FLAG_DOMESTIC_CARRYINGJOHTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Azalea_Eventscripts_International
+	
+Azalea_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_AZALEA
+goto_if TRUE, PostOffice_Eventscripts_PreAzalea
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreAzalea:
+clearflag FLAG_INTERNATIONAL_AZALEA
+goto PostOffice_Eventscripts_Postman
+
+//Goldenrod
+Goldenrod_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Goldenrod_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Goldenrod_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_GOLDENROD
+	goto_if TRUE, Goldenrod_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Goldenrod_Eventscripts_International
+		
+Goldenrod_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_GOLDENROD
+	clearflag FLAG_DOMESTIC_CARRYINGJOHTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Goldenrod_Eventscripts_International
+	
+Goldenrod_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_GOLDENROD
+goto_if TRUE, PostOffice_Eventscripts_PreGoldenrod
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreGoldenrod:
+clearflag FLAG_INTERNATIONAL_GOLDENROD
+goto PostOffice_Eventscripts_Postman
+
+//Ecruteak
+Ecruteak_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Ecruteak_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Ecruteak_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_ECRUTEAK
+	goto_if TRUE, Ecruteak_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Ecruteak_Eventscripts_International
+		
+Ecruteak_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_ECRUTEAK
+	clearflag FLAG_DOMESTIC_CARRYINGJOHTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Ecruteak_Eventscripts_International
+	
+Ecruteak_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_ECRUTEAK
+goto_if TRUE, PostOffice_Eventscripts_PreEcruteak
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreEcruteak:
+clearflag FLAG_INTERNATIONAL_ECRUTEAK
+goto PostOffice_Eventscripts_Postman
+
+//Olivine
+Olivine_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Olivine_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Olivine_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_OLIVINE
+	goto_if TRUE, Olivine_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Olivine_Eventscripts_International
+		
+Olivine_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_OLIVINE
+	clearflag FLAG_DOMESTIC_CARRYINGJOHTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Olivine_Eventscripts_International
+	
+Olivine_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_OLIVINE
+goto_if TRUE, PostOffice_Eventscripts_PreOlivine
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreOlivine:
+clearflag FLAG_INTERNATIONAL_OLIVINE
+goto PostOffice_Eventscripts_Postman
+
+//Blackthorn
+Blackthorn_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Blackthorn_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Blackthorn_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_BLACKTHORN
+	goto_if TRUE, Blackthorn_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Blackthorn_Eventscripts_International
+		
+Blackthorn_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_BLACKTHORN
+	clearflag FLAG_DOMESTIC_CARRYINGJOHTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Blackthorn_Eventscripts_International
+	
+Blackthorn_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_BLACKTHORN
+goto_if TRUE, PostOffice_Eventscripts_PreBlackthorn
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreBlackthorn:
+clearflag FLAG_INTERNATIONAL_BLACKTHORN
+goto PostOffice_Eventscripts_Postman
+
+

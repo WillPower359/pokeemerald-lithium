@@ -50,6 +50,7 @@ Route125_EventScript_Ernest::
 
 Route125_EventScript_RegisterErnest::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route125_Text_ErnestRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_ERNEST_1
@@ -80,4 +81,58 @@ Route125_EventScript_Auron::
 	trainerbattle_single TRAINER_AURON, Route125_Text_AuronIntro, Route125_Text_AuronDefeat
 	msgbox Route125_Text_AuronPostBattle, MSGBOX_AUTOCLOSE
 	end
+
+Route125_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route125_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 21, PalletTown_Mayor
+call Route125_EventScript_Resetcall		
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route125_EventScript_Resetcall:
+cleartrainerflag 0xa1   //Nolen
+cleartrainerflag 0xa2   //Stan
+cleartrainerflag 0x1c3   //Tanya
+cleartrainerflag 0x1c4   //Sharon
+cleartrainerflag 0x1ec   //Ernest 1
+cleartrainerflag 0x2a6   //Kim and Iris
+cleartrainerflag 0x193   //Presley
+cleartrainerflag 0x1fa   //Auron
+return
+
+
+
+Route125_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0xa1   //Nolen
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xa2   //Stan
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1c3   //Tanya
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1c4   //Sharon
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1ec   //Ernest 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2a6   //Kim and Iris
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x193   //Presley
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1fa   //Auron
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 4
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 

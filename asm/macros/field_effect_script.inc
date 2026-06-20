@@ -46,3 +46,17 @@
 	.byte  \color_map_type
 	.4byte \function_address
 	.endm
+
+// weather hooks
+.macro fieldEffectScript_UseRainDance
+.endm
+
+.macro fieldEffectScript_UseSunnyDay
+.endm
+
+.macro fieldEffectScript_UseSandstorm
+.endm
+
+.macro fieldEffectScript_UseHail
+.endm
+

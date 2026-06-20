@@ -21,10 +21,23 @@ DewfordTown_House2_EventScript_ExplainSilkScarf::
 	msgbox DewfordTown_House2_Text_ExplainSilkScarf, MSGBOX_DEFAULT
 	release
 	end
-
+//Kanto hook
 DewfordTown_House2_EventScript_Boy::
-	msgbox DewfordTown_House2_Text_BrawlySoCool, MSGBOX_NPC
-	end
+    lock
+    faceplayer
+    msgbox Route104_Text_KantoPrompt, MSGBOX_YESNO
+    compare VAR_RESULT, FALSE
+    goto_if_eq Route104_EventScript_KantoCancel
+    msgbox Route104_Text_BoardingShip, MSGBOX_DEFAULT
+	setrespawn HEAL_LOCATION_PALLET_TOWN
+    warp MAP_PALLET_TOWN, 0, 3, 17
+    end                                    
+	//Kanto hook
+
+Route104_EventScript_KantoCancel::
+    msgbox Route104_Text_ChickenOut, MSGBOX_DEFAULT
+    release
+    end
 
 DewfordTown_House2_Text_WantYouToHaveSilkScarf:
 	.string "Gorge your eyes on this!\p"
@@ -47,11 +60,15 @@ DewfordTown_House2_Text_ExplainSilkScarf:
 	.string "It's a marvelous SCARF that will go\n"
 	.string "with almost all POKéMON!$"
 
-DewfordTown_House2_Text_BrawlySoCool:
-	.string "Wow, you bothered to cross the sea\n"
-	.string "to visit DEWFORD?\p"
-	.string "Did you maybe come here because you\n"
-	.string "heard about BRAWLY?\p"
-	.string "He's so cool…\n"
-	.string "Everyone idolizes him.$"
+Route104_Text_KantoPrompt:
+    .string "Ye lookin’ to cross the sea?\n"
+    .string "Kanto's that way - no lifeboats included.\p"
+    .string "Set sail?$"
 
+Route104_Text_BoardingShip:
+    .string "Hoist the anchor!\n"
+    .string "Next stop: Pallet Town!$"
+
+Route104_Text_ChickenOut:
+    .string "Aye, maybe next time.\n"
+    .string "Can't trust these waves.$"

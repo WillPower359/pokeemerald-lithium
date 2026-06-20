@@ -8,7 +8,75 @@ EverGrandeCity_SidneysRoom_MapScripts::
 EverGrandeCity_SidneysRoom_OnTransition:
 	setflag FLAG_MET_SCOTT_IN_EVERGRANDE
 	setflag FLAG_HIDE_EVER_GRANDE_POKEMON_CENTER_1F_SCOTT
-	end
+	//end
+//alt elite four hook
+setvar VAR_ELITE_4_STATE, 0
+goto_if_eq VAR_ALTELITE4_STATE, 1, AltEliteFour_EventScript_ModifiersKanto
+goto_if_eq VAR_ALTELITE4_STATE, 2, AltEliteFour_EventScript_ModifiersJohto
+//goto_if_gt VAR_ALTELITE4_STATE, 0, Decline_Dungeon
+setflag FLAG_ELITE4HIDE_ANNOUNCERS
+setflag FLAG_ELITE4HIDE_JOHTO
+setflag FLAG_ELITE4HIDE_KANTO
+call AltEliteFour_EventScript_ModifiersHoenn
+end
+
+AltEliteFour_EventScript_ModifiersHoenn:
+clearflag FLAG_MODIFIER_MONS
+clearflag FLAG_LEGENDS_MARTIAL
+clearflag FLAG_LEGENDS_MYSTICAL
+clearflag FLAG_LEGENDS_ELEMENTAL
+clearflag FLAG_LEGENDS_STRUCTURAL
+clearflag FLAG_RANDOMIZER_ENABLED
+return
+
+AltEliteFour_EventScript_ModifiersKanto:
+clearflag FLAG_MODIFIER_MONS
+clearflag FLAG_LEGENDS_MARTIAL
+clearflag FLAG_LEGENDS_MYSTICAL
+clearflag FLAG_LEGENDS_ELEMENTAL
+clearflag FLAG_LEGENDS_STRUCTURAL
+clearflag FLAG_RANDOMIZER_ENABLED
+clearflag FLAG_DAMAGE_PHYSICAL
+clearflag FLAG_ITEMS_ROCKYHELM
+clearflag FLAG_ITEMS_SHOALBELL
+setflag FLAG_MODIFIER_STATS
+setflag FLAG_STATS_ATK
+setflag FLAG_STATS_SPE
+setflag FLAG_STATS_SPA
+setflag FLAG_FORCE_LEVEL
+setflag FLAG_MODIFIER_DAMAGE
+setflag FLAG_DAMAGE_SPECIAL
+setflag FLAG_MODIFIER_ITEMS
+setflag FLAG_ITEMS_ROCKYHELM
+setflag FLAG_ITEMS_SHOALBELL
+clearflag FLAG_ELITE4HIDE_ANNOUNCERS
+end
+
+AltEliteFour_EventScript_ModifiersJohto:
+clearflag FLAG_MODIFIER_MONS
+clearflag FLAG_LEGENDS_MARTIAL
+clearflag FLAG_LEGENDS_MYSTICAL
+clearflag FLAG_LEGENDS_ELEMENTAL
+clearflag FLAG_LEGENDS_STRUCTURAL
+clearflag FLAG_RANDOMIZER_ENABLED
+clearflag FLAG_DAMAGE_SPECIAL
+clearflag FLAG_ITEMS_ROCKYHELM
+clearflag FLAG_ITEMS_SHOALBELL
+setflag FLAG_MODIFIER_STATS
+setflag FLAG_STATS_DEF
+setflag FLAG_STATS_SPD
+setflag FLAG_STATS_HP
+setflag FLAG_FORCE_LEVEL
+setflag FLAG_MODIFIER_DAMAGE
+setflag FLAG_DAMAGE_PHYSICAL
+setflag FLAG_MODIFIER_ITEMS
+setflag FLAG_ITEMS_LEFTOVERS
+setflag FLAG_ITEMS_REDCARD
+clearflag FLAG_ELITE4HIDE_ANNOUNCERS
+end
+
+
+//alt elite four hook
 
 EverGrandeCity_SidneysRoom_OnLoad:
 	call_if_set FLAG_DEFEATED_ELITE_4_SIDNEY, EverGrandeCity_SidneysRoom_EventScript_ResetAdvanceToNextRoom

@@ -8,6 +8,9 @@ bool8 FldEff_UseCutOnTree(void);
 bool8 FldEff_CutGrass(void);
 void FixLongGrassMetatilesWindowTop(s16 x, s16 y);
 void FixLongGrassMetatilesWindowBottom(s16 x, s16 y);
+void FieldMoveCutGrass(void);	  //follower special
+
+
 
 extern const struct SpritePalette gSpritePalette_CutGrass;
 extern struct MapPosition gPlayerFacingPosition;
@@ -36,10 +39,13 @@ bool8 FldEff_UseStrength(void);
 bool8 SetUpFieldMove_SweetScent(void);
 bool8 FldEff_SweetScent(void);
 void StartSweetScentFieldEffect(void);
+void FieldMoveSweetScent(void); //follower hook
+
 
 // teleport
 bool8 SetUpFieldMove_Teleport(void);
 bool8 FldEff_UseTeleport(void);
+void FieldMoveTeleport(void); //follower hook
 
 // dig
 bool8 SetUpFieldMove_Dig(void);

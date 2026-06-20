@@ -27,6 +27,8 @@
 #include "constants/map_types.h"
 #include "constants/rgb.h"
 #include "constants/weather.h"
+#include "region_map.h"
+#include "A File.h"
 
 /*
  *  This file handles region maps generally, and the map used when selecting a fly destination.
@@ -116,6 +118,20 @@ static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
 static void CB_ExitFlyMap(void);
 
+
+//Kanto hook
+static const u16 sRegionMapKantoBg_Pal[] = INCBIN_U16("graphics/pokenav/region_map/region_map_kanto.gbapal");
+static const u32 sRegionMapKantoBg_GfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/region_map_kanto.8bpp.lz");
+static const u32 sRegionMapKantoBg_TilemapLZ[] = INCBIN_U32("graphics/pokenav/region_map/region_map_kanto.bin.lz");
+
+static const u16 sRegionMapJohtoBg_Pal[] = INCBIN_U16("graphics/pokenav/region_map/region_map_johto.gbapal");
+static const u32 sRegionMapJohtoBg_GfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/region_map_johto.8bpp.lz");
+static const u32 sRegionMapJohtoBg_TilemapLZ[] = INCBIN_U32("graphics/pokenav/region_map/region_map_johto.bin.lz");
+
+static const u16 sRegionMapSeviiBg_Pal[] = INCBIN_U16("graphics/pokenav/region_map/region_map_sevii.gbapal");
+static const u32 sRegionMapSeviiBg_GfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/region_map_sevii.8bpp.lz");
+static const u32 sRegionMapSeviiBg_TilemapLZ[] = INCBIN_U32("graphics/pokenav/region_map/region_map_sevii.bin.lz");
+
 static const u16 sRegionMapCursorPal[] = INCBIN_U16("graphics/pokenav/region_map/cursor.gbapal");
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/cursor_small.4bpp.lz");
 static const u32 sRegionMapCursorLargeGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/cursor_large.4bpp.lz");
@@ -126,6 +142,10 @@ static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCBIN_U16("graphics/pokena
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCBIN_U8("graphics/pokenav/region_map/brendan_icon.4bpp");
 static const u16 sRegionMapPlayerIcon_MayPal[] = INCBIN_U16("graphics/pokenav/region_map/may_icon.gbapal");
 static const u8 sRegionMapPlayerIcon_MayGfx[] = INCBIN_U8("graphics/pokenav/region_map/may_icon.4bpp");
+
+
+
+
 
 #include "data/region_map/region_map_layout.h"
 #include "data/region_map/region_map_entries.h"
@@ -541,30 +561,90 @@ void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap)
     sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
 }
 
+
+
 bool8 LoadRegionMapGfx(void)
 {
+	// Kanto hook
     switch (sRegionMap->initStep)
     {
     case 0:
         if (sRegionMap->bgManaged)
+		{//Kanto hook
+            if (IsPlayerInKanto())
+                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapKantoBg_GfxLZ, 0, 0, 0);
+			else if (IsPlayerInJohto())
+                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapJohtoBg_GfxLZ, 0, 0, 0);
+				else if (IsPlayerInSevii())
+                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapSeviiBg_GfxLZ, 0, 0, 0);
+            else
+				
+			//kanto hook^
             DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_GfxLZ, 0, 0, 0);
+		}//Kanto hook
         else
+			 {
+            //Kanto hook
+            if (IsPlayerInKanto())
+                LZ77UnCompVram(sRegionMapKantoBg_GfxLZ, (u16 *)BG_CHAR_ADDR(2));
+				else if (IsPlayerInJohto())
+					LZ77UnCompVram(sRegionMapJohtoBg_GfxLZ, (u16 *)BG_CHAR_ADDR(2));
+				else if (IsPlayerInSevii())
+					LZ77UnCompVram(sRegionMapSeviiBg_GfxLZ, (u16 *)BG_CHAR_ADDR(2));
+				else
+				//hook^
             LZ77UnCompVram(sRegionMapBg_GfxLZ, (u16 *)BG_CHAR_ADDR(2));
+			
+			 }//hook
         break;
     case 1:
         if (sRegionMap->bgManaged)
         {
             if (!FreeTempTileDataBuffersIfPossible())
-                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_TilemapLZ, 0, 0, 1);
+				  {
+                //Kanto hook
+                if (IsPlayerInKanto())
+                    DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapKantoBg_TilemapLZ, 0, 0, 1);
+				else if (IsPlayerInJohto())
+                    DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapJohtoBg_TilemapLZ, 0, 0, 1);
+                else if
+				(IsPlayerInSevii())
+                    DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapSeviiBg_TilemapLZ, 0, 0, 1);
+                
+                else
+                    DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_TilemapLZ, 0, 0, 1);
+            }
+              //  DecompressAndCopyTileDataToVram(sRegionMap->bgNum, sRegionMapBg_TilemapLZ, 0, 0, 1);
         }
         else
         {
-            LZ77UnCompVram(sRegionMapBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
+			    //Kanto hook
+            if (IsPlayerInKanto())
+                LZ77UnCompVram(sRegionMapKantoBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
+			else if (IsPlayerInJohto())
+                LZ77UnCompVram(sRegionMapJohtoBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
+			else if (IsPlayerInSevii())
+                LZ77UnCompVram(sRegionMapSeviiBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
+            else
+                LZ77UnCompVram(sRegionMapBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
+        
+         //   LZ77UnCompVram(sRegionMapBg_TilemapLZ, (u16 *)BG_SCREEN_ADDR(28));
         }
         break;
     case 2:
         if (!FreeTempTileDataBuffersIfPossible())
-            LoadPalette(sRegionMapBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+			    {
+            //Kanto hook
+            if (IsPlayerInKanto())
+                LoadPalette(sRegionMapKantoBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+			else if (IsPlayerInJohto())
+                LoadPalette(sRegionMapJohtoBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+			else if (IsPlayerInSevii())
+                LoadPalette(sRegionMapSeviiBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+            else
+                LoadPalette(sRegionMapBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+        }
+       //     LoadPalette(sRegionMapBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
     case 3:
         LZ77UnCompWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
@@ -962,15 +1042,24 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
     }
 }
 
+
+//Continent Hooks
 static u16 GetMapSecIdAt(u16 x, u16 y)
 {
     if (y < MAPCURSOR_Y_MIN || y > MAPCURSOR_Y_MAX || x < MAPCURSOR_X_MIN || x > MAPCURSOR_X_MAX)
-    {
         return MAPSEC_NONE;
-    }
+
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
-    return sRegionMap_MapSectionLayout[y][x];
+
+    if (IsPlayerInKanto())
+    return sRegionMap_MapSectionLayoutKanto[y][x];
+else if (IsPlayerInJohto())
+    return sRegionMap_MapSectionLayoutJohto[y][x];
+else if (IsPlayerInSevii())
+    return sRegionMap_MapSectionLayoutSevii[y][x];
+else
+    return sRegionMap_MapSectionLayout[y][x]; // Default Hoenn
 }
 
 static void InitMapBasedOnPlayerLocation(void)
@@ -1222,6 +1311,61 @@ static u8 GetMapsecType(u16 mapSecId)
         return FlagGet(FLAG_LANDMARK_BATTLE_FRONTIER) ? MAPSECTYPE_BATTLE_FRONTIER : MAPSECTYPE_NONE;
     case MAPSEC_SOUTHERN_ISLAND:
         return FlagGet(FLAG_LANDMARK_SOUTHERN_ISLAND) ? MAPSECTYPE_ROUTE : MAPSECTYPE_NONE;
+		
+		//proprietary maps hook - reads from //HEAL_LOCATIONS
+		//kanto
+		case MAPSEC_PEWTER_CITY:
+    return FlagGet(FLAG_BADGE_ROCK) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_ROUTE_3:
+    return FlagGet(FLAG_BADGE_ROCK) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+	    case MAPSEC_PALLET_TOWN:
+    return FlagGet(FLAG_VISITED_DEWFORD_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+	   	case MAPSEC_VIRIDIAN_CITY:
+    return FlagGet(FLAG_BADGE_GROUND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_CERULEAN_CITY:
+    return FlagGet(FLAG_BADGE_WATER) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_ROUTE_25:
+    return FlagGet(FLAG_BADGE_WATER) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_VERMILION_CITY:
+    return FlagGet(FLAG_BADGE_ELECTRIC) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_ROUTE_10:
+    return FlagGet(FLAG_BADGE_ELECTRIC) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_LAVENDER_TOWN:
+    return FlagGet(FLAG_BADGE_DARK) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_SAFFRON_CITY:
+    return FlagGet(FLAG_BADGE_PSYCHIC) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_CELADON_CITY:
+    return FlagGet(FLAG_BADGE_GRASS) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_FUCHSIA_CITY:
+    return FlagGet(FLAG_BADGE_POISON) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_CINNABAR_ISLAND:
+    return FlagGet(FLAG_BADGE_FIRE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+	//Johto
+		case MAPSEC_EMBER_SPA:
+    return FlagGet(FLAG_VISITED_DEWFORD_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_OUTCAST_ISLAND:
+    return FlagGet(FLAG_VISITED_DEWFORD_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_MONEAN_CHAMBER:
+    return FlagGet(FLAG_BADGE_FLYING) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_GREEN_PATH:
+    return FlagGet(FLAG_BADGE_BUG) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_ROUTE_23:
+    return FlagGet(FLAG_BADGE_BUG) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_DILFORD_CHAMBER:
+    return FlagGet(FLAG_BADGE_NORMAL) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_RIXY_CHAMBER:
+    return FlagGet(FLAG_BADGE_GHOST) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_S_S_ANNE:
+    return FlagGet(FLAG_BADGE_STEEL) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_POKEMON_MANSION:
+    return FlagGet(FLAG_BADGE_FIGHTING) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_LIPTOO_CHAMBER:
+    return FlagGet(FLAG_BADGE_FAIRY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_SEVII_ISLE_6:
+    return FlagGet(FLAG_BADGE_ICE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+		case MAPSEC_SCUFIB_CHAMBER:
+    return FlagGet(FLAG_BADGE_DRAGON) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+	//end hook
     default:
         return MAPSECTYPE_ROUTE;
     }
@@ -1854,6 +1998,118 @@ static void CreateFlyDestIcons(void)
     u16 height;
     u16 shape;
     u8 spriteId;
+	
+	//fly hook 
+	
+    if (IsPlayerInKanto())
+    {
+        // Kanto fly icons using badge flags - update for gold/black flypoint scheme
+        static const struct {
+            u16 mapSecId;
+            u16 badgeFlag;
+        } sKantoFlyPoints[] = {
+            { MAPSEC_PEWTER_CITY,    FLAG_BADGE_ROCK },
+            { MAPSEC_CERULEAN_CITY,  FLAG_BADGE_WATER },
+			{ MAPSEC_PALLET_TOWN,    FLAG_VISITED_DEWFORD_TOWN },
+            { MAPSEC_VIRIDIAN_CITY,  FLAG_BADGE_GROUND },
+			{ MAPSEC_VERMILION_CITY, FLAG_BADGE_ELECTRIC },
+			{ MAPSEC_LAVENDER_TOWN, FLAG_BADGE_DARK },
+			{ MAPSEC_CELADON_CITY, FLAG_BADGE_GRASS },
+			{ MAPSEC_SAFFRON_CITY, FLAG_BADGE_PSYCHIC },
+			{ MAPSEC_FUCHSIA_CITY, FLAG_BADGE_POISON },
+			{ MAPSEC_CINNABAR_ISLAND, FLAG_BADGE_FIRE },
+        };
+
+        for (int i = 0; i < ARRAY_COUNT(sKantoFlyPoints); i++)
+        {
+            mapSecId = sKantoFlyPoints[i].mapSecId;
+            canFlyFlag = sKantoFlyPoints[i].badgeFlag;
+
+            GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
+            x = (x + MAPCURSOR_X_MIN) * 8 + 4;
+            y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
+
+            if (width == 2)
+                shape = SPRITE_SHAPE(16x8);
+            else if (height == 2)
+                shape = SPRITE_SHAPE(8x16);
+            else
+                shape = SPRITE_SHAPE(8x8);
+
+            spriteId = CreateSprite(&sFlyDestIconSpriteTemplate, x, y, 10);
+            if (spriteId != MAX_SPRITES)
+            {
+                gSprites[spriteId].oam.shape = shape;
+
+                if (FlagGet(canFlyFlag))
+                    gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
+                else
+                    shape += 3;
+
+                StartSpriteAnim(&gSprites[spriteId], shape);
+                gSprites[spriteId].sIconMapSec = mapSecId;
+            }
+        }
+    }
+	
+else if (IsPlayerInJohto())
+{
+    // Johto fly icons using badge flags (Gold/Silver style)
+    static const struct {
+        u16 mapSecId;
+        u16 badgeFlag;
+    } sJohtoFlyPoints[] = {
+        { MAPSEC_EMBER_SPA,        FLAG_VISITED_DEWFORD_TOWN },    // New Bark
+        { MAPSEC_OUTCAST_ISLAND,  FLAG_VISITED_DEWFORD_TOWN },    // Cherrygrove
+        { MAPSEC_MONEAN_CHAMBER,  FLAG_BADGE_FLYING },      // Violet
+//        { MAPSEC_ROUTE_32,     FLAG_BADGE_BUG },     // rt 23
+        { MAPSEC_GREEN_PATH,     FLAG_BADGE_BUG },     // Azalea
+        { MAPSEC_DILFORD_CHAMBER, FLAG_BADGE_NORMAL },       // Goldenrod
+        { MAPSEC_RIXY_CHAMBER,    FLAG_BADGE_GHOST },     // Ecruteak
+        { MAPSEC_S_S_ANNE,        FLAG_BADGE_STEEL },   // Olivine
+        { MAPSEC_POKEMON_MANSION, FLAG_BADGE_FIGHTING },   // Cianwood
+        { MAPSEC_LIPTOO_CHAMBER,  FLAG_BADGE_FAIRY },   // Kobe
+        { MAPSEC_SEVII_ISLE_6,    FLAG_BADGE_ICE },   // Mahogany
+        { MAPSEC_SCUFIB_CHAMBER,  FLAG_BADGE_DRAGON },    // Blackthorn
+    };
+
+    for (int i = 0; i < ARRAY_COUNT(sJohtoFlyPoints); i++)
+    {
+        mapSecId = sJohtoFlyPoints[i].mapSecId;
+        canFlyFlag = sJohtoFlyPoints[i].badgeFlag;
+
+        GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
+        x = (x + MAPCURSOR_X_MIN) * 8 + 4;
+        y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
+
+        if (width == 2)
+            shape = SPRITE_SHAPE(16x8);
+        else if (height == 2)
+            shape = SPRITE_SHAPE(8x16);
+        else
+            shape = SPRITE_SHAPE(8x8);
+
+        spriteId = CreateSprite(&sFlyDestIconSpriteTemplate, x, y, 10);
+        if (spriteId != MAX_SPRITES)
+        {
+            gSprites[spriteId].oam.shape = shape;
+
+            if (FlagGet(canFlyFlag))
+                gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
+            else
+                shape += 3;
+
+            StartSpriteAnim(&gSprites[spriteId], shape);
+            gSprites[spriteId].sIconMapSec = mapSecId;
+        }
+    }
+}
+
+	
+  else if (IsPlayerInHoenn())
+  {  
+
+//hook		
 
     canFlyFlag = FLAG_VISITED_LITTLEROOT_TOWN;
     for (mapSecId = MAPSEC_LITTLEROOT_TOWN; mapSecId <= MAPSEC_EVER_GRANDE_CITY; mapSecId++)
@@ -1884,6 +2140,7 @@ static void CreateFlyDestIcons(void)
         }
         canFlyFlag++;
     }
+}
 }
 
 // Draw a red outline box on the mapsec if its corresponding flag has been set
@@ -2015,7 +2272,46 @@ static void CB_ExitFlyMap(void)
         break;
     }
 }
+//fly hook
+static const struct {
+    u16 mapSecId;
+    u32 healLocation;
+} sMapHealLocationsKanto[] = {
+	{ MAPSEC_PALLET_TOWN, HEAL_LOCATION_PALLET_TOWN },
+	{ MAPSEC_VIRIDIAN_CITY, HEAL_LOCATION_VIRDIAN_CITY },
+    { MAPSEC_PEWTER_CITY, HEAL_LOCATION_PEWTER_CITY },
+    { MAPSEC_ROUTE_3, HEAL_LOCATION_ROUTE3 }, 
+	{ MAPSEC_CERULEAN_CITY, HEAL_LOCATION_CERULEAN_LAKE }, 
+	{ MAPSEC_ROUTE_25, HEAL_LOCATION_ROUTE25 }, 
+	{ MAPSEC_VERMILION_CITY, HEAL_LOCATION_VERMILION_CITY },
+	{ MAPSEC_ROUTE_10, HEAL_LOCATION_ROUTE10 }, 
+	{ MAPSEC_CELADON_CITY, HEAL_LOCATION_CELADON_CITY }, 
+	{ MAPSEC_SAFFRON_CITY, HEAL_LOCATION_SAFFRON_CITY }, 
+	{ MAPSEC_LAVENDER_TOWN, HEAL_LOCATION_LAVENDER_TOWN }, 
+	{ MAPSEC_FUCHSIA_CITY, HEAL_LOCATION_FUCHSIA_CITY }, 
+	{ MAPSEC_CINNABAR_ISLAND, HEAL_LOCATION_CINNABAR_ISLAND }, 	
+    { MAPSEC_NONE, HEAL_LOCATION_NONE }
+};
 
+static const struct {
+    u16 mapSecId;
+    u32 healLocation;
+} sMapHealLocationsJohto[] = {
+	{ MAPSEC_EMBER_SPA, HEAL_LOCATION_NEW_BARK_TOWN },
+	{ MAPSEC_OUTCAST_ISLAND, HEAL_LOCATION_CHERRYGROVE_CITY },
+    { MAPSEC_MONEAN_CHAMBER, HEAL_LOCATION_VIOLET_CITY },
+    { MAPSEC_GREEN_PATH, HEAL_LOCATION_AZALEA_TOWN }, 
+    { MAPSEC_ROUTE_23, HEAL_LOCATION_ROUTE32 }, 
+	{ MAPSEC_DILFORD_CHAMBER, HEAL_LOCATION_GOLDENROD_CITY }, 
+	{ MAPSEC_RIXY_CHAMBER, HEAL_LOCATION_ECRUTEAK_CITY }, 
+	{ MAPSEC_S_S_ANNE, HEAL_LOCATION_OLIVINE_CITY },
+	{ MAPSEC_POKEMON_MANSION, HEAL_LOCATION_CIANWOOD_CITY }, 
+	{ MAPSEC_LIPTOO_CHAMBER, HEAL_LOCATION_KOBE }, 
+	{ MAPSEC_SEVII_ISLE_6, HEAL_LOCATION_MAHOGANY_TOWN }, 
+	{ MAPSEC_SCUFIB_CHAMBER, HEAL_LOCATION_BLACKTHORN_CITY },
+	{ MAPSEC_NONE, HEAL_LOCATION_NONE }
+};
+//fly hook - make sure to update here and heal_locations_pkm_center.h
 u32 FilterFlyDestination(struct RegionMap* regionMap)
 {
     switch (regionMap->mapSecId)
@@ -2029,6 +2325,25 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
     case MAPSEC_EVER_GRANDE_CITY:
         return (FlagGet(FLAG_LANDMARK_POKEMON_LEAGUE) && regionMap->posWithinMapSec == 0 ? HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE : HEAL_LOCATION_EVER_GRANDE_CITY);
     default:
+	
+	//fly hook
+	    if (IsPlayerInKanto())
+    {
+        for (int i = 0; sMapHealLocationsKanto[i].mapSecId != MAPSEC_NONE; i++)
+        {
+            if (sMapHealLocationsKanto[i].mapSecId == regionMap->mapSecId)
+                return sMapHealLocationsKanto[i].healLocation;
+        }
+    }
+		if (IsPlayerInJohto())
+{
+    for (int i = 0; sMapHealLocationsJohto[i].mapSecId != MAPSEC_NONE; i++)
+    {
+        if (sMapHealLocationsJohto[i].mapSecId == regionMap->mapSecId)
+            return sMapHealLocationsJohto[i].healLocation;
+    }
+}
+	//fly hook
         if (sMapHealLocations[regionMap->mapSecId][2] != HEAL_LOCATION_NONE)
             return sMapHealLocations[regionMap->mapSecId][2];
         else
@@ -2045,3 +2360,8 @@ void SetFlyDestination(struct RegionMap* regionMap)
     else
         SetWarpDestinationToMapWarp(sMapHealLocations[regionMap->mapSecId][0], sMapHealLocations[regionMap->mapSecId][1], WARP_ID_NONE);
 }
+
+
+
+
+

@@ -21,6 +21,7 @@ MtPyre_3F_EventScript_Gabrielle::
 
 MtPyre_3F_EventScript_RegisterGabrielle::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox MtPyre_3F_Text_GabrielleRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_GABRIELLE_1

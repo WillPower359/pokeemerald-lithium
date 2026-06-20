@@ -3434,7 +3434,8 @@ void AnimHyperBeamOrb(struct Sprite *sprite)
         sprite->x += 20;
 
     speed = Random2();
-    sprite->data[0] = (speed & 31) + 64;
+//    sprite->data[0] = (speed & 31) + 64;
+sprite->data[0] = (speed & 31) + 160; // testing
     sprite->data[1] = sprite->x;
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     sprite->data[3] = sprite->y;

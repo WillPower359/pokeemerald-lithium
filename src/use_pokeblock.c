@@ -998,13 +998,24 @@ static void AddPokeblockToConditions(struct Pokeblock *pokeblock, struct Pokemon
     u16 i;
     s16 stat;
     u8 data;
-
-    if (GetMonData(mon, MON_DATA_SHEEN) != MAX_SHEEN)
+if (TRUE) // Always allow Pokéblock feeding KO hook
+  //  if (GetMonData(mon, MON_DATA_SHEEN) != MAX_SHEEN)
     {
         CalculatePokeblockEffectiveness(pokeblock, mon);
         for (i = 0; i < CONDITION_COUNT; i++)
         {
             data = GetMonData(mon, sConditionToMonData[i]);
+		
+
+		//KO hook
+			 // Block Cool stat increases, allow others
+    if (sConditionToMonData[i] == MON_DATA_COOL)
+        stat = data;
+    else
+		
+	//KO hook
+			
+			
             stat = data +  sInfo->pokeblockStatBoosts[i];
             if (stat < 0)
                 stat = 0;
@@ -1014,12 +1025,14 @@ static void AddPokeblockToConditions(struct Pokeblock *pokeblock, struct Pokemon
             SetMonData(mon, sConditionToMonData[i], &data);
         }
 
-        stat = (u8)(GetMonData(mon, MON_DATA_SHEEN)) + pokeblock->feel;
-        if (stat > MAX_SHEEN)
-            stat = MAX_SHEEN;
+//        stat = (u8)(GetMonData(mon, MON_DATA_SHEEN)) + pokeblock->feel;
+//        if (stat > MAX_SHEEN)
+//            stat = MAX_SHEEN;
 
-        data = stat;
-        SetMonData(mon, MON_DATA_SHEEN, &data);
+//        data = stat;
+data = GetMonData(mon, MON_DATA_SHEEN);
+//        SetMonData(mon, MON_DATA_SHEEN, &data);
+
     }
 }
 

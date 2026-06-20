@@ -392,6 +392,9 @@ void Overworld_ResetStateAfterFly(void)
     FlagClear(FLAG_SYS_SAFARI_MODE);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+	FlagClear(FLAG_MOVEMENT_DOWNHILL);		//cycle hill hook
+	FlagClear(FLAG_MOVEMENT_UPHILL);		//cycle hill hook
+	FlagClear(FLAG_SYS_NOITEMS);		//no items hook
 }
 
 void Overworld_ResetStateAfterTeleport(void)
@@ -402,6 +405,9 @@ void Overworld_ResetStateAfterTeleport(void)
     FlagClear(FLAG_SYS_SAFARI_MODE);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+	FlagClear(FLAG_MOVEMENT_DOWNHILL);		//cycle hill hook  
+	FlagClear(FLAG_MOVEMENT_UPHILL);		//cycle hill hook
+	FlagClear(FLAG_SYS_NOITEMS);		//no items hook
     RunScriptImmediately(EventScript_ResetMrBriney);
 }
 
@@ -413,6 +419,9 @@ void Overworld_ResetStateAfterDigEscRope(void)
     FlagClear(FLAG_SYS_SAFARI_MODE);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+	FlagClear(FLAG_MOVEMENT_DOWNHILL);		//cycle hill hook
+	FlagClear(FLAG_MOVEMENT_UPHILL);		//cycle hill hook
+	FlagClear(FLAG_SYS_NOITEMS);		//no items hook
 }
 
 #if B_RESET_FLAGS_VARS_AFTER_WHITEOUT  == TRUE
@@ -433,7 +442,6 @@ void Overworld_ResetBattleFlagsAndVars(void)
     FlagClear(B_FLAG_INVERSE_BATTLE);
     FlagClear(B_FLAG_FORCE_DOUBLE_WILD);
     FlagClear(B_SMART_WILD_AI_FLAG);
-    FlagClear(B_FLAG_NO_BAG_USE);
     FlagClear(B_FLAG_NO_CATCHING);
     FlagClear(B_FLAG_NO_RUNNING);
     FlagClear(B_FLAG_DYNAMAX_BATTLE);
@@ -450,6 +458,8 @@ static void Overworld_ResetStateAfterWhiteOut(void)
     FlagClear(FLAG_SYS_SAFARI_MODE);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+	FlagClear(B_FLAG_AI_VS_AI_BATTLE);					//hook
+	FlagClear(B_FLAG_NO_BAG_USE);					//hook
     if (B_RESET_FLAGS_VARS_AFTER_WHITEOUT == TRUE)
         Overworld_ResetBattleFlagsAndVars();
     // If you were defeated by Kyogre/Groudon and the step counter has
@@ -1807,6 +1817,7 @@ void CB2_WhiteOut(void)
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
         ResetSafariZoneFlag_();
+		  ClearWorldModifierFlagsOnWhiteOut();		//white out hook
         DoWhiteOut();
         ResetInitialPlayerAvatarState();
         ScriptContext_Init();
@@ -1823,6 +1834,49 @@ void CB2_WhiteOut(void)
         SetMainCallback2(CB2_Overworld);
     }
 }
+
+//white out hook
+static const u16 sModifierFlagsToClear[] = {
+    FLAG_MODIFIER_MONS,
+	FLAG_LEGENDS_MARTIAL,
+	FLAG_LEGENDS_MYSTICAL,
+	FLAG_LEGENDS_ELEMENTAL,
+	FLAG_LEGENDS_STRUCTURAL,
+	FLAG_MODIFIER_ITEMS,
+	FLAG_ITEMS_REDCARD,
+	FLAG_ITEMS_ROCKYHELM,
+	FLAG_ITEMS_LEFTOVERS,
+	FLAG_ITEMS_SHOALBELL,
+	FLAG_MODIFIER_DAMAGE,
+	FLAG_DAMAGE_SPECIAL,
+	FLAG_DAMAGE_PHYSICAL,
+    FLAG_MODIFIER_STATS,
+	FLAG_STATS_HP,
+	FLAG_STATS_ATK,
+	FLAG_STATS_DEF,
+	FLAG_STATS_SPA,
+	FLAG_STATS_SPD,
+	FLAG_STATS_SPE,
+	FLAG_SYS_NOITEMS,
+	FLAG_MOVEMENT_UPHILL,	
+	FLAG_MOVEMENT_DOWNHILL,
+	FLAG_MINING_1,
+	FLAG_MINING_2,
+	FLAG_MINING_3,
+	FLAG_MINING_4,
+	FLAG_MINING_5,
+	FLAG_MINING_6,
+};
+
+
+void ClearWorldModifierFlagsOnWhiteOut(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sModifierFlagsToClear); i++)
+        FlagClear(sModifierFlagsToClear[i]);
+    // reset VARs here if needed
+}
+//white out hook
+
 
 void CB2_LoadMap(void)
 {

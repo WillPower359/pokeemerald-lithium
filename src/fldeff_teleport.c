@@ -46,3 +46,15 @@ static void StartTeleportFieldEffect(void)
     FieldEffectActiveListRemove(FLDEFF_USE_TELEPORT);
     FldEff_TeleportWarpOut();
 }
+
+
+//follower hook - teleport
+void FieldMoveTeleport(void)
+{
+    // Use the selected Pokémon for animation (wraps safely to 0–5)
+    gFieldEffectArguments[0] = GetCursorSelectionMonId() % PARTY_SIZE;
+
+    // Trigger the built-in Teleport field effect
+    FieldEffectStart(FLDEFF_USE_TELEPORT);
+}
+//follower hook - teleport

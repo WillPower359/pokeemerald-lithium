@@ -287,6 +287,7 @@ PetalburgWoods_EventScript_James::
 
 PetalburgWoods_EventScript_TryRegisterJames::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	goto_if_set FLAG_HAS_MATCH_CALL, PetalburgWoods_EventScript_RegisterJames
 	release

@@ -128,7 +128,7 @@ static const struct WeatherCallbacks sWeatherFuncs[] =
 {
     [WEATHER_NONE]               = {None_Init,              None_Main,          None_Init,             None_Finish},
     [WEATHER_SUNNY_CLOUDS]       = {Clouds_InitVars,        Clouds_Main,        Clouds_InitAll,        Clouds_Finish},
-    [WEATHER_SUNNY]              = {Sunny_InitVars,         Sunny_Main,         Sunny_InitAll,         Sunny_Finish},
+    [WEATHER_SUNNY]              = {Sunny_InitVars,         Sunny_Main,         Sunny_InitAll,         Sunny_Finish},  
     [WEATHER_RAIN]               = {Rain_InitVars,          Rain_Main,          Rain_InitAll,          Rain_Finish},
     [WEATHER_SNOW]               = {Snow_InitVars,          Snow_Main,          Snow_InitAll,          Snow_Finish},
     [WEATHER_RAIN_THUNDERSTORM]  = {Thunderstorm_InitVars,  Thunderstorm_Main,  Thunderstorm_InitAll,  Thunderstorm_Finish},
@@ -141,6 +141,8 @@ static const struct WeatherCallbacks sWeatherFuncs[] =
     [WEATHER_DROUGHT]            = {Drought_InitVars,       Drought_Main,       Drought_InitAll,       Drought_Finish},
     [WEATHER_DOWNPOUR]           = {Downpour_InitVars,      Thunderstorm_Main,  Downpour_InitAll,      Thunderstorm_Finish},
     [WEATHER_UNDERWATER_BUBBLES] = {Bubbles_InitVars,       Bubbles_Main,       Bubbles_InitAll,       Bubbles_Finish},
+	[WEATHER_STRONG_WINDS] 		 = {Clouds_InitVars,        Clouds_Main,        Clouds_InitAll,        Clouds_Finish},			//hail & windy hook
+	[WEATHER_HAIL] 				 = {Snow_InitVars,          Snow_Main,          Snow_InitAll,          Snow_Finish},			//hail & windy hook
 };
 
 void (*const gWeatherPalStateFuncs[])(void) =

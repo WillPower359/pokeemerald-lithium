@@ -58,6 +58,8 @@ match the ROM; this is also why sSoundMovesTable's declaration is in the middle 
 functions instead of at the top of the file with the other declarations.
 */
 
+
+
 typedef void (*MoveSuccessOrderCancellers)(u32 *effect);
 static bool32 TryRemoveScreens(u32 battler);
 static bool32 IsUnnerveAbilityOnOpposingSide(u32 battler);
@@ -66,8 +68,10 @@ static void SetRandomMultiHitCounter();
 static u32 GetBattlerItemHoldEffectParam(u32 battler, u32 item);
 static bool32 CanBeInfinitelyConfused(u32 battler);
 static bool32 IsAnyTargetAffected(u32 battlerAtk);
+u8 GetAveragePlayerPartyLevel(void);  //hook
 static bool32 IsNonVolatileStatusBlocked(u32 battlerDef, u32 abilityDef, u32 abilityAffected, const u8 *battleScript, enum NonVolatileStatus option);
 static bool32 CanSleepDueToSleepClause(u32 battlerAtk, u32 battlerDef, enum NonVolatileStatus option);
+
 
 ARM_FUNC NOINLINE static uq4_12_t PercentToUQ4_12(u32 percent);
 ARM_FUNC NOINLINE static uq4_12_t PercentToUQ4_12_Floored(u32 percent);
@@ -101,6 +105,18 @@ static const u8 sPkblToEscapeFactor[][3] = {
 };
 static const u8 sGoNearCounterToCatchFactor[] = {4, 3, 2, 1};
 static const u8 sGoNearCounterToEscapeFactor[] = {4, 4, 4, 4};
+
+//class system hook switchboard
+static const u8 sClassToMonDataField[NUM_CLASS_TYPES] =
+{
+    [CLASS_DEFENDER]  = MON_DATA_LAND_RIBBON,
+    [CLASS_TACTICIAN] = MON_DATA_SKY_RIBBON,
+    [CLASS_CHAMPION]  = MON_DATA_COUNTRY_RIBBON,
+    [CLASS_DANCER]    = MON_DATA_NATIONAL_RIBBON,
+    [CLASS_ENFORCER]  = MON_DATA_EARTH_RIBBON,
+    [CLASS_WARLOCK]   = MON_DATA_WORLD_RIBBON,
+};
+//class system hook switchboard
 
 struct BattleWeatherInfo
 {
@@ -313,6 +329,19 @@ bool32 HandleMoveTargetRedirection(void)
     enum BattleMoveEffects moveEffect = GetMoveEffect(gCurrentMove);
     u32 side = BATTLE_OPPOSITE(GetBattlerSide(gBattlerAttacker));
     u32 ability = GetBattlerAbility(gBattleStruct->moveTarget[gBattlerAttacker]);
+
+//class: Defender hook 
+if (gSideTimers[side].defenderTimer != 0
+ && IsBattlerAlive(gSideTimers[side].defenderTarget)
+ //&& !(gAbsentBattlerFlags & (1u << gSideTimers[side].defenderTarget))		//probably good but not necessary
+ && moveTarget == MOVE_TARGET_SELECTED
+ && !IsBattlerAlly(gBattlerAttacker, gSideTimers[side].defenderTarget))
+// && !(gBattleMoves[gCurrentMove].target & MOVE_TARGET_BOTH))  // makes defenders cover both targeting attacks.
+{
+    gBattleStruct->moveTarget[gBattlerAttacker] = gBattlerTarget = gSideTimers[side].defenderTarget;
+    return TRUE;
+}
+//class: Defender hook
 
     if (IsAffectedByFollowMe(gBattlerAttacker, side, gCurrentMove)
      && moveTarget == MOVE_TARGET_SELECTED
@@ -1799,6 +1828,30 @@ bool32 HandleFaintedMonActions(void)
     } while (gBattleStruct->faintedActionsState != FAINTED_ACTIONS_MAX_CASE);
     return FALSE;
 }
+
+//leveler hook
+u8 GetAveragePlayerPartyLevel(void)
+{
+    u32 totalLevel = 0;
+    u8 count = 0;
+
+    for (int i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+            && GetMonData(mon, MON_DATA_HP) > 0)
+        {
+            totalLevel += GetMonData(mon, MON_DATA_LEVEL);
+            count++;
+        }
+    }
+
+    if (count == 0)
+        return 1; // fallback in case of all fainted or empty
+
+    return totalLevel / count;
+}
+//hook
 
 void TryClearRageAndFuryCutter(void)
 {
@@ -3412,6 +3465,23 @@ u32 AbilityBattleEffects(u32 caseID, u32 battler, u32 ability, u32 special, u32 
                     effect++;
                 }
                 break;
+				//sunny hail, & strong winds hook	
+			case WEATHER_HAIL:
+				if (!(gBattleWeather & B_WEATHER_HAIL)) {
+					gBattleWeather = B_WEATHER_HAIL;
+					gBattleScripting.animArg1 = B_ANIM_HAIL_CONTINUES;
+					effect++;
+				}
+            break;
+			case WEATHER_STRONG_WINDS:
+            if (!(gBattleWeather & B_WEATHER_STRONG_WINDS)) {
+                gBattleWeather = B_WEATHER_STRONG_WINDS;
+                gBattleScripting.animArg1 = B_ANIM_STRONG_WINDS;
+                effect++;
+            }
+            break;
+			case WEATHER_SUNNY:
+				//sunny hook
             case WEATHER_DROUGHT:
                 if (!(gBattleWeather & B_WEATHER_SUN))
                 {
@@ -3833,6 +3903,23 @@ u32 AbilityBattleEffects(u32 caseID, u32 battler, u32 ability, u32 special, u32 
                 effect++;
             }
             break;
+			
+			
+			//class: enforcer hook - dead code, but plug for future abilities.
+//case ABILITY_CLASS_ENFORCER:
+//            if (!gSpecialStatuses[battler].switchInAbilityDone)
+//            {
+//               gBattlerAttacker = battler;
+//                gSpecialStatuses[battler].switchInAbilityDone = TRUE;
+//                SET_STATCHANGER(STAT_ATK, 1, TRUE);
+//                BattleScriptPushCursorAndCallback(BattleScript_IntimidateActivates);
+//                effect++;
+//            }
+//    break;
+				//class: enforcer hook - dead code, but plug for future abilities.
+				
+				
+
         case ABILITY_SUPERSWEET_SYRUP:
             if (!gSpecialStatuses[battler].switchInAbilityDone
              && !gBattleStruct->partyState[GetBattlerSide(battler)][gBattlerPartyIndexes[battler]].supersweetSyrup)
@@ -6880,7 +6967,13 @@ u32 ItemBattleEffects(enum ItemCaseId caseID, u32 battler, bool32 moveTurn)
                 if (gBattleMons[battler].hp < gBattleMons[battler].maxHP && !moveTurn
                   && (B_HEAL_BLOCKING < GEN_5 || !(gStatuses3[battler] & STATUS3_HEAL_BLOCK)))
                 {
-                    gBattleStruct->moveDamage[battler] = GetNonDynamaxMaxHP(battler) / 16;
+					//leftovers hook
+                  u32 healDivisor = (GetBattlerSide(battler) == B_SIDE_OPPONENT) ? 5 : 10;
+
+					gBattleStruct->moveDamage[battler] =
+					GetNonDynamaxMaxHP(battler) / healDivisor;
+				  
+				  //  gBattleStruct->moveDamage[battler] = GetNonDynamaxMaxHP(battler) / 10; leftovers hook
                     if (gBattleStruct->moveDamage[battler] == 0)
                         gBattleStruct->moveDamage[battler] = 1;
                     gBattleStruct->moveDamage[battler] *= -1;
@@ -7129,7 +7222,12 @@ u32 ItemBattleEffects(enum ItemCaseId caseID, u32 battler, bool32 moveTurn)
                 gLastUsedItem = atkItem;
                 gPotentialItemEffectBattler = gBattlerAttacker;
                 gBattleScripting.battler = gBattlerAttacker;
-                gBattleStruct->moveDamage[gBattlerAttacker] = (gBattleScripting.savedDmg / atkHoldEffectParam) * -1;
+    //            gBattleStruct->moveDamage[gBattlerAttacker] = (gBattleScripting.savedDmg / atkHoldEffectParam) * -1;   shell bell hook
+	u32 divisor = (GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT) ? 2 : atkHoldEffectParam;
+
+gBattleStruct->moveDamage[gBattlerAttacker] =
+    (gBattleScripting.savedDmg / divisor) * -1;
+	//shell bell hook 
                 if (gBattleStruct->moveDamage[gBattlerAttacker] == 0)
                     gBattleStruct->moveDamage[gBattlerAttacker] = -1;
                 BattleScriptPushCursor();
@@ -7173,6 +7271,29 @@ u32 ItemBattleEffects(enum ItemCaseId caseID, u32 battler, bool32 moveTurn)
         default:
             break;
         }
+		
+        // === Tactician class: lifesteal ===
+        if (HasClass(gBattlerAttacker, CLASS_TACTICIAN)
+            && gBattleScripting.savedDmg > 0
+            && !(gHitMarker & HITMARKER_UNABLE_TO_USE_MOVE)
+            && !(gBattleStruct->moveResultFlags[gBattlerTarget] & MOVE_RESULT_NO_EFFECT)
+            && gBattlerAttacker != gBattlerTarget
+            && !IsBattlerAtMaxHp(gBattlerAttacker)
+            && IsBattlerAlive(gBattlerAttacker)
+            && GetMoveEffect(gCurrentMove) != EFFECT_FUTURE_SIGHT
+            && GetMoveEffect(gCurrentMove) != EFFECT_PAIN_SPLIT
+            && (B_HEAL_BLOCKING < GEN_5 || !(gStatuses3[gBattlerAttacker] & STATUS3_HEAL_BLOCK)))
+        {
+            gBattleScripting.battler = gBattlerAttacker;
+            gBattleStruct->moveDamage[gBattlerAttacker] = (gBattleScripting.savedDmg * 3 / 5) * -1;
+            if (gBattleStruct->moveDamage[gBattlerAttacker] == 0)
+                gBattleStruct->moveDamage[gBattlerAttacker] = -1;
+
+            BattleScriptPushCursor();
+            gBattlescriptCurrInstr = BattleScript_ItemHealHP_Ret;
+            effect = ITEM_HP_CHANGE;
+        }
+		// class: tactician hook
         break;
     case ITEMEFFECT_TARGET:
         if (!(gBattleStruct->moveResultFlags[gBattlerTarget] & MOVE_RESULT_NO_EFFECT))
@@ -9093,7 +9214,13 @@ static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageCalculationDa
         return (abilityAtk == ABILITY_ADAPTABILITY) ? UQ_4_12(2.0) : UQ_4_12(1.5);
     else if (!IS_BATTLER_OF_TYPE(battlerAtk, moveType) || move == MOVE_STRUGGLE || move == MOVE_NONE)
         return UQ_4_12(1.0);
+	 //  Class: Tactician doubles STAB
+	    if (HasClass(battlerAtk, CLASS_TACTICIAN))
+        return UQ_4_12(1.5);
+	 //  Class: Tactician doubles STAB
+	
     return (abilityAtk == ABILITY_ADAPTABILITY) ? UQ_4_12(2.0) : UQ_4_12(1.5);
+	
 }
 
 // Utility Umbrella holders take normal damage from what would be rain- and sun-weakened attacks.
@@ -9145,7 +9272,13 @@ static inline uq4_12_t GetBurnOrFrostBiteModifier(struct DamageCalculationData *
 static inline uq4_12_t GetCriticalModifier(bool32 isCrit)
 {
     if (isCrit)
+	// class: dancer crit damage increased	
+	{
+        if (HasClass(gBattlerAttacker, CLASS_DANCER))
+            return UQ_4_12(5.0); 
+	// class: dancer crit damage increased		
         return GetGenConfig(GEN_CONFIG_CRIT_MULTIPLIER) >= GEN_6 ? UQ_4_12(1.5) : UQ_4_12(2.0);
+}
     return UQ_4_12(1.0);
 }
 
@@ -9449,7 +9582,53 @@ s32 ApplyModifiersAfterDmgRoll(s32 dmg, struct DamageCalculationData *damageCalc
     DAMAGE_APPLY_MODIFIER(GetBurnOrFrostBiteModifier(damageCalcData, abilityAtk));
     DAMAGE_APPLY_MODIFIER(GetZMaxMoveAgainstProtectionModifier(damageCalcData));
     DAMAGE_APPLY_MODIFIER(GetOtherModifiers(damageCalcData, typeEffectivenessModifier, abilityAtk, abilityDef, holdEffectAtk, holdEffectDef));
+    // Champion/hero class: scale total outgoing and incoming damage
+if (HasClass(damageCalcData->battlerAtk, CLASS_CHAMPION))
+    DAMAGE_APPLY_MODIFIER(UQ_4_12(1.50)); // +50% outgoing damage
 
+if (HasClass(damageCalcData->battlerDef, CLASS_CHAMPION))
+    DAMAGE_APPLY_MODIFIER(UQ_4_12(1.25)); // +25% incoming damage
+	//Class: Champion/hero hook
+	 // Defender class: scale total outgoing and incoming damage
+if (HasClass(damageCalcData->battlerAtk, CLASS_DEFENDER))
+    DAMAGE_APPLY_MODIFIER(UQ_4_12(.70)); // -30% outgoing damage
+
+if (HasClass(damageCalcData->battlerDef, CLASS_DEFENDER))
+    DAMAGE_APPLY_MODIFIER(UQ_4_12(.60)); // -40% incoming damage
+	//Class: Defender hook
+	// Warlock class: scale total outgoing damage
+if (HasClass(damageCalcData->battlerAtk, CLASS_WARLOCK))
+    DAMAGE_APPLY_MODIFIER(UQ_4_12(1.80)); // +100% outgoing damage
+	// Warlock class: scale total outgoing damage
+	
+	
+	//damage challenge modifiers
+	// --- Challenge flags: halve player's outgoing damage by category ---
+if (IsOnPlayerSide(damageCalcData->battlerAtk))
+{
+    u32 move = damageCalcData->move;  // use the move for this calc
+
+    if (FlagGet(FLAG_DAMAGE_PHYSICAL) && IsBattleMovePhysical(move))
+        DAMAGE_APPLY_MODIFIER(UQ_4_12(0.50));  // halve physical attacks
+
+    if (FlagGet(FLAG_DAMAGE_SPECIAL) && IsBattleMoveSpecial(move))
+        DAMAGE_APPLY_MODIFIER(UQ_4_12(0.50));  // halve special attacks
+}
+	//damage challenge modifiers
+	
+    // --- New Game Plus enemy damage reduction ---
+    // VAR_NEWGAMEPLUS stores whole percents:
+    if (!IsOnPlayerSide(damageCalcData->battlerDef))
+    {
+        u32 reductionPercent = VarGet(VAR_NEWGAMEPLUS);
+
+        // optional safety cap
+        if (reductionPercent > 80)
+            reductionPercent = 80;
+
+        // 100% = 1.0, 99% = 0.99, etc.
+        DAMAGE_APPLY_MODIFIER((UQ_4_12(1.0) * (100 - reductionPercent)) / 100);
+    }
     return dmg;
 }
 
@@ -9485,6 +9664,21 @@ static inline s32 DoFixedDamageMoveCalc(struct DamageCalculationData *damageCalc
     return dmg;
 }
 
+//class system hook switchboard
+
+bool8 HasClass(u32 battlerId, u8 classId)
+{
+    if (classId >= NUM_CLASS_TYPES)
+        return FALSE;
+
+    struct Pokemon *mon = GetBattlerParty(battlerId);
+    u8 slot = gBattlerPartyIndexes[battlerId];
+    return GetMonData(&mon[slot], sClassToMonDataField[classId], NULL);
+}
+
+//class system hook switchboard
+
+
 static inline s32 DoMoveDamageCalc(struct DamageCalculationData *damageCalcData, u32 fixedBasePower, uq4_12_t typeEffectivenessModifier, u32 weather)
 {
     enum ItemHoldEffect holdEffectAtk, holdEffectDef;
@@ -9501,7 +9695,7 @@ static inline s32 DoMoveDamageCalc(struct DamageCalculationData *damageCalcData,
     holdEffectDef = GetBattlerHoldEffect(damageCalcData->battlerDef, TRUE);
     abilityAtk = GetBattlerAbility(damageCalcData->battlerAtk);
     abilityDef = GetBattlerAbility(damageCalcData->battlerDef);
-
+	
     return DoMoveDamageCalcVars(damageCalcData, fixedBasePower, typeEffectivenessModifier, weather, holdEffectAtk, holdEffectDef, abilityAtk, abilityDef);
 }
 
@@ -9662,7 +9856,12 @@ static inline void MulByTypeEffectiveness(uq4_12_t *modifier, u32 move, u32 move
             gSpecialStatuses[battlerDef].teraShellAbilityDone = TRUE;
         }
     }
-
+	// Enforcer class: double super-effective type effectiveness
+if (HasClass(battlerAtk, CLASS_ENFORCER) && mod > UQ_4_12(1.0))
+{
+    mod = uq4_12_multiply(mod, UQ_4_12(1.5));
+}
+// Enforcer class: double super-effective type effectiveness
     *modifier = uq4_12_multiply(*modifier, mod);
 }
 

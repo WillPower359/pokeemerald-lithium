@@ -2,6 +2,8 @@
 #include "event_data.h"
 #include "pokedex.h"
 
+
+
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
 #define TEMP_FLAGS_SIZE     (NUM_TEMP_FLAGS / 8)
 #define DAILY_FLAGS_SIZE    (NUM_DAILY_FLAGS / 8)
@@ -151,13 +153,13 @@ void ClearMysteryGiftFlags(void)
 void ClearMysteryGiftVars(void)
 {
     VarSet(VAR_GIFT_PICHU_SLOT, 0);
-    VarSet(VAR_GIFT_UNUSED_1, 0);
-    VarSet(VAR_GIFT_UNUSED_2, 0);
-    VarSet(VAR_GIFT_UNUSED_3, 0);
-    VarSet(VAR_GIFT_UNUSED_4, 0);
-    VarSet(VAR_GIFT_UNUSED_5, 0);
-    VarSet(VAR_GIFT_UNUSED_6, 0);
-    VarSet(VAR_GIFT_UNUSED_7, 0);
+//    VarSet(VAR_GIFT_UNUSED_1, 0);
+//    VarSet(VAR_GIFT_UNUSED_2, 0);
+//    VarSet(VAR_GIFT_UNUSED_3, 0);
+//    VarSet(VAR_GIFT_UNUSED_4, 0);
+//    VarSet(VAR_GIFT_UNUSED_5, 0);
+//    VarSet(VAR_GIFT_UNUSED_6, 0);
+//    VarSet(VAR_GIFT_UNUSED_7, 0);
 }
 
 void DisableResetRTC(void)

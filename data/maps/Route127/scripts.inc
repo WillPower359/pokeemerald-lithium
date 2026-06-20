@@ -65,6 +65,7 @@ Route127_EventScript_Koji::
 
 Route127_EventScript_RegisterKoji::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route127_Text_KojiRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_KOJI_1
@@ -75,4 +76,58 @@ Route127_EventScript_RematchKoji::
 	trainerbattle_rematch TRAINER_KOJI_1, Route127_Text_KojiRematchIntro, Route127_Text_KojiRematchDefeat
 	msgbox Route127_Text_KojiPostRematch, MSGBOX_AUTOCLOSE
 	end
+
+Route127_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route127_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 23, PalletTown_Mayor
+call Route127_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route127_EventScript_Resetcall:
+cleartrainerflag 0x176   //Camden
+cleartrainerflag 0x180   //Donny
+cleartrainerflag 0x29b   //Jonah
+cleartrainerflag 0x29c   //Henry
+cleartrainerflag 0x29d   //Roger
+cleartrainerflag 0x2a2   //Aidan
+cleartrainerflag 0x241   //Athena
+cleartrainerflag 0x2a0   //Koji 1
+return
+
+
+
+Route127_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x176   //Camden
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x180   //Donny
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x29b   //Jonah
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x29c   //Henry
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x29d   //Roger
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2a2   //Aidan
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x241   //Athena
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2a0   //Koji 1
+   call_if FALSE, RouteMod_EventScript_Increment
+  goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 4
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 

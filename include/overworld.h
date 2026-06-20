@@ -150,6 +150,7 @@ void SetMainCallback1(void (*cb)(void));
 void SetUnusedCallback(void *func);
 void CB2_NewGame(void);
 void CB2_WhiteOut(void);
+void ClearWorldModifierFlagsOnWhiteOut(void);	//white out hook
 void CB2_LoadMap(void);
 void CB2_ReturnToFieldContestHall(void);
 void CB2_ReturnToFieldCableClub(void);
@@ -180,5 +181,6 @@ enum ItemObtainFlags
     FLAG_SET_ITEM_OBTAINED,
 };
 bool8 GetSetItemObtained(u16 item, enum ItemObtainFlags caseId);
+
 
 #endif // GUARD_OVERWORLD_H

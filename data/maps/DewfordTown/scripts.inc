@@ -62,7 +62,16 @@ DewfordTown_EventScript_TownSign::
 	end
 
 DewfordTown_EventScript_GymSign::
+//route reset
+cleartrainerflag 0xb3   //Takao
+cleartrainerflag 0x1a9   //Jocelyn
+cleartrainerflag 0x1aa   //Laura
+cleartrainerflag 0x23c   //Brenden
+cleartrainerflag 0x23e   //Cristian
+cleartrainerflag 0x23d   //Lilith
+//route reset
 	msgbox DewfordTown_Text_GymSign, MSGBOX_SIGN
+
 	end
 
 DewfordTown_EventScript_HallSign::

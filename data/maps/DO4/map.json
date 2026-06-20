@@ -1,0 +1,31 @@
+{
+  "id": "MAP_DO4",
+  "name": "DO4",
+  "layout": "LAYOUT_DO4",
+  "music": "MUS_UNDERWATER",
+  "region_map_section": "MAPSEC_S_S_ANNE",
+  "requires_flash": false,
+  "weather": "WEATHER_UNDERWATER",
+  "map_type": "MAP_TYPE_UNDERWATER",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_DO2",
+      "offset": 0,
+      "direction": "emerge"
+    },
+    {
+      "map": "MAP_DO3",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

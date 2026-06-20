@@ -140,7 +140,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "ITEM_NUGGET",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET"
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [],
@@ -152,7 +152,7 @@
       "y": 35,
       "elevation": 3,
       "item": "ITEM_RARE_CANDY",
-      "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_RARE_CANDY"
+      "flag": "FLAG_TEMP_3"
     },
     {
       "type": "hidden_item",
@@ -160,7 +160,7 @@
       "y": 5,
       "elevation": 3,
       "item": "ITEM_ZINC",
-      "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC"
+      "flag": "FLAG_TEMP_2"
     }
   ]
 }

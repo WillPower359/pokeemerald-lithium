@@ -1,0 +1,248 @@
+ViridianPokecenter_MapScripts::
+	.byte 0
+
+Virdian_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_VIRDIAN_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Pewter_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_PEWTER_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Route3_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_ROUTE3
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Cerulean_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_CERULEAN_LAKE
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+
+Route10_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_ROUTE10
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Vermilion_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_VERMILION_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+
+
+Celadon_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_CELADON_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Saffron_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_SAFFRON_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Lavender_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_LAVENDER_TOWN
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Fuchsia_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_FUCHSIA_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Cinnabar_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_CINNABAR_ISLAND
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+//johto
+Cherrygrove_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_CHERRYGROVE_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Violet_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_VIOLET_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+
+Azalea_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_AZALEA_TOWN
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Goldenrod_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_GOLDENROD_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Ecruteak_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_ECRUTEAK_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Olivine_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_OLIVINE_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Cianwood_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_CIANWOOD_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Kobe_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_KOBE
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Mohagany_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_MAHOGANY_TOWN
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+Blackthorn_EventScript_HealLocation::
+lock
+faceplayer
+msgbox PalletTown_Text_HealLocation, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setrespawn HEAL_LOCATION_BLACKTHORN_CITY
+msgbox PalletTown_Text_HealLocationSet, MSGBOX_DEFAULT
+release
+end
+
+
+
+PalletTown_Text_HealLocation:
+.string  "Welcome traveler! Can I scan you into\n"
+.string  "our local recovery database?$"
+
+PalletTown_Text_HealLocationSet:
+.string  "You're all set adventurer. We'll \npick you up if things get dicey.$"
+

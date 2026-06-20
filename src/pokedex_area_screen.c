@@ -26,6 +26,8 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "config/pokedex_plus_hgss.h"
+#include "A File.h"
+
 
 // There are two types of indicators for the area screen to show where a Pokémon can occur:
 // - Area glows, which highlight any of the maps in MAP_GROUP_TOWNS_AND_ROUTES that have the species.
@@ -39,6 +41,11 @@
 #define MAP_GROUP_TOWNS_AND_ROUTES MAP_GROUP(MAP_PETALBURG_CITY)
 #define MAP_GROUP_DUNGEONS MAP_GROUP(MAP_METEOR_FALLS_1F_1R)
 #define MAP_GROUP_SPECIAL_AREA MAP_GROUP(MAP_SAFARI_ZONE_NORTHWEST)
+
+#define MAP_GROUP_KANTO MAP_GROUP(MAP_PALLET_TOWN)
+#define MAP_GROUP_JOHTO MAP_GROUP(MAP_TOHJO_FALLS)
+#define MAP_GROUP_SEVII MAP_GROUP(MAP_SEVII_ISLE1)
+#define MAP_GROUP_KANTO_DUNGEONS MAP_GROUP(MAP_MT_MOON2)
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
@@ -296,6 +303,150 @@ static bool8 DrawAreaGlow(void)
     return TRUE;
 }
 
+
+//pokedex hook
+static bool8 IsKantoMapSec(u16 mapSec)
+{
+    switch (mapSec)
+    {
+    case MAPSEC_PALLET_TOWN:
+    case MAPSEC_ROUTE_1:
+	case MAPSEC_VIRIDIAN_CITY:
+	case MAPSEC_PEWTER_CITY:
+	case MAPSEC_CERULEAN_CITY:
+	case MAPSEC_VERMILION_CITY:
+	case MAPSEC_CELADON_CITY:
+	case MAPSEC_SAFFRON_CITY:
+	case MAPSEC_LAVENDER_TOWN:
+	case MAPSEC_SILPH_CO:
+	case MAPSEC_ROCK_TUNNEL:	
+	case MAPSEC_FUCHSIA_CITY:
+	case MAPSEC_ROUTE_22:
+	case MAPSEC_VIRIDIAN_FOREST:
+	case MAPSEC_MT_MOON:
+	case MAPSEC_CERULEAN_CAVE:
+	case MAPSEC_UNDERGROUND_PATH:
+	case MAPSEC_DIGLETTS_CAVE:
+	case MAPSEC_ROUTE_2:
+	case MAPSEC_ROUTE_3:
+	case MAPSEC_ROUTE_4:
+	case MAPSEC_ROUTE_24:
+	case MAPSEC_ROUTE_25:
+	case MAPSEC_ROUTE_5:
+	case MAPSEC_ROUTE_6:
+	case MAPSEC_ROUTE_7:
+	case MAPSEC_ROUTE_8:
+	case MAPSEC_ROUTE_9:
+	case MAPSEC_ROUTE_10:
+	case MAPSEC_ROUTE_11:
+	case MAPSEC_WEEPTH_CHAMBER:
+	case MAPSEC_ROUTE_12:
+	case MAPSEC_ROUTE_13:
+	case MAPSEC_ROUTE_14:
+	case MAPSEC_ROUTE_15:
+	case MAPSEC_ROUTE_16:
+	case MAPSEC_ROUTE_17:
+	case MAPSEC_ROUTE_18:
+	case MAPSEC_ROUTE_19:
+	case MAPSEC_ROUTE_20:
+	case MAPSEC_ROUTE_21:
+	case MAPSEC_ALTERING_CAVE_FRLG:
+	case MAPSEC_CINNABAR_ISLAND:
+    // Add more MAPSEC_ constants from your Kanto expansion here
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool8 IsJohtoMapSec(u16 mapSec)
+{
+    switch (mapSec)
+    {
+    case MAPSEC_EMBER_SPA:
+    case MAPSEC_TOHJO_FALLS:
+    case MAPSEC_MONEAN_CHAMBER:
+    case MAPSEC_GREEN_PATH:
+    case MAPSEC_DILFORD_CHAMBER:
+	case MAPSEC_RIXY_CHAMBER:
+	case MAPSEC_S_S_ANNE:
+	case MAPSEC_POKEMON_MANSION:
+	case MAPSEC_SCUFIB_CHAMBER:
+	case MAPSEC_LIPTOO_CHAMBER:
+	case MAPSEC_OUTCAST_ISLAND:
+	case MAPSEC_BIRTH_ISLAND_FRLG:
+	case MAPSEC_CANYON_ENTRANCE:
+	case MAPSEC_DOTTED_HOLE:
+	case MAPSEC_FIERY_PATH2:
+	case MAPSEC_JAGGED_PASS2:
+	case MAPSEC_POWER_PLANT:
+	case MAPSEC_METEOR_FALLS2:
+	case MAPSEC_NAVEL_ROCK_FRLG:
+	case MAPSEC_POKEMON_TOWER:
+	case MAPSEC_ONE_ISLAND:
+	case MAPSEC_THREE_ISLE_PORT:
+	case MAPSEC_ROCKET_HIDEOUT:
+	case MAPSEC_ROCKET_WAREHOUSE:
+	case MAPSEC_ROUTE_4_POKECENTER:
+	case MAPSEC_ROUTE_10_POKECENTER:
+	case MAPSEC_ROUTE1:
+	case MAPSEC_ROUTE_23:
+	case MAPSEC_SEVII_ISLE_2:
+	case MAPSEC_SEVII_ISLE_3:
+	case MAPSEC_SEVII_ISLE_4:
+	case MAPSEC_SEVII_ISLE_6:
+	case MAPSEC_SEVII_ISLE_7:
+	case MAPSEC_TANOBY_CHAMBERS:
+	case MAPSEC_VIAPOIS_CHAMBER:
+	case MAPSEC_TANOBY_KEY:
+	case MAPSEC_AQUA_HIDEOUT_OLD:
+	case MAPSEC_TANOBY_RUINS:
+	case MAPSEC_THREE_ISLE_PATH:
+	case MAPSEC_POKEMON_LEAGUE:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool8 IsSeviiMapSec(u16 mapSec)
+{
+    switch (mapSec)
+    {
+    case MAPSEC_SEVII_ISLE_1:
+    case MAPSEC_TREASURE_BEACH:
+    case MAPSEC_KINDLE_ROAD:
+    case MAPSEC_MT_EMBER:
+    case MAPSEC_TWO_ISLAND:
+    case MAPSEC_CAPE_BRINK:
+    case MAPSEC_THREE_ISLAND:
+    case MAPSEC_BOND_BRIDGE:
+    case MAPSEC_BERRY_FOREST:
+    case MAPSEC_FOUR_ISLAND:
+    case MAPSEC_ICEFALL_CAVE:
+    case MAPSEC_FIVE_ISLAND:
+    case MAPSEC_FIVE_ISLE_MEADOW:
+    case MAPSEC_MEMORIAL_PILLAR:
+    case MAPSEC_RESORT_GORGEOUS:
+    case MAPSEC_LOST_CAVE:
+    case MAPSEC_SIX_ISLAND:
+    case MAPSEC_WATER_PATH:
+    case MAPSEC_RUIN_VALLEY:
+    case MAPSEC_PATTERN_BUSH:
+    case MAPSEC_SEVEN_ISLAND:
+    case MAPSEC_SEVAULT_CANYON:
+	case MAPSEC_TRAINER_TOWER:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool8 IsHoennMapSec(u16 mapSec)
+{
+    return !IsKantoMapSec(mapSec) && !IsJohtoMapSec(mapSec) && !IsSeviiMapSec(mapSec);
+}
+//pokedex hook
 static void FindMapsWithMon(u16 species)
 {
     u16 i;
@@ -339,17 +490,56 @@ static void FindMapsWithMon(u16 species)
     }
 
     // Add regular species to the area map
+
+
     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
     {
+		//continent hook
+
+//    u16 mapSec = GetRegionMapSectionId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+u16 mapSec = GetRegionMapSectionId(
+    gWildMonHeaders[i].mapGroup,
+    gWildMonHeaders[i].mapNum
+);
+
+// Only Hoenn needs special mapsec correction
+if (GetActivePokedexAreaMap() == 0) // HOENN
+{
+    mapSec = CorrectSpecialMapSecId(mapSec);
+}
+
+    // Only show mons from the region currently shown on the map
+
+//    if (IsPlayerInJohto() && !IsJohtoMapSec(mapSec))
+//        continue;
+//    if (IsPlayerInKanto() && !IsKantoMapSec(mapSec))
+//        continue;
+//    if (IsPlayerInSevii() && !IsSeviiMapSec(mapSec))
+//        continue;
+//    if (IsPlayerInHoenn() && !IsHoennMapSec(mapSec))
+//        continue;
+
+
+
+//continent hook
         if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], species))
         {
             switch (gWildMonHeaders[i].mapGroup)
             {
             case MAP_GROUP_TOWNS_AND_ROUTES:
-                SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+
+				//continents hook
+				case MAP_GROUP_KANTO:
+				case MAP_GROUP_JOHTO:
+				case MAP_GROUP_SEVII:
+				//continents hook
+		       SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;
             case MAP_GROUP_DUNGEONS:
             case MAP_GROUP_SPECIAL_AREA:
+			//continents hook
+			case MAP_GROUP_KANTO_DUNGEONS:
+			//continents hook
                 SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;
             }
@@ -371,15 +561,51 @@ static void FindMapsWithMon(u16 species)
     }
 }
 
+static bool8 DoesMapSectionBelongToActiveAreaMap(u16 mapSec)
+{
+    switch (GetActivePokedexAreaMap())
+    {
+    case 1: // KANTO
+        return IsKantoMapSec(mapSec);
+
+    case 2: // JOHTO
+        return IsJohtoMapSec(mapSec);
+
+    case 3: // SEVII
+        return IsSeviiMapSec(mapSec);
+
+    default: // 0 = HOENN
+        return IsHoennMapSec(mapSec);
+    }
+}
+
+
+//static void SetAreaHasMon(u16 mapGroup, u16 mapNum)
+//{
+//    if (sPokedexAreaScreen->numOverworldAreas < MAX_AREA_HIGHLIGHTS)
+//    {
+//        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].mapGroup = mapGroup;
+//        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].mapNum = mapNum;
+//        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].regionMapSectionId = CorrectSpecialMapSecId(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
+//		sPokedexAreaScreen->numOverworldAreas++;
+//    }
+//}
+
 static void SetAreaHasMon(u16 mapGroup, u16 mapNum)
 {
-    if (sPokedexAreaScreen->numOverworldAreas < MAX_AREA_HIGHLIGHTS)
-    {
-        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].mapGroup = mapGroup;
-        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].mapNum = mapNum;
-        sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].regionMapSectionId = CorrectSpecialMapSecId(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
-        sPokedexAreaScreen->numOverworldAreas++;
-    }
+//    if (sPokedexAreaScreen->numOverworldAreas >= MAX_AREA_HIGHLIGHTS)
+//        return;
+
+    u16 mapSec = CorrectSpecialMapSecId(
+        Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId
+    );
+
+    if (!DoesMapSectionBelongToActiveAreaMap(mapSec))
+        return;
+
+    sPokedexAreaScreen->overworldAreasWithMons[
+        sPokedexAreaScreen->numOverworldAreas++
+    ].regionMapSectionId = mapSec;
 }
 
 static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
@@ -388,8 +614,14 @@ static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
 
     if (sPokedexAreaScreen->numSpecialAreas < MAX_AREA_MARKERS)
     {
-        u16 regionMapSectionId = GetRegionMapSectionId(mapGroup, mapNum);
-        if (regionMapSectionId < MAPSEC_NONE)
+ //       u16 regionMapSectionId = GetRegionMapSectionId(mapGroup, mapNum);
+u16 regionMapSectionId =
+    CorrectSpecialMapSecId(GetRegionMapSectionId(mapGroup, mapNum));
+	
+	if (!DoesMapSectionBelongToActiveAreaMap(regionMapSectionId))
+    return;
+//end hook 
+ if (regionMapSectionId < MAPSEC_NONE)
         {
             // Don't highlight the area if it's a moving area (Marine/Terra Cave)
             for (i = 0; i < ARRAY_COUNT(sMovingRegionMapSections); i++)
@@ -406,18 +638,28 @@ static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
             }
 
             // Check if this special area is already being tracked
-            for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
-            {
-                if (sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] == regionMapSectionId)
-                    break;
-            }
+//            for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
+//            {
+//                if (sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] == regionMapSectionId)
+//                    break;
+//            }
 
-            if (i == sPokedexAreaScreen->numSpecialAreas)
-            {
-                // New special area
-                sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] = regionMapSectionId;
-                sPokedexAreaScreen->numSpecialAreas++;
-            }
+ //           if (i == sPokedexAreaScreen->numSpecialAreas)
+ //           {
+ //               // New special area
+ //               sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] = regionMapSectionId;
+ //               sPokedexAreaScreen->numSpecialAreas++;
+ //           }
+ for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
+{
+    if (sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] == regionMapSectionId)
+        return;
+}
+
+sPokedexAreaScreen->specialAreaRegionMapSectionIds[
+    sPokedexAreaScreen->numSpecialAreas++
+] = regionMapSectionId;
+
         }
     }
 }

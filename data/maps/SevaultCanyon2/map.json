@@ -1,0 +1,26 @@
+{
+  "id": "MAP_SEVAULT_CANYON2",
+  "name": "SevaultCanyon2",
+  "layout": "LAYOUT_SEVAULT_CANYON2",
+  "music": "MUS_RG_SS_ANNE",
+  "region_map_section": "MAPSEC_SEVAULT_CANYON",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SEVAULT_CANYON1",
+      "offset": -20,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

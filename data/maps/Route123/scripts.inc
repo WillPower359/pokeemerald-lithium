@@ -34,6 +34,79 @@ Route123_EventScript_RouteSign::
 	msgbox Route123_Text_RouteSign, MSGBOX_SIGN
 	end
 
+Route123_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route123_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 5, PalletTown_Mayor
+call Route123_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route123_EventScript_Resetcall:
+cleartrainerflag 0x5c   //Wendy
+cleartrainerflag 0x4b   //Braxton
+cleartrainerflag 0x27   //Violet
+cleartrainerflag 0xee   //Cameron 1
+cleartrainerflag 0xf9   //Jacki 1
+cleartrainerflag 0x1e4   //Miu and Yuki
+cleartrainerflag 0x6a   //Kindra
+cleartrainerflag 0x1d   //Fredrick
+cleartrainerflag 0xc   //Alberto
+cleartrainerflag 0xd   //Ed
+cleartrainerflag 0x1f9   //Kayley
+cleartrainerflag 0x1f8   //Jonas
+cleartrainerflag 0x1f7   //Jazmyn
+cleartrainerflag 0x21b   //Davis
+cleartrainerflag 0xc3   //Fernando 1
+return
+
+
+
+Route123_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x5c   //Wendy
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x4b   //Braxton
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xee   //Cameron 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xf9   //Jacki 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1e4   //Miu and Yuki
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x6a   //Kindra
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1d   //Fredrick
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xc   //Alberto
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xd   //Ed
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1f9   //Kayley
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1f8   //Jonas
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1f7   //Jazmyn
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x21b   //Davis
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xc3   //Fernando 1
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 8
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
+
 Route123_EventScript_RouteSignMtPyre::
 	msgbox Route123_Text_RouteSignMtPyre, MSGBOX_SIGN
 	end
@@ -52,6 +125,7 @@ Route123_EventScript_Braxton::
 	msgbox Route123_Text_BraxtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+//currently bugged
 Route123_EventScript_Violet::
 	trainerbattle_single TRAINER_VIOLET, Route123_Text_VioletIntro, Route123_Text_VioletDefeat
 	msgbox Route123_Text_VioletPostBattle, MSGBOX_AUTOCLOSE
@@ -67,6 +141,7 @@ Route123_EventScript_Cameron::
 
 Route123_EventScript_RegisterCameron::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route123_Text_CameronRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_CAMERON_1
@@ -88,6 +163,7 @@ Route123_EventScript_Jacki::
 
 Route123_EventScript_RegisterJacki::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route123_Text_JackiRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_JACKI_1
@@ -159,6 +235,7 @@ Route123_EventScript_Fernando::
 
 Route123_EventScript_RegisterFernando::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route123_Text_FernandoRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_FERNANDO_1

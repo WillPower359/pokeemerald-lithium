@@ -131,8 +131,8 @@
 
 // Candy
 #define ITEM_RARE_CANDY 102
-#define ITEM_EXP_CANDY_XS 103
-#define ITEM_EXP_CANDY_S 104
+#define ITEM_TRAINER_CREST 103
+#define ITEM_MYSTERY_SEAL 104
 #define ITEM_EXP_CANDY_M 105
 #define ITEM_EXP_CANDY_L 106
 #define ITEM_EXP_CANDY_XL 107
@@ -768,16 +768,16 @@
 #define ITEM_TM48 629
 #define ITEM_TM49 630
 #define ITEM_TM50 631
-#define ITEM_TM51 632
-#define ITEM_TM52 633
-#define ITEM_TM53 634
-#define ITEM_TM54 635
-#define ITEM_TM55 636
-#define ITEM_TM56 637
-#define ITEM_TM57 638
-#define ITEM_TM58 639
-#define ITEM_TM59 640
-#define ITEM_TM60 641
+#define ITEM_TM51 632  //Leaf blade
+#define ITEM_TM52 633  //Rock slide
+#define ITEM_TM53 634  //Hyper Voice
+#define ITEM_TM54 635  //Poison Fang
+#define ITEM_TM55 636  //Brave Bird
+#define ITEM_TM56 637  //Cross Chop
+#define ITEM_TM57 638  //Fire Punch
+#define ITEM_TM58 639  //Ice Punch
+#define ITEM_TM59 640  //Thunderpunch
+#define ITEM_TM60 641  //Chunch
 #define ITEM_TM61 642
 #define ITEM_TM62 643
 #define ITEM_TM63 644

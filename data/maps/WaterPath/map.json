@@ -1,0 +1,36 @@
+{
+  "id": "MAP_WATER_PATH",
+  "name": "WaterPath",
+  "layout": "LAYOUT_WATER_PATH",
+  "music": "MUS_CABLE_CAR",
+  "region_map_section": "MAPSEC_WATER_PATH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SIX_ISLAND",
+      "offset": 40,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_RUIN_VALLEY",
+      "offset": 80,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_WATER_PATH2",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

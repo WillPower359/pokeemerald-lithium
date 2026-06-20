@@ -198,6 +198,60 @@ Route103_EventScript_Man::
 Route103_EventScript_RouteSign::
 	msgbox Route103_Text_RouteSign, MSGBOX_SIGN
 	end
+	
+Route103_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route103_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 19, PalletTown_Mayor
+call Route103_EventScript_Resetcall		
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route103_EventScript_Resetcall:
+cleartrainerflag 0x24   //Daisy
+cleartrainerflag 0x1e1   //Amy and Liv 1
+cleartrainerflag 0x150   //Andrew
+cleartrainerflag 0x125   //Miguel 1
+cleartrainerflag 0x2be   //Marcos
+cleartrainerflag 0x2bf   //Rhett
+cleartrainerflag 0x2df   //Pete
+cleartrainerflag 0x2e0   //Isabelle
+return
+
+
+
+Route103_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x24   //Daisy
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1e1   //Amy and Liv 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x150   //Andrew
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x125   //Miguel 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2be   //Marcos
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2bf   //Rhett
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2df   //Pete
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2e0   //Isabelle
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging	
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 4
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route103_EventScript_Daisy::
 	trainerbattle_single TRAINER_DAISY, Route103_Text_DaisyIntro, Route103_Text_DaisyDefeated
@@ -213,6 +267,7 @@ Route103_EventScript_Amy::
 
 Route102_EventScript_AmyRegisterMatchCallAfterBattle::
 	msgbox Route103_Text_AmyLivRegister, MSGBOX_DEFAULT
+	giveitem ITEM_TRAINER_CREST
 	register_matchcall TRAINER_AMY_AND_LIV_1
 	release
 	end
@@ -255,6 +310,7 @@ Route103_EventScript_Miguel::
 
 Route102_EventScript_MiguelRegisterMatchCallAfterBattle::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route103_Text_MiguelRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_MIGUEL_1

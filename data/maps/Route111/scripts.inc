@@ -458,6 +458,7 @@ Route111_EventScript_Dusty::
 
 Route111_EventScript_RegisterDusty::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route111_Text_DustyRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_DUSTY_1
@@ -494,6 +495,7 @@ Route111_EventScript_Wilton::
 
 Route111_EventScript_RegisterWilton::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route111_Text_WiltonRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_WILTON_1
@@ -515,6 +517,7 @@ Route111_EventScript_Brooke::
 
 Route111_EventScript_RegisterBrooke::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route111_Text_BrookeRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_BROOKE_1
@@ -564,6 +567,90 @@ Route111_EventScript_Branden::
 Route111_EventScript_TrainerHillSign::
 	msgbox Route111_Text_TrainerHillSign, MSGBOX_SIGN
 	end
+	
+Route111_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route111_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 2, PalletTown_Mayor
+call Route111_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route111_EventScript_Resetcall:
+cleartrainerflag 0x124   //Victor
+cleartrainerflag 0x12b   //Victoria
+cleartrainerflag 0x25e   //Vivi
+cleartrainerflag 0x138   //Vicky
+cleartrainerflag 0xd3   //Drew
+cleartrainerflag 0x1d5   //Heidi
+cleartrainerflag 0xd4   //Beau
+cleartrainerflag 0x1d6   //Becky
+cleartrainerflag 0x2c   //Dusty 1
+cleartrainerflag 0xda   //Travis
+cleartrainerflag 0x1dc   //Irene
+cleartrainerflag 0xbd   //Daisuke
+cleartrainerflag 0x4e   //Wilton 1
+cleartrainerflag 0x5e   //Brooke 1
+cleartrainerflag 0x2c3   //Hayden
+cleartrainerflag 0x2c2   //Bianca
+cleartrainerflag 0x2c0   //Tyron
+cleartrainerflag 0x2c1   //Celina
+cleartrainerflag 0x2e7   //Celia
+cleartrainerflag 0x2e8   //Bryan
+cleartrainerflag 0x2e9   //Branden
+return
+
+
+
+
+Route111_EventScript_Challenging:
+setvar VAR_TEMP_D, 0
+checktrainerflag 0xd3   //Drew
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x1d5   //Heidi
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0xd4   //Beau
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x1d6   //Becky
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2c   //Dusty 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0xda   //Travis
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x1dc   //Irene
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x4e   //Wilton 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x5e   //Brooke 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2c3   //Hayden
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2c2   //Bianca
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2c0   //Tyron
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2c1   //Celina
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2e7   //Celia
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2e8   //Bryan
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2e9   //Branden
+   call_if FALSE, RouteMod_EventScript_IncrementD
+   goto_if_gt VAR_TEMP_D, 0, PalletTown_EventScript_StillChallengingD
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 10
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route111_Text_BattleOurFamily:
 	.string "Hello! I take it you're a traveler.\p"

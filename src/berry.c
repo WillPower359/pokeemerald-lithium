@@ -18,20 +18,20 @@
 static u16 BerryTypeToItemId(u16 berry);
 static u8 BerryTreeGetNumStagesWatered(struct BerryTree *tree);
 static u8 GetNumStagesWateredByBerryTreeId(u8 id);
-static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water);
+//static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water);
 static u8 CalcBerryYield(struct BerryTree *tree);
 static u8 GetBerryCountByBerryTreeId(u8 id);
 static u16 GetStageDurationByBerryType(u8);
 static u8 GetDrainRateByBerryType(u8);
-static u8 GetWaterBonusByBerryType(u8);
-static u8 GetWeedingBonusByBerryType(u8);
-static u8 GetPestsBonusByBerryType(u8);
+//static u8 GetWaterBonusByBerryType(u8);
+//static u8 GetWeedingBonusByBerryType(u8);
+//static u8 GetPestsBonusByBerryType(u8);
 static void SetTreeMutations(u8 id, u8 berry);
 static u8 GetTreeMutationValue(u8 id);
 static u16 GetBerryPestSpecies(u8 berryId);
 static void TryForWeeds(struct BerryTree *tree);
 static void TryForPests(struct BerryTree *tree);
-static void AddTreeBonus(struct BerryTree *tree, u8 bonus);
+//static void AddTreeBonus(struct BerryTree *tree, u8 bonus);
 
 // Check include/config/overworld.h configs and throw an error if illegal
 #if OW_BERRY_GROWTH_RATE < GEN_3 || (OW_BERRY_GROWTH_RATE > GEN_7 && OW_BERRY_GROWTH_RATE != GEN_6_ORAS)
@@ -59,11 +59,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_RED,
         .size = 20,
-        .maxYield = YIELD_RATE(3, 5, 15, 20),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
         .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Blooms with delicate pretty flowers."),
         .description2 = COMPOUND_STRING("The bright red Berry is very spicy."),
-        .growthDuration = GROWTH_DURATION(12, 12, 18, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 48, 16, 24),
         .spicy = 10,
         .dry = 0,
         .sweet = 0,
@@ -82,11 +82,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_PURPLE,
         .size = 80,
-        .maxYield = YIELD_RATE(3, 5, 15, 20),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
         .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The Berry's thick skin and fruit are"),
         .description2 = COMPOUND_STRING("very tough. It is dry-tasting all over."),
-        .growthDuration = GROWTH_DURATION(12, 12, 18, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 10,
         .sweet = 0,
@@ -105,11 +105,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_PINK,
         .size = 40,
-        .maxYield = YIELD_RATE(3, 5, 15, 20),
-        .minYield = YIELD_RATE(2, 2, 4, 4),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("Very sweet and delicious."),
         .description2 = COMPOUND_STRING("Also very tender - handle with care."),
-        .growthDuration = GROWTH_DURATION(12, 12, 18, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 10,
@@ -128,11 +128,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 32,
-        .maxYield = YIELD_RATE(3, 5, 15, 20),
-        .minYield = YIELD_RATE(2, 2, 4, 4),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("If the leaves grow long and curly,"),
         .description2 = COMPOUND_STRING("the Berry seems to grow very bitter."),
-        .growthDuration = GROWTH_DURATION(12, 12, 18, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 120, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 0,
@@ -151,11 +151,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_YELLOW,
         .size = 50,
-        .maxYield = YIELD_RATE(3, 5, 15, 20),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
         .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The hard Berry is dense with a rich"),
         .description2 = COMPOUND_STRING("juice. It is quite sour."),
-        .growthDuration = GROWTH_DURATION(12, 12, 18, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 0,
@@ -174,11 +174,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_RED,
         .size = 28,
-        .maxYield = YIELD_RATE(3, 5, 15, 22),
-        .minYield = YIELD_RATE(2, 2, 2, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("Grows slower than Cheri and others."),
         .description2 = COMPOUND_STRING("The smaller the Berry, the tastier."),
-        .growthDuration = GROWTH_DURATION(16, 16, 24, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 10,
         .dry = 0,
         .sweet = 10,
@@ -197,11 +197,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_BLUE,
         .size = 35,
-        .maxYield = YIELD_RATE(3, 5, 15, 20),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
         .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("A peculiar Berry with a mix of flavors."),
         .description2 = COMPOUND_STRING("Berries grow in half a day."),
-        .growthDuration = GROWTH_DURATION(12, 16, 24, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 10,
         .dry = 10,
         .sweet = 10,
@@ -220,11 +220,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PINK,
         .size = 47,
-        .maxYield = YIELD_RATE(3, 5, 15, 20),
-        .minYield = YIELD_RATE(2, 2, 4, 4),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("Loves sunlight. The Berry's color"),
         .description2 = COMPOUND_STRING("grows vivid when exposed to the sun."),
-        .growthDuration = GROWTH_DURATION(12, 16, 24, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 120, 16, 24),
         .spicy = 10,
         .dry = 10,
         .sweet = 10,
@@ -243,8 +243,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 34,
-        .maxYield = YIELD_RATE(2, 5, 20, 18),
-        .minYield = YIELD_RATE(1, 2, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Slow to grow. If raised with loving"),
         .description2 = COMPOUND_STRING("care, it may grow two Berries."),
         .growthDuration = GROWTH_DURATION(48, 48, 72, 48, 32, 48),
@@ -266,8 +266,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_YELLOW,
         .size = 95,
-        .maxYield = YIELD_RATE(3, 5, 20, 27),
-        .minYield = YIELD_RATE(2, 2, 3, 3),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Closely related to Oran. The large"),
         .description2 = COMPOUND_STRING("Berry has a well-rounded flavor."),
         .growthDuration = GROWTH_DURATION(24, 32, 48, 48, 32, 48),
@@ -289,11 +289,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_RED,
         .size = 100,
-        .maxYield = YIELD_RATE(3, 5, 15, 15),
-        .minYield = YIELD_RATE(2, 1, 3, 3),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The Berry, which looks chewed up,"),
         .description2 = COMPOUND_STRING("brims with spicy substances."),
-        .growthDuration = GROWTH_DURATION(24, 20, 30, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 10,
         .dry = 0,
         .sweet = 0,
@@ -312,11 +312,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PURPLE,
         .size = 115,
-        .maxYield = YIELD_RATE(3, 5, 15, 15),
-        .minYield = YIELD_RATE(2, 1, 3, 3),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("The Berry is said to have grown lumpy"),
         .description2 = COMPOUND_STRING("to help Pokémon grip it."),
-        .growthDuration = GROWTH_DURATION(24, 20, 30, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 0,
         .dry = 10,
         .sweet = 0,
@@ -335,11 +335,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PINK,
         .size = 126,
-        .maxYield = YIELD_RATE(3, 5, 15, 15),
-        .minYield = YIELD_RATE(2, 1, 3, 3),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("The Berry turns curvy as it grows."),
         .description2 = COMPOUND_STRING("The curvier, the sweeter and tastier."),
-        .growthDuration = GROWTH_DURATION(24, 20, 30, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 120, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 10,
@@ -358,11 +358,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 64,
-        .maxYield = YIELD_RATE(3, 5, 15, 15),
-        .minYield = YIELD_RATE(2, 1, 3, 3),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The flower is dainty. It is rare in its"),
         .description2 = COMPOUND_STRING("ability to grow without light."),
-        .growthDuration = GROWTH_DURATION(24, 20, 30, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 0,
@@ -381,11 +381,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_YELLOW,
         .size = 223,
-        .maxYield = YIELD_RATE(3, 5, 15, 15),
-        .minYield = YIELD_RATE(2, 1, 3, 3),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("The Berry is very big and sour."),
         .description2 = COMPOUND_STRING("It takes at least a day to grow."),
-        .growthDuration = GROWTH_DURATION(24, 20, 30, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 120, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 0,
@@ -404,11 +404,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_RED,
         .size = 120,
-        .maxYield = YIELD_RATE(6, 10, 15, 20),
-        .minYield = YIELD_RATE(3, 2, 3, 4),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The red Berry tastes slightly spicy."),
         .description2 = COMPOUND_STRING("It grows quickly in just four hours."),
-        .growthDuration = GROWTH_DURATION(4, 8, 12, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 10,
         .dry = 10,
         .sweet = 0,
@@ -427,11 +427,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_PURPLE,
         .size = 108,
-        .maxYield = YIELD_RATE(6, 10, 15, 20),
-        .minYield = YIELD_RATE(3, 2, 3, 4),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("The Berry is blue on the outside, but"),
         .description2 = COMPOUND_STRING("it blackens the mouth when eaten."),
-        .growthDuration = GROWTH_DURATION(4, 8, 12, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 0,
         .dry = 10,
         .sweet = 10,
@@ -450,11 +450,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_PINK,
         .size = 77,
-        .maxYield = YIELD_RATE(6, 10, 15, 20),
-        .minYield = YIELD_RATE(3, 2, 3, 4),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("This Berry was the seventh"),
         .description2 = COMPOUND_STRING("discovered in the world. It is sweet."),
-        .growthDuration = GROWTH_DURATION(4, 8, 12, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 120, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 10,
@@ -473,11 +473,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 74,
-        .maxYield = YIELD_RATE(6, 10, 15, 20),
-        .minYield = YIELD_RATE(3, 2, 3, 4),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The flower is small and white. It has a"),
         .description2 = COMPOUND_STRING("delicate balance of bitter and sour."),
-        .growthDuration = GROWTH_DURATION(4, 8, 12, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 0,
@@ -496,11 +496,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_YELLOW,
         .size = 80,
-        .maxYield = YIELD_RATE(6, 10, 15, 20),
-        .minYield = YIELD_RATE(3, 2, 3, 4),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("Weak against wind and cold."),
         .description2 = COMPOUND_STRING("The fruit is spicy and the skin, sour."),
-        .growthDuration = GROWTH_DURATION(4, 8, 12, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 10,
         .dry = 0,
         .sweet = 0,
@@ -519,8 +519,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_RED,
         .size = 135,
-        .maxYield = YIELD_RATE(6, 5, 20, 26),
-        .minYield = YIELD_RATE(2, 1, 1, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("However much it is watered,"),
         .description2 = COMPOUND_STRING("it only grows up to six Berries."),
         .growthDuration = GROWTH_DURATION(12, 32, 48, 48, 32, 48),
@@ -542,8 +542,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_BLUE,
         .size = 150,
-        .maxYield = YIELD_RATE(6, 5, 20, 26),
-        .minYield = YIELD_RATE(2, 1, 1, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("A rare variety shaped like a root."),
         .description2 = COMPOUND_STRING("Grows a very large flower."),
         .growthDuration = GROWTH_DURATION(12, 32, 48, 48, 32, 48),
@@ -565,11 +565,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_YELLOW,
         .size = 110,
-        .maxYield = YIELD_RATE(6, 5, 20, 26),
-        .minYield = YIELD_RATE(2, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("Loves water. Grows strong even in"),
         .description2 = COMPOUND_STRING("locations with constant rainfall."),
-        .growthDuration = GROWTH_DURATION(12, 32, 48, 48, 32, 48),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 10,
         .dry = 0,
         .sweet = 10,
@@ -588,8 +588,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 162,
-        .maxYield = YIELD_RATE(6, 5, 20, 26),
-        .minYield = YIELD_RATE(2, 1, 1, 2),
+        .maxYield = YIELD_RATE(12, 5, 20, 26),
+        .minYield = YIELD_RATE(5, 2, 2, 2),
         .description1 = COMPOUND_STRING("A Berry that is very valuable and"),
         .description2 = COMPOUND_STRING("rarely seen. It is very delicious."),
         .growthDuration = GROWTH_DURATION(12, 32, 48, 48, 32, 48),
@@ -611,11 +611,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_YELLOW,
         .size = 149,
-        .maxYield = YIELD_RATE(6, 5, 20, 26),
-        .minYield = YIELD_RATE(2, 1, 1, 2),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Despite its tenderness and round"),
         .description2 = COMPOUND_STRING("shape, the Berry is unimaginably sour."),
-        .growthDuration = GROWTH_DURATION(12, 32, 48, 48, 32, 48),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 10,
         .sweet = 10,
@@ -634,11 +634,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_RED,
         .size = 200,
-        .maxYield = YIELD_RATE(4, 5, 20, 26),
-        .minYield = YIELD_RATE(2, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("The Berry is lip-bendingly spicy."),
         .description2 = COMPOUND_STRING("It takes time to grow."),
-        .growthDuration = GROWTH_DURATION(24, 32, 48, 48, 32, 48),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 20,
         .dry = 10,
         .sweet = 0,
@@ -657,11 +657,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PURPLE,
         .size = 75,
-        .maxYield = YIELD_RATE(4, 10, 15, 15),
-        .minYield = YIELD_RATE(2, 2, 3, 3),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("A Berry from an ancient era. May not"),
         .description2 = COMPOUND_STRING("grow unless planted in quantity."),
-        .growthDuration = GROWTH_DURATION(24, 24, 36, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 120, 16, 24),
         .spicy = 0,
         .dry = 20,
         .sweet = 10,
@@ -680,11 +680,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PINK,
         .size = 140,
-        .maxYield = YIELD_RATE(4, 10, 15, 15),
-        .minYield = YIELD_RATE(2, 2, 3, 3),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("A Berry that is widely said to have"),
         .description2 = COMPOUND_STRING("a finely balanced flavor."),
-        .growthDuration = GROWTH_DURATION(24, 24, 36, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 20,
@@ -703,11 +703,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_GREEN,
         .size = 226,
-        .maxYield = YIELD_RATE(4, 10, 15, 15),
-        .minYield = YIELD_RATE(2, 2, 3, 3),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A rare variety that is overgrown with"),
         .description2 = COMPOUND_STRING("hair. It is quite bitter."),
-        .growthDuration = GROWTH_DURATION(24, 24, 36, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 0,
@@ -726,11 +726,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_YELLOW,
         .size = 285,
-        .maxYield = YIELD_RATE(4, 10, 15, 15),
-        .minYield = YIELD_RATE(2, 2, 3, 3),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Quite sour. Just one bite makes it"),
         .description2 = COMPOUND_STRING("impossible to taste for three days."),
-        .growthDuration = GROWTH_DURATION(24, 24, 36, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 10,
         .dry = 0,
         .sweet = 0,
@@ -749,11 +749,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_RED,
         .size = 133,
-        .maxYield = YIELD_RATE(2, 15, 15, 15),
-        .minYield = YIELD_RATE(1, 2, 3, 3),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("The vividly red Berry is very spicy."),
         .description2 = COMPOUND_STRING("Its warts secrete a spicy substance."),
-        .growthDuration = GROWTH_DURATION(72, 60, 90, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 120, 16, 24),
         .spicy = 40,
         .dry = 10,
         .sweet = 0,
@@ -772,11 +772,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_PURPLE,
         .size = 244,
-        .maxYield = YIELD_RATE(2, 15, 15, 15),
-        .minYield = YIELD_RATE(1, 3, 3, 3),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("Drifts on the sea from somewhere."),
         .description2 = COMPOUND_STRING("It is thought to grow elsewhere."),
-        .growthDuration = GROWTH_DURATION(72, 60, 90, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 0,
         .dry = 40,
         .sweet = 10,
@@ -795,11 +795,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_PINK,
         .size = 250,
-        .maxYield = YIELD_RATE(2, 15, 15, 15),
-        .minYield = YIELD_RATE(1, 2, 3, 3),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A huge Berry, with some over 20"),
         .description2 = COMPOUND_STRING("inches discovered. Exceedingly sweet."),
-        .growthDuration = GROWTH_DURATION(72, 60, 90, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 40,
@@ -818,11 +818,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 280,
-        .maxYield = YIELD_RATE(2, 15, 15, 15),
-        .minYield = YIELD_RATE(1, 3, 3, 3),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Bitter to even look at. It is so"),
         .description2 = COMPOUND_STRING("bitter, no one has ever eaten it as is."),
-        .growthDuration = GROWTH_DURATION(72, 60, 90, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 72, 16, 24),
         .spicy = 0,
         .dry = 0,
         .sweet = 0,
@@ -841,11 +841,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_PURPLE,
         .size = 300,
-        .maxYield = YIELD_RATE(2, 15, 15, 15),
-        .minYield = YIELD_RATE(1, 2, 3, 3),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("It is glossy and looks delicious, but"),
         .description2 = COMPOUND_STRING("it is awfully sour. Takes time to grow."),
-        .growthDuration = GROWTH_DURATION(72, 60, 90, 24, 16, 24),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 96, 16, 24),
         .spicy = 10,
         .dry = 0,
         .sweet = 0,
@@ -864,11 +864,11 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_YELLOW,
         .size = 34,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("It can be made into a whistle that"),
         .description2 = COMPOUND_STRING("produces an indescribable sound."),
-        .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
+        .growthDuration = GROWTH_DURATION(12, 12, 18, 48, 16, 24),
         .spicy = 0,
         .dry = 25,
         .sweet = 10,
@@ -887,8 +887,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_RED,
         .size = 90,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Said to grow in the tropics once,"),
         .description2 = COMPOUND_STRING("it boasts an intensely hot spiciness."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -910,8 +910,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_BLUE,
         .size = 33,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Its flesh is dotted with many tiny"),
         .description2 = COMPOUND_STRING("bubbles that keep it afloat in water."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -933,8 +933,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_YELLOW,
         .size = 250,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Energy drawn from lightning strikes"),
         .description2 = COMPOUND_STRING("makes this Berry grow big and rich."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -956,8 +956,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_GREEN,
         .size = 156,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("This berry has a vegetable-like flavor,"),
         .description2 = COMPOUND_STRING("but is rich in health-promoting fiber."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -979,8 +979,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_BLUE,
         .size = 135,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("This Berry has a refreshing dry and"),
         .description2 = COMPOUND_STRING("sour flavor. Tastes better chilled."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1002,8 +1002,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_RED,
         .size = 77,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Contains a substance that generates"),
         .description2 = COMPOUND_STRING("heat. Can even fire up a chilly heart."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1025,8 +1025,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 90,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Brilliant green on the outside, inside"),
         .description2 = COMPOUND_STRING("it is packed with black-colored flesh."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1048,8 +1048,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_YELLOW,
         .size = 42,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The sweet pulp has just the hint of a"),
         .description2 = COMPOUND_STRING("a hard-edged and fragrant bite to it."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1071,8 +1071,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_BLUE,
         .size = 278,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("This Berry is said to be a cross of"),
         .description2 = COMPOUND_STRING("two Berries blown in from far away."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1094,8 +1094,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_PURPLE,
         .size = 252,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Said to sense human emotions, it swells"),
         .description2 = COMPOUND_STRING("roundly when a person approaches."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1117,8 +1117,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_GREEN,
         .size = 42,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("It grows a flower at the tip that lures"),
         .description2 = COMPOUND_STRING("Bug Pokémon with its stringy petals."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1140,8 +1140,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_YELLOW,
         .size = 28,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Often used for pickles because of its"),
         .description2 = COMPOUND_STRING("dry flavor. Sometimes eaten raw."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1163,8 +1163,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PURPLE,
         .size = 144,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Old superstitions say it has an odd"),
         .description2 = COMPOUND_STRING("power. A popular good-luck charm."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1186,8 +1186,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_RED,
         .size = 23,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Less bitter if enough of this Berry"),
         .description2 = COMPOUND_STRING("is boiled down. Makes a good jam."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1209,8 +1209,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_PURPLE,
         .size = 39,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Tiny hooks on the surface latch onto"),
         .description2 = COMPOUND_STRING("Pokémon to reach far-off places."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1232,8 +1232,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 265,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(5, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("Very tough with a strong flavor. It"),
         .description2 = COMPOUND_STRING("was used to make medicine in the past."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1255,8 +1255,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PINK,
         .size = 35,
-        .maxYield = YIELD_RATE(5, 5, 20, 10),
-        .minYield = YIELD_RATE(2, 1, 3, 2),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("In nature, they grow in wide rings"),
         .description2 = COMPOUND_STRING("for reasons that are still unknown."),
         .growthDuration = GROWTH_DURATION(84, 72, 108, 48, 32, 48),
@@ -1278,8 +1278,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_RED,
         .size = 111,
-        .maxYield = YIELD_RATE(2, 5, 10, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A mysterious Berry. It is rumored to"),
         .description2 = COMPOUND_STRING("contain the power of the sea."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 96, 48, 72),
@@ -1301,8 +1301,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_PURPLE,
         .size = 33,
-        .maxYield = YIELD_RATE(2, 5, 10, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A mysterious Berry. It is rumored to"),
         .description2 = COMPOUND_STRING("contain the power of the land."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 96, 48, 72),
@@ -1324,8 +1324,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 95,
-        .maxYield = YIELD_RATE(2, 5, 10, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A mysterious Berry. It is rumored to"),
         .description2 = COMPOUND_STRING("contain the power of the sky."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 96, 48, 72),
@@ -1347,8 +1347,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .color = BERRY_COLOR_PINK,
         .size = 237,
-        .maxYield = YIELD_RATE(2, 5, 10, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A mysterious Berry. It is rumored to"),
         .description2 = COMPOUND_STRING("contain the power of all living things."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 96, 48, 72),
@@ -1370,8 +1370,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_BLUE,
         .size = 75,
-        .maxYield = YIELD_RATE(2, 5, 10, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A very mystifying Berry. No telling"),
         .description2 = COMPOUND_STRING("what may happen or how it can be used."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 96, 48, 72),
@@ -1393,8 +1393,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_RED,
         .size = 97,
-        .maxYield = YIELD_RATE(2, 5, 5, 7),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("Said to be a legendary Berry."),
         .description2 = COMPOUND_STRING("Holding it supposedly brings joy."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 120, 48, 72),
@@ -1416,8 +1416,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_GREEN,
         .size = 153,
-        .maxYield = YIELD_RATE(2, 5, 5, 7),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(20, 5, 15, 20),
+        .minYield = YIELD_RATE(4, 2, 4, 4),
         .description1 = COMPOUND_STRING("So strong, it was abandoned at the"),
         .description2 = COMPOUND_STRING("world's edge. Considered a mirage."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 120, 48, 72),
@@ -1439,8 +1439,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_HARD,
         .color = BERRY_COLOR_PURPLE,
         .size = 155,
-        .maxYield = YIELD_RATE(2, 5, 5, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("A completely enigmatic Berry."),
         .description2 = COMPOUND_STRING("Appears to have the power of stars."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 72, 48, 72),
@@ -1462,8 +1462,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_GREEN,
         .size = 41,
-        .maxYield = YIELD_RATE(2, 5, 5, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("It makes other food eaten at the"),
         .description2 = COMPOUND_STRING("same time taste sweet."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 72, 48, 72),
@@ -1485,8 +1485,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .color = BERRY_COLOR_RED,
         .size = 267,
-        .maxYield = YIELD_RATE(2, 5, 5, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The flesh underneath the Custap"),
         .description2 = COMPOUND_STRING("Berry's skin is sweet and creamy soft."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 72, 48, 72),
@@ -1508,8 +1508,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_SOFT,
         .color = BERRY_COLOR_YELLOW,
         .size = 33,
-        .maxYield = YIELD_RATE(2, 5, 5, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("The drupelets that make up this berry"),
         .description2 = COMPOUND_STRING("pop rythmically if handled roughly."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 72, 48, 72),
@@ -1531,8 +1531,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .color = BERRY_COLOR_BLUE,
         .size = 52,
-        .maxYield = YIELD_RATE(2, 5, 5, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("People once worked top-shaped pieces"),
         .description2 = COMPOUND_STRING("of this berry free to use as toys."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 72, 48, 72),
@@ -1554,8 +1554,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_UNKNOWN,
         .color = BERRY_COLOR_YELLOW,
         .size = 0,
-        .maxYield = YIELD_RATE(2, 5, 10, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("A berry that is incredibly spicy at"),
         .description2 = COMPOUND_STRING("first, then extremely bitter."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 96, 48, 72),
@@ -1577,8 +1577,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_UNKNOWN,
         .color = BERRY_COLOR_BLUE,
         .size = 0,
-        .maxYield = YIELD_RATE(2, 5, 10, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 2),
+        .maxYield = YIELD_RATE(15, 5, 15, 20),
+        .minYield = YIELD_RATE(3, 2, 4, 4),
         .description1 = COMPOUND_STRING("Its outside is very bitter, but its"),
         .description2 = COMPOUND_STRING("inside tastes like a sweet drink."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 96, 48, 72),
@@ -1600,8 +1600,8 @@ const struct Berry gBerries[] =
         .firmness = BERRY_FIRMNESS_UNKNOWN,
         .color = BERRY_COLOR_PURPLE,
         .size = 0,
-        .maxYield = YIELD_RATE(2, 5, 5, 13),
-        .minYield = YIELD_RATE(1, 1, 1, 1),
+        .maxYield = YIELD_RATE(10, 5, 15, 20),
+        .minYield = YIELD_RATE(2, 2, 4, 4),
         .description1 = COMPOUND_STRING("A completely enigmatic Berry."),
         .description2 = COMPOUND_STRING("Appears to have the power of stars."),
         .growthDuration = GROWTH_DURATION(96, 96, 144, 72, 48, 72),
@@ -1767,7 +1767,7 @@ bool32 ObjectEventInteractionWaterBerryTree(void)
         {
             return TRUE;
         }
-        AddTreeBonus(tree, GetWaterBonusByBerryType(tree->berry));
+//        AddTreeBonus(tree, GetWaterBonusByBerryType(tree->berry));	//berry hook
     }
 
     switch (tree->stage)
@@ -1897,7 +1897,7 @@ void BerryTreeTimeUpdate(s32 minutes)
                     {
                         if (OW_BERRY_MOISTURE)
                         {
-                            drainVal = (OW_BERRY_DRAIN_RATE == GEN_4) ? GetDrainRateByBerryType(tree->berry) : (OW_BERRY_DRAIN_RATE == GEN_6_XY) ? 4 : 25;
+                            drainVal = (OW_BERRY_DRAIN_RATE == GEN_4) ? GetDrainRateByBerryType(tree->berry) : (OW_BERRY_DRAIN_RATE == GEN_6_XY) ? 3 : 25;
                             if (OW_BERRY_MULCH_USAGE)
                             {
                                 if (tree->mulch == ITEM_TO_MULCH(ITEM_GROWTH_MULCH))
@@ -2056,49 +2056,89 @@ static u8 GetNumStagesWateredByBerryTreeId(u8 id)
 //
 // See resulting yields: https://gist.github.com/hondew/2a099dbe54aa91414decdbfaa524327d,
 // and bug fix: https://gist.github.com/hondew/0f0164e5b9dadfd72d24f30f2c049a0b.
-static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water)
-{
-    u32 randMin;
-    u32 randMax;
-    u32 rand;
-    u32 extraYield;
+//static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water)
+//{
+//    u32 randMin;
+//    u32 randMax;
+//    u32 rand;
+//    u32 extraYield;
 
-    if (water == 0 || OW_BERRY_MOISTURE)
-    {
-        return min;
-    }
-    else
-    {
-        randMin = (max - min) * (water - 1);
-        randMax = (max - min) * (water);
-        rand = randMin + Random() % (randMax - randMin + 1);
+//    if (water == 0 || OW_BERRY_MOISTURE)
+//    {
+//        return min;
+//    }
+//    else
+//    {
+//        randMin = (max - min) * (water - 1);
+//        randMax = (max - min) * (water);
+//        rand = randMin + Random() % (randMax - randMin + 1);
 
         // Round upwards
-        if ((rand % NUM_WATER_STAGES) >= NUM_WATER_STAGES / 2)
-            extraYield = rand / NUM_WATER_STAGES + 1;
-        else
-            extraYield = rand / NUM_WATER_STAGES;
-        return extraYield + min;
-    }
-}
+//        if ((rand % NUM_WATER_STAGES) >= NUM_WATER_STAGES / 2)
+//            extraYield = rand / NUM_WATER_STAGES + 1;
+//        else
+//            extraYield = rand / NUM_WATER_STAGES;
+//        return extraYield + min;
+//    }
+//}
 
+//static u8 CalcBerryYield(struct BerryTree *tree)
+//{
+//    const struct Berry *berry = GetBerryInfo(tree->berry);
+//    u8 min = tree->berryYield;
+//    u8 max = berry->maxYield;
+//    u8 result;
+//    if (OW_BERRY_MULCH_USAGE && (tree->mulch == ITEM_TO_MULCH(ITEM_RICH_MULCH) || tree->mulch == ITEM_TO_MULCH(ITEM_AMAZE_MULCH)))
+//        min += 2;
+//    if (!(OW_BERRY_MOISTURE && OW_BERRY_ALWAYS_WATERABLE))
+//        min += berry->minYield;
+//    if (min >= max)
+//        result = max;
+//    else
+//        result = CalcBerryYieldInternal(max, min, BerryTreeGetNumStagesWatered(tree));
+//
+//    return result;
+//}
+
+
+
+//berry hook
 static u8 CalcBerryYield(struct BerryTree *tree)
 {
     const struct Berry *berry = GetBerryInfo(tree->berry);
-    u8 min = tree->berryYield;
+    u8 min = berry->minYield;
     u8 max = berry->maxYield;
-    u8 result;
-    if (OW_BERRY_MULCH_USAGE && (tree->mulch == ITEM_TO_MULCH(ITEM_RICH_MULCH) || tree->mulch == ITEM_TO_MULCH(ITEM_AMAZE_MULCH)))
-        min += 2;
-    if (!(OW_BERRY_MOISTURE && OW_BERRY_ALWAYS_WATERABLE))
-        min += berry->minYield;
-    if (min >= max)
-        result = max;
-    else
-        result = CalcBerryYieldInternal(max, min, BerryTreeGetNumStagesWatered(tree));
+    u8 stagesWatered;
+    u8 range;
+    u8 quartile;
+    u16 yield;
 
-    return result;
+    if (min >= max)
+        return max;
+
+    stagesWatered = BerryTreeGetNumStagesWatered(tree);
+    if (stagesWatered > 3)
+        stagesWatered = 3;
+
+    range = max - min;
+    quartile = range / 4;
+    if (quartile == 0)
+        quartile = 1;
+
+    yield = min + (stagesWatered * quartile);
+
+    // smooth final bucket
+    yield += Random() % (quartile + 1);
+
+    if (yield > max)
+        yield = max;
+
+    return (u8)yield;
 }
+//berry hook
+
+
+
 
 static u8 GetBerryCountByBerryTreeId(u8 id)
 {
@@ -2115,29 +2155,51 @@ static u8 GetDrainRateByBerryType(u8 berry)
     return GetBerryInfo(berry)->drainRate;
 }
 
-static u8 GetWaterBonusByBerryType(u8 berry)
-{
-    return GetBerryInfo(berry)->waterBonus;
-}
+//static u8 GetWaterBonusByBerryType(u8 berry)
+//{
+//    return GetBerryInfo(berry)->waterBonus;
+//}
 
-static u8 GetWeedingBonusByBerryType(u8 berry)
-{
-    u8 bonus = GetBerryInfo(berry)->weedsBonus;
-    return (bonus == 0) ? 1 : bonus * 5;
-}
+//static u8 GetWeedingBonusByBerryType(u8 berry)
+//{
+//    u8 bonus = GetBerryInfo(berry)->weedsBonus;
+//    return (bonus == 0) ? 1 : bonus * 5;
+//}
 
-static u8 GetPestsBonusByBerryType(u8 berry)
-{
-    u8 bonus = GetBerryInfo(berry)->pestsBonus;
-    return (bonus == 0) ? 2 : bonus * 5;
-}
-
+//static u8 GetPestsBonusByBerryType(u8 berry)
+//{
+//    u8 bonus = GetBerryInfo(berry)->pestsBonus;
+//    return (bonus == 0) ? 2 : bonus * 5;
+//}
+//berry hook
+#define BERRY_WATER_MOISTURE_THRESHOLD 60
 bool8 CanWaterBerryPlot(void)
 {
-    if (!OW_BERRY_MOISTURE || OW_BERRY_ALWAYS_WATERABLE)
+    u8 id;
+
+    // If moisture isn't enabled, watering is always allowed (classic behavior).
+    if (!OW_BERRY_MOISTURE)
         return TRUE;
-    return (gSaveBlock1Ptr->berryTrees[GetObjectEventBerryTreeId(gSelectedObjectEvent)].moistureLevel == 0);
+
+    // If you ever flip ALWAYS_WATERABLE on, this function should not be the limiter.
+    // (If you want the 50% rule to apply even with ALWAYS_WATERABLE TRUE, tell me and
+    // I'll move the gate into the actual watering interaction instead.)
+    if (OW_BERRY_ALWAYS_WATERABLE)
+        return TRUE;
+
+    id = GetObjectEventBerryTreeId(gSelectedObjectEvent);
+
+    // Old behavior: only water when completely dry (== 0).
+    // New behavior: allow watering once moisture is below 50%.
+    return (gSaveBlock1Ptr->berryTrees[id].moistureLevel <= BERRY_WATER_MOISTURE_THRESHOLD);
 }
+//berry hook
+//bool8 CanWaterBerryPlot(void)
+//{
+//    if (!OW_BERRY_MOISTURE || OW_BERRY_ALWAYS_WATERABLE)
+//        return TRUE;
+//    return (gSaveBlock1Ptr->berryTrees[GetObjectEventBerryTreeId(gSelectedObjectEvent)].moistureLevel == 0);
+//}
 
 void ObjectEventInteractionGetBerryTreeData(void)
 {
@@ -2247,14 +2309,14 @@ void ObjectEventInteractionPullBerryWeed(void)
 {
     struct BerryTree *tree = GetBerryTreeInfo(GetObjectEventBerryTreeId(gSelectedObjectEvent));
     tree->weeds = FALSE;
-    AddTreeBonus(tree, GetWeedingBonusByBerryType(tree->berry));
+//    AddTreeBonus(tree, GetWeedingBonusByBerryType(tree->berry));
 }
 
 void ObjectEventInteractionClearBerryPests(void)
 {
     struct BerryTree *tree = GetBerryTreeInfo(GetObjectEventBerryTreeId(gSelectedObjectEvent));
     tree->pests = FALSE;
-    AddTreeBonus(tree, GetPestsBonusByBerryType(tree->berry));
+//    AddTreeBonus(tree, GetPestsBonusByBerryType(tree->berry));
 }
 
 bool8 PlayerHasBerries(void)
@@ -2275,7 +2337,7 @@ bool8 ObjectEventInteractionBerryHasPests(void)
     species = GetBerryPestSpecies(gSaveBlock1Ptr->berryTrees[GetObjectEventBerryTreeId(gSelectedObjectEvent)].berry);
     if (species == SPECIES_NONE)
         return FALSE;
-    CreateScriptedWildMon(species, 14 + Random() % 3, ITEM_NONE);
+    CreateScriptedWildMon(species, 4 + Random() % 3, ITEM_NONE);
     gSaveBlock1Ptr->berryTrees[GetObjectEventBerryTreeId(gSelectedObjectEvent)].pests = FALSE;
     return TRUE;
 }
@@ -2445,28 +2507,55 @@ static void SetTreeMutations(u8 id, u8 berry)
 static u16 GetBerryPestSpecies(u8 berryId)
 {
 #if OW_BERRY_PESTS == TRUE
-    const struct Berry *berry = GetBerryInfo(berryId);
-    switch(berry->color)
+//    const struct Berry *berry = GetBerryInfo(berryId);
+//    switch(berry->color)
+//    {
+//        case BERRY_COLOR_RED:
+//            return P_FAMILY_LEDYBA ? SPECIES_LEDYBA : SPECIES_NONE;
+//            break;
+//        case BERRY_COLOR_BLUE:
+//            return P_FAMILY_VOLBEAT_ILLUMISE ? SPECIES_VOLBEAT : SPECIES_NONE;
+//            break;
+//        case BERRY_COLOR_PURPLE:
+//            return P_FAMILY_VOLBEAT_ILLUMISE ? SPECIES_ILLUMISE : SPECIES_NONE;
+//            break;
+//        case BERRY_COLOR_GREEN:
+//            return P_FAMILY_BURMY ? SPECIES_BURMY_PLANT : SPECIES_NONE;
+//            break;
+//        case BERRY_COLOR_YELLOW:
+//            return P_FAMILY_COMBEE ? SPECIES_COMBEE : SPECIES_NONE;
+//            break;
+//        case BERRY_COLOR_PINK:
+//            return P_FAMILY_SCATTERBUG ? SPECIES_SPEWPA : SPECIES_NONE;
+//            break;
+//berry hook
+    static const u16 sBerryPestPool[] =
     {
-        case BERRY_COLOR_RED:
-            return P_FAMILY_LEDYBA ? SPECIES_LEDYBA : SPECIES_NONE;
-            break;
-        case BERRY_COLOR_BLUE:
-            return P_FAMILY_VOLBEAT_ILLUMISE ? SPECIES_VOLBEAT : SPECIES_NONE;
-            break;
-        case BERRY_COLOR_PURPLE:
-            return P_FAMILY_VOLBEAT_ILLUMISE ? SPECIES_ILLUMISE : SPECIES_NONE;
-            break;
-        case BERRY_COLOR_GREEN:
-            return P_FAMILY_BURMY ? SPECIES_BURMY_PLANT : SPECIES_NONE;
-            break;
-        case BERRY_COLOR_YELLOW:
-            return P_FAMILY_COMBEE ? SPECIES_COMBEE : SPECIES_NONE;
-            break;
-        case BERRY_COLOR_PINK:
-            return P_FAMILY_SCATTERBUG ? SPECIES_SPEWPA : SPECIES_NONE;
-            break;
-    }
+        SPECIES_WURMPLE,
+        SPECIES_CATERPIE,
+        SPECIES_WEEDLE,
+        SPECIES_LEDYBA,
+        SPECIES_SPINARAK,
+        SPECIES_SURSKIT,
+        SPECIES_COMBEE,
+        SPECIES_BURMY_PLANT,
+        SPECIES_VENONAT,
+        SPECIES_NINCADA,
+        SPECIES_VOLBEAT,
+		SPECIES_ILLUMISE,
+		SPECIES_SCYTHER,
+		SPECIES_PINSIR,
+		SPECIES_COMBEE,
+		SPECIES_SCATTERBUG,
+		SPECIES_HERACROSS,
+		SPECIES_PARAS,
+		SPECIES_SCATTERBUG,
+		SPECIES_YANMA,
+		
+    };
+
+    return sBerryPestPool[Random() % ARRAY_COUNT(sBerryPestPool)];
+//berry hook
 #endif
     return SPECIES_NONE;
 }
@@ -2490,29 +2579,30 @@ static void TryForPests(struct BerryTree *tree)
         return;
     if (tree->pests == TRUE)
         return;
-    if (Random() % 100 < BERRY_PESTS_CHANCE && tree->stage > BERRY_STAGE_PLANTED)
+//    if (Random() % 100 < BERRY_PESTS_CHANCE && tree->stage > BERRY_STAGE_PLANTED)
+    if (Random() % 400 < BERRY_PESTS_CHANCE && tree->stage > BERRY_STAGE_PLANTED)  //berry hook pest frequency
         tree->pests = TRUE;
 }
 
-static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
-{
-    if (OW_BERRY_MOISTURE) // use watered field to save track of intermediate bonuses
-    {
-        tree->watered += bonus;
-        while (tree->watered > 10)
-        {
-            tree->watered -= 10;
-            bonus = tree->berryYield + 1;
-            if (bonus > GetBerryInfo(tree->berry)->maxYield)
-                bonus = GetBerryInfo(tree->berry)->maxYield;
-            tree->berryYield = bonus;
-        }
-    }
-    else
-    {
-        bonus = tree->berryYield + bonus / 10;
-        if (bonus > GetBerryInfo(tree->berry)->maxYield)
-            bonus = GetBerryInfo(tree->berry)->maxYield;
-        tree->berryYield = bonus;
-    }
-}
+//static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
+//{
+//    if (OW_BERRY_MOISTURE) // use watered field to save track of intermediate bonuses
+//    {
+//        tree->watered += bonus;
+//        while (tree->watered > 10)
+//        {
+//            tree->watered -= 10;
+//            bonus = tree->berryYield + 1;
+//            if (bonus > GetBerryInfo(tree->berry)->maxYield)
+//                bonus = GetBerryInfo(tree->berry)->maxYield;
+//            tree->berryYield = bonus;
+//        }
+//    }
+//    else
+//    {
+//        bonus = tree->berryYield + bonus / 10;
+//        if (bonus > GetBerryInfo(tree->berry)->maxYield)
+//            bonus = GetBerryInfo(tree->berry)->maxYield;
+//        tree->berryYield = bonus;
+//    }
+//}

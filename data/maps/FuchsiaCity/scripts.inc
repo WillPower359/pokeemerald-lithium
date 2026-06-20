@@ -1,0 +1,31 @@
+FuchsiaCity_MapScripts::
+	.byte 0
+
+
+EventScriptTownspeople_FuchsiaCinnabar::		
+lock
+faceplayer
+checkflag FLAG_DOMESTIC_FUCHSIA
+goto_if TRUE, PostOffice_Eventscripts_RecieveDomesticFuchsia
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomKanto
+checkflag FLAG_DOMESTIC_CARRYINGKANTO
+goto_if TRUE, EventScript_Townspeople_RandomKanto
+msgbox Townspeople_Text_CinnabarMail, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setflag FLAG_DOMESTIC_CINNABAR
+setflag FLAG_DOMESTIC_CARRYINGKANTO
+release
+end
+
+PostOffice_Eventscripts_RecieveDomesticFuchsia:
+clearflag FLAG_DOMESTIC_FUCHSIA
+clearflag FLAG_DOMESTIC_CARRYINGKANTO
+goto PostOffice_Eventscripts_RecieveDomestic
+
+
+
+
+
+

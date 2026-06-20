@@ -585,17 +585,20 @@ static const struct MenuAction MultichoiceList_UnusedSSTidal2[] =
 
 static const struct MenuAction MultichoiceList_UnusedSSTidal3[] =
 {
-    {gText_BirthIsland},
-    {gText_FarawayIsland},
-    {gText_Exit},
+    {COMPOUND_STRING("Normal")},
+    {COMPOUND_STRING("Heroic")},
+    {COMPOUND_STRING("Master")},
+    {COMPOUND_STRING("Clear")},
 };
 
 static const struct MenuAction MultichoiceList_UnusedSSTidal4[] =
 {
-    {gText_SouthernIsland},
-    {gText_BirthIsland},
-    {gText_FarawayIsland},
-    {gText_Exit},
+//    {gText_SouthernIsland},
+//    {gText_BirthIsland},
+//    {gText_FarawayIsland},
+//    {gText_Exit},
+    {gText_ShopBuy},
+    {gText_ShopSell},
 };
 
 static const struct MenuAction MultichoiceList_Fossil[] =
@@ -783,6 +786,99 @@ static const struct MenuAction MultichoiceList_Exit[] =
     {gText_Exit},
 };
 
+//custom hook
+static const struct MenuAction MultichoiceList_BattlePartner[] =
+{
+    {COMPOUND_STRING("LOADOUTS")},	//loadouts
+    {gText_Events},  				//special
+	{gText_WithFourPhrases},		//Difficulty
+	{gText_TeachWhichPokemon2},		//part ways
+
+};
+
+static const struct MenuAction MultichoiceList_BattlePartnerDismiss[] =
+{
+    {COMPOUND_STRING("SOLO")},
+	{gText_TeachWhichPokemon2},
+};
+
+static const struct MenuAction MultichoiceList_BattlePartnerLoadouts[] =
+{
+    {COMPOUND_STRING("DEFAULT")},
+	{COMPOUND_STRING("ALT1")},
+	{COMPOUND_STRING("ALT2")},
+};
+
+static const struct MenuAction MultichoiceList_BigGameFollower[] =
+{
+    {gText_Events},  				//special
+	{gText_TeachWhichPokemon2},		//part ways
+};
+
+static const struct MenuAction MultichoiceList_BattlePartnerSpecial[] =
+{
+    {gText_EmptyString8},  //heal
+	{COMPOUND_STRING("FLASH")},
+	{COMPOUND_STRING("FLY")},
+	{COMPOUND_STRING("CUT")},
+	{COMPOUND_STRING("STRENGTH")},
+	{COMPOUND_STRING("ATTRACT")},
+	{COMPOUND_STRING("TELEPORT")},
+};
+
+static const struct MenuAction MultichoiceList_BattleModifiers[] =
+{
+    {COMPOUND_STRING("ROSTER")},
+	{COMPOUND_STRING("TECH")},
+	{COMPOUND_STRING("SKILL")},
+	{COMPOUND_STRING("GUARD")},
+};
+
+static const struct MenuAction MultichoiceList_BattleModifierItems[] =
+{
+    {COMPOUND_STRING("ROCKY HELM")},
+	{COMPOUND_STRING("RED CARD")},
+	{COMPOUND_STRING("LEFTOVERS")},
+	{COMPOUND_STRING("SHOAL BELL")},
+	{gText_Days},								// Clear
+};
+
+static const struct MenuAction MultichoiceList_BattleModifierPokemon[] =
+{
+    {COMPOUND_STRING("MARTIAL")},
+	{COMPOUND_STRING("MYSTICAL")},
+	{COMPOUND_STRING("ELEMENTAL")},
+	{COMPOUND_STRING("NATURAL")},
+	{gText_Days},								// Clear	
+};
+
+static const struct MenuAction MultichoiceList_BattleModifierStats[] =
+{
+    {gText_HP3},
+	{gText_SpAtk3},
+	{gText_SpDef3},
+	{gText_Attack3},
+	{gText_Defense3},
+	{gText_Speed2},
+	{gText_Days},								// Clear
+};
+
+static const struct MenuAction MultichoiceList_BattleDamageModifiers[] =
+{
+    {COMPOUND_STRING("PHYSICAL")},
+	{gText_Events},
+	{gText_Days},
+};
+
+static const struct MenuAction MultichoiceList_RouteMod[] =
+{
+    {COMPOUND_STRING("Runt")},
+	{COMPOUND_STRING("Wild")},
+	{COMPOUND_STRING("Full")},
+};
+
+//custom hook
+
 struct MultichoiceListStruct
 {
     const struct MenuAction *list;
@@ -800,20 +896,20 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_BASE_PC_WITH_REGISTRY]      = MULTICHOICE(MultichoiceList_BasePCWithRegistry),
     [MULTI_REGISTER_MENU]              = MULTICHOICE(MultichoiceList_RegisterMenu),
     [MULTI_SSTIDAL_LILYCOVE]           = MULTICHOICE(MultichoiceList_Exit),
-    [MULTI_UNUSED_9]                   = MULTICHOICE(MultichoiceList_Exit),
-    [MULTI_UNUSED_10]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_UNUSED_9]                   = MULTICHOICE(MultichoiceList_BattlePartner),  //custom
+    [MULTI_UNUSED_10]                  = MULTICHOICE(MultichoiceList_BattlePartnerDismiss),  //custom
     [MULTI_FRONTIER_PASS_INFO]         = MULTICHOICE(MultichoiceList_FrontierPassInfo),
     [MULTI_BIKE]                       = MULTICHOICE(MultichoiceList_Bike),
     [MULTI_STATUS_INFO]                = MULTICHOICE(MultichoiceList_StatusInfo),
     [MULTI_BRINEY_OFF_DEWFORD]         = MULTICHOICE(MultichoiceList_BrineyOffDewford),
-    [MULTI_UNUSED_15]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_UNUSED_15]                  = MULTICHOICE(MultichoiceList_BattlePartnerLoadouts),  //custom
     [MULTI_VIEWED_PAINTINGS]           = MULTICHOICE(MultichoiceList_ViewedPaintings),
     [MULTI_YESNOINFO]                  = MULTICHOICE(MultichoiceList_YesNoInfo),
     [MULTI_BATTLE_MODE]                = MULTICHOICE(MultichoiceList_BattleMode),
-    [MULTI_UNUSED_19]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_UNUSED_19]                  = MULTICHOICE(MultichoiceList_BigGameFollower),     //custom
     [MULTI_YESNOINFO_2]                = MULTICHOICE(MultichoiceList_YesNoInfo2),
-    [MULTI_UNUSED_21]                  = MULTICHOICE(MultichoiceList_Exit),
-    [MULTI_UNUSED_22]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_UNUSED_21]                  = MULTICHOICE(MultichoiceList_BattlePartnerSpecial),		//custom
+    [MULTI_UNUSED_22]                  = MULTICHOICE(MultichoiceList_BattleModifierItems),		//custom
     [MULTI_CHALLENGEINFO]              = MULTICHOICE(MultichoiceList_ChallengeInfo),
     [MULTI_LEVEL_MODE]                 = MULTICHOICE(MultichoiceList_LevelMode),
     [MULTI_MECHADOLL1_Q1]              = MULTICHOICE(MultichoiceList_Mechadoll1_Q1),
@@ -831,8 +927,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_MECHADOLL5_Q1]              = MULTICHOICE(MultichoiceList_Mechadoll5_Q1),
     [MULTI_MECHADOLL5_Q2]              = MULTICHOICE(MultichoiceList_Mechadoll5_Q2),
     [MULTI_MECHADOLL5_Q3]              = MULTICHOICE(MultichoiceList_Mechadoll5_Q3),
-    [MULTI_UNUSED_40]                  = MULTICHOICE(MultichoiceList_Exit),
-    [MULTI_UNUSED_41]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_UNUSED_40]                  = MULTICHOICE(MultichoiceList_BattleModifierPokemon),  //custom
+    [MULTI_UNUSED_41]                  = MULTICHOICE(MultichoiceList_BattleModifierStats),		//custom
     [MULTI_VENDING_MACHINE]            = MULTICHOICE(MultichoiceList_VendingMachine),
     [MULTI_MACH_BIKE_INFO]             = MULTICHOICE(MultichoiceList_MachBikeInfo),
     [MULTI_ACRO_BIKE_INFO]             = MULTICHOICE(MultichoiceList_AcroBikeInfo),
@@ -842,7 +938,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GAME_CORNER_DOLLS]          = MULTICHOICE(MultichoiceList_GameCornerDolls),
     [MULTI_GAME_CORNER_COINS]          = MULTICHOICE(MultichoiceList_GameCornerCoins),
     [MULTI_HOWS_FISHING]               = MULTICHOICE(MultichoiceList_HowsFishing),
-    [MULTI_UNUSED_51]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_UNUSED_51]                  = MULTICHOICE(MultichoiceList_BattleModifiers),  //custom
     [MULTI_SSTIDAL_SLATEPORT_WITH_BF]  = MULTICHOICE(MultichoiceList_SSTidalSlateportWithBF),
     [MULTI_SSTIDAL_BATTLE_FRONTIER]    = MULTICHOICE(MultichoiceList_SSTidalBattleFrontier),
     [MULTI_RIGHTLEFT]                  = MULTICHOICE(MultichoiceList_RightLeft),
@@ -880,10 +976,10 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FORCED_START_MENU]          = MULTICHOICE(MultichoiceList_ForcedStartMenu),
     [MULTI_FRONTIER_GAMBLER_BET]       = MULTICHOICE(MultichoiceList_FrontierGamblerBet),
     [MULTI_TENT]                       = MULTICHOICE(MultichoiceList_Tent),
-    [MULTI_UNUSED_SSTIDAL_1]           = MULTICHOICE(MultichoiceList_UnusedSSTidal1),
-    [MULTI_UNUSED_SSTIDAL_2]           = MULTICHOICE(MultichoiceList_UnusedSSTidal2),
-    [MULTI_UNUSED_SSTIDAL_3]           = MULTICHOICE(MultichoiceList_UnusedSSTidal3),
-    [MULTI_UNUSED_SSTIDAL_4]           = MULTICHOICE(MultichoiceList_UnusedSSTidal4),
+    [MULTI_UNUSED_SSTIDAL_1]           = MULTICHOICE(MultichoiceList_BattleDamageModifiers),  // custom
+    [MULTI_UNUSED_SSTIDAL_2]           = MULTICHOICE(MultichoiceList_RouteMod), //custom - adoption
+    [MULTI_UNUSED_SSTIDAL_3]           = MULTICHOICE(MultichoiceList_UnusedSSTidal3),  //custom - difficulties
+    [MULTI_UNUSED_SSTIDAL_4]           = MULTICHOICE(MultichoiceList_UnusedSSTidal4),  //custom - buy/sell
     [MULTI_FOSSIL]                     = MULTICHOICE(MultichoiceList_Fossil),
     [MULTI_YESNO]                      = MULTICHOICE(MultichoiceList_YesNo),
     [MULTI_FRONTIER_RULES]             = MULTICHOICE(MultichoiceList_FrontierRules),

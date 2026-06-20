@@ -37,7 +37,7 @@ BattleFrontier_Lounge1_EventScript_ShowMonToBreeder::
 	goto_if_le VAR_0x8005, 90, BattleFrontier_Lounge1_EventScript_AverageTotalIVs       @ Average of 15
 	goto_if_le VAR_0x8005, 120, BattleFrontier_Lounge1_EventScript_AboveAverageTotalIVs @ Average of 20
 	goto_if_le VAR_0x8005, 150, BattleFrontier_Lounge1_EventScript_HighTotalIVs         @ Average of 25
-	goto_if_ge VAR_0x8005, 151, BattleFrontier_Lounge1_EventScript_VeryHighTotalIVs     @ Average of > 25
+	goto_if_ge VAR_0x8005, 186, BattleFrontier_Lounge1_EventScript_VeryHighTotalIVs     @ Average of > 25  //perfect
 	end
 
 BattleFrontier_Lounge1_EventScript_ShowEggToBreeder::
@@ -181,7 +181,7 @@ BattleFrontier_Lounge1_Text_ImpressiveAbility:
 BattleFrontier_Lounge1_Text_OutstandingAbility:
 	.string "…Hmm…\p"
 	.string "This one, overall, I would say is\n"
-	.string "wonderfully outstanding in ability!$"
+	.string "downright perfect in ability!$"
 
 BattleFrontier_Lounge1_Text_BestAspectHP:
 	.string "Incidentally, the best aspect of it,\n"

@@ -48,6 +48,14 @@
 #include "type_icons.h"
 #include "pokedex.h"
 
+//targeting hook
+
+#include "strings.h"
+#include "A File.h"
+
+//targeting hook
+
+
 static void PlayerBufferExecCompleted(u32 battler);
 static void PlayerHandleLoadMonSprite(u32 battler);
 static void PlayerHandleSwitchInAnim(u32 battler);
@@ -895,6 +903,14 @@ void HandleInputChooseMove(u32 battler)
         gBattleStruct->descriptionSubmenu = TRUE;
         TryMoveSelectionDisplayMoveDescription(battler);
     }
+	
+	//targeting ui hook
+	else if (JOY_NEW(R_BUTTON) && IsDoubleBattle())
+{
+    sTargetingWindowTarget ^= 1; // Toggle between 0 and 1
+    TryMoveSelectionDisplayMoveDescription(battler);
+}
+//targeting ui hook
     else if (JOY_NEW(START_BUTTON))
     {
         if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE && !HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler]))
@@ -1775,49 +1791,179 @@ static void TryMoveSelectionDisplayMoveDescription(u32 battler)
         MoveSelectionDisplayMoveDescription(battler);
 }
 
+
+
+//Targeting system hook
+
+//static void MoveSelectionDisplayMoveDescription(u32 battler)
+//{
+//    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleResources->bufferA[battler][4]);
+//    u16 move = moveInfo->moves[gMoveSelectionCursor[battler]];
+//    u16 pwr = GetMovePower(move);
+//    u16 acc = GetMoveAccuracy(move);
+//
+//    u8 pwr_num[3], acc_num[3];
+//    u8 cat_desc[7] = _("DOG: ");
+//    u8 pwr_desc[7] = _("PWR: ");
+//    u8 acc_desc[7] = _("ACC: ");
+//    u8 cat_start[] = _("{CLEAR_TO 0x03}");
+//    u8 pwr_start[] = _("{CLEAR_TO 0x38}");
+//    u8 acc_start[] = _("{CLEAR_TO 0x6D}");
+//    LoadMessageBoxAndBorderGfx();
+//    DrawStdWindowFrame(B_WIN_MOVE_DESCRIPTION, FALSE);
+//   if (pwr < 2)
+//        StringCopy(pwr_num, gText_BattleSwitchWhich5);
+//    else
+//        ConvertIntToDecimalStringN(pwr_num, pwr, STR_CONV_MODE_LEFT_ALIGN, 3);
+//    if (acc < 2)
+//        StringCopy(acc_num, gText_BattleSwitchWhich5);
+//    else
+//        ConvertIntToDecimalStringN(acc_num, acc, STR_CONV_MODE_LEFT_ALIGN, 3);
+//    StringCopy(gDisplayedStringBattle, cat_start);
+//    StringAppend(gDisplayedStringBattle, cat_desc);
+//    StringAppend(gDisplayedStringBattle, pwr_start);
+//    StringAppend(gDisplayedStringBattle, pwr_desc);
+//    StringAppend(gDisplayedStringBattle, pwr_num);
+//    StringAppend(gDisplayedStringBattle, acc_start);
+//    StringAppend(gDisplayedStringBattle, acc_desc);
+//    StringAppend(gDisplayedStringBattle, acc_num);
+//    StringAppend(gDisplayedStringBattle, gText_NewLine);
+//    StringAppend(gDisplayedStringBattle, GetMoveDescription(move));
+//    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_DESCRIPTION)//;
+//
+//    if (gCategoryIconSpriteId == 0xFF)
+//        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 38, 64, 1);
+//
+//    StartSpriteAnim(&gSprites[gCategoryIconSpriteId], GetBattleMoveCategory(move));
+//
+//    CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_FULL);
+//}
+
+
+//Targeting system hook
 static void MoveSelectionDisplayMoveDescription(u32 battler)
 {
-    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleResources->bufferA[battler][4]);
-    u16 move = moveInfo->moves[gMoveSelectionCursor[battler]];
-    u16 pwr = GetMovePower(move);
-    u16 acc = GetMoveAccuracy(move);
+    u16 species;
+    u8 types[2];
+    u16 bst;
+    u8 target;
+if (IsDoubleBattle())
+{
+    target = (sTargetingWindowTarget == 0) ? GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT) : GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    if (gAbsentBattlerFlags & (1 << target)) // If that battler is fainted/missing, fallback
+        target = (sTargetingWindowTarget == 1) ? GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT) : GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+}
+else
+{
+    target = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+}
 
-    u8 pwr_num[3], acc_num[3];
-    u8 cat_desc[7] = _("CAT: ");
-    u8 pwr_desc[7] = _("PWR: ");
-    u8 acc_desc[7] = _("ACC: ");
-    u8 cat_start[] = _("{CLEAR_TO 0x03}");
-    u8 pwr_start[] = _("{CLEAR_TO 0x38}");
-    u8 acc_start[] = _("{CLEAR_TO 0x6D}");
+    u16 hp, atk, def, spa, spd, spe;
+    u16 offensiveSum, defensiveSum;
+    u16 maxStat;
+
+    gDisplayedStringBattle[0] = EOS;
+
+    species = gBattleMons[target].species;
+    types[0] = gSpeciesInfo[species].types[0];
+    types[1] = gSpeciesInfo[species].types[1];
+
+    if (types[0] >= NUMBER_OF_MON_TYPES)
+        types[0] = TYPE_MYSTERY;
+    if (types[1] >= NUMBER_OF_MON_TYPES)
+        types[1] = TYPE_MYSTERY;
+
+    hp = gSpeciesInfo[species].baseHP;
+    atk = gSpeciesInfo[species].baseAttack;
+    def = gSpeciesInfo[species].baseDefense;
+    spa = gSpeciesInfo[species].baseSpAttack;
+    spd = gSpeciesInfo[species].baseSpDefense;
+    spe = gSpeciesInfo[species].baseSpeed;
+
+    // Line 1: Type(s)
+    StringCopy(gDisplayedStringBattle, gTypesInfo[types[0]].name);
+    if (types[1] != TYPE_MYSTERY && types[0] != types[1]) {
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING(" / "));
+        StringAppend(gDisplayedStringBattle, gTypesInfo[types[1]].name);
+    }
+    StringAppend(gDisplayedStringBattle, gText_NewLine);
+
+    // Line 2: BST Classification
+    bst = hp + atk + def + spa + spd + spe;
+
+    if (bst < 300)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Baby"));
+    else if (bst < 350)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Kiddo"));
+    else if (bst < 450)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Adult"));
+    else if (bst < 500)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Veteran"));
+    else if (bst < 540)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Elite"));
+    else if (bst < 620)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Legendary"));
+    else if (bst < 700)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Mythic"));
+    else
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Diablo"));
+
+    StringAppend(gDisplayedStringBattle, gText_NewLine);
+
+    // Line 3: Role Hint Logic
+    if (spd > def * 1.25 && spd > spd * 0)  // Prevents accidental overflow if def is 0
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Weak to Physical"));
+    else if (def > spd * 1.25)
+        StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Weak to Special"));
+    else
+    {
+        maxStat = atk;
+        if (def > maxStat) maxStat = def;
+        if (spa > maxStat) maxStat = spa;
+        if (spd > maxStat) maxStat = spd;
+        if (hp  > maxStat) maxStat = hp;
+
+        if (spe > maxStat)
+            StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Fast"));
+        else
+        {
+            maxStat = atk;
+            if (def > maxStat) maxStat = def;
+            if (spa > maxStat) maxStat = spa;
+            if (spd > maxStat) maxStat = spd;
+            if (spe > maxStat) maxStat = spe;
+
+            if (hp > maxStat)
+                StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Tank"));
+            else
+            {
+                offensiveSum = atk + spa + spe;
+                defensiveSum = def + spd + hp;
+
+                if (offensiveSum * 115 < defensiveSum * 100)
+                    StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Mixed Defender"));
+                else if (atk > spa * 1.2)
+                    StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Brawler"));
+                else if (spa > atk * 1.2)
+                    StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Special Attacker"));
+                else if (defensiveSum * 115 < offensiveSum * 100)
+                    StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Mixed Attacker"));
+                else
+                    StringAppend(gDisplayedStringBattle, COMPOUND_STRING("Balanced"));
+            }
+        }
+    }
+
     LoadMessageBoxAndBorderGfx();
     DrawStdWindowFrame(B_WIN_MOVE_DESCRIPTION, FALSE);
-    if (pwr < 2)
-        StringCopy(pwr_num, gText_BattleSwitchWhich5);
-    else
-        ConvertIntToDecimalStringN(pwr_num, pwr, STR_CONV_MODE_LEFT_ALIGN, 3);
-    if (acc < 2)
-        StringCopy(acc_num, gText_BattleSwitchWhich5);
-    else
-        ConvertIntToDecimalStringN(acc_num, acc, STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringCopy(gDisplayedStringBattle, cat_start);
-    StringAppend(gDisplayedStringBattle, cat_desc);
-    StringAppend(gDisplayedStringBattle, pwr_start);
-    StringAppend(gDisplayedStringBattle, pwr_desc);
-    StringAppend(gDisplayedStringBattle, pwr_num);
-    StringAppend(gDisplayedStringBattle, acc_start);
-    StringAppend(gDisplayedStringBattle, acc_desc);
-    StringAppend(gDisplayedStringBattle, acc_num);
-    StringAppend(gDisplayedStringBattle, gText_NewLine);
-    StringAppend(gDisplayedStringBattle, GetMoveDescription(move));
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_DESCRIPTION);
-
-    if (gCategoryIconSpriteId == 0xFF)
-        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 38, 64, 1);
-
-    StartSpriteAnim(&gSprites[gCategoryIconSpriteId], GetBattleMoveCategory(move));
-
     CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_FULL);
 }
+
+//Targeting system hook
+
+
+
 
 void MoveSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
 {

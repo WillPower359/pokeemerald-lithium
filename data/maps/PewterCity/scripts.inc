@@ -1,0 +1,44 @@
+PewterCity_MapScripts::
+	.byte 0
+
+EventScriptTownspeople_PewterCerulean::		
+lock
+faceplayer
+checkflag FLAG_DOMESTIC_PEWTER
+goto_if TRUE, PostOffice_Eventscripts_RecieveDomesticPewter
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 2, EventScript_Townspeople_RandomKanto
+checkflag FLAG_DOMESTIC_CARRYINGKANTO
+goto_if TRUE, EventScript_Townspeople_RandomKanto
+msgbox Townspeople_Text_CeruleanMail, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setflag FLAG_DOMESTIC_CERULEAN
+setflag FLAG_DOMESTIC_CARRYINGKANTO
+release
+end
+
+PostOffice_Eventscripts_RecieveDomesticPewter:
+clearflag FLAG_DOMESTIC_PEWTER
+clearflag FLAG_DOMESTIC_CARRYINGKANTO
+goto PostOffice_Eventscripts_RecieveDomestic
+
+
+EventScriptTownspeople_PewterOlivine::		
+lock
+faceplayer
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 2, EventScript_Townspeople_RandomKanto
+checkflag FLAG_INTERNATIONAL_CARRYING
+goto_if TRUE, EventScript_Townspeople_RandomKanto
+msgbox Townspeople_Text_OlivineMail, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setflag FLAG_INTERNATIONAL_OLIVINE
+setflag FLAG_INTERNATIONAL_CARRYING
+release
+end
+
+

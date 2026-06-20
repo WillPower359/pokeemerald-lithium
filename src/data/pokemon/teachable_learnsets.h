@@ -64,36 +64,55 @@
 // - MOVE_DIVE                                         //
 // *************************************************** //
 // Tutor moves found from map scripts:                 //
+// - MOVE_ATTRACT			//                                 //
 // - MOVE_BODY_SLAM                                    //
+// - MOVE_CONFUSE_RAY			//                             //
 // - MOVE_COUNTER                                      //
+// - MOVE_COUNTER					//                               //
 // - MOVE_DEFENSE_CURL                                 //
 // - MOVE_DOUBLE_EDGE                                  //
 // - MOVE_DREAM_EATER                                  //
+// - MOVE_DREAM_EATER			//                             //
 // - MOVE_DYNAMIC_PUNCH                                //
+// - MOVE_ENCORE			//                                  //
+// - MOVE_ENDEAVOR			//                                //
 // - MOVE_ENDURE                                       //
 // - MOVE_EXPLOSION                                    //
+// - MOVE_FAKE_OUT		//                                 //
 // - MOVE_FIRE_PUNCH                                   //
 // - MOVE_FURY_CUTTER                                  //
+// - MOVE_HAZE			//                                    //
 // - MOVE_ICE_PUNCH                                    //
 // - MOVE_ICY_WIND                                     //
+// - MOVE_LEECH_SEED				//                             //
 // - MOVE_MEGA_KICK                                    //
 // - MOVE_MEGA_PUNCH                                   //
 // - MOVE_METRONOME                                    //
 // - MOVE_MIMIC                                        //
+// - MOVE_MIRROR_COAT					//                           //
+// - MOVE_MIRROR_COAT					//                           //
 // - MOVE_MUD_SLAP                                     //
+// - MOVE_PAIN_SPLIT			//                              //
 // - MOVE_PSYCH_UP                                     //
 // - MOVE_ROCK_SLIDE                                   //
 // - MOVE_ROLLOUT                                      //
 // - MOVE_SEISMIC_TOSS                                 //
+// - MOVE_SHEER_COLD		//                               //
 // - MOVE_SLEEP_TALK                                   //
 // - MOVE_SNORE                                        //
+// - MOVE_SOFTBOILED				//                             //
 // - MOVE_SOFT_BOILED                                  //
+// - MOVE_SPORE			//                                   //
+// - MOVE_STEALTH_ROCK			//                            //
 // - MOVE_SUBSTITUTE                                   //
+// - MOVE_SUBSTITUTE				//                             //
 // - MOVE_SWAGGER                                      //
 // - MOVE_SWIFT                                        //
 // - MOVE_SWORDS_DANCE                                 //
 // - MOVE_THUNDER_PUNCH                                //
 // - MOVE_THUNDER_WAVE                                 //
+// - MOVE_THUNDER_WAVE			//                            //
+// - MOVE_WILL_O_WISP			//                             //
 // *************************************************** //
 // Near-universal moves found from sUniversalMoves:    //
 // - MOVE_BIDE                                         //

@@ -49,6 +49,13 @@ FortreeCity_EventScript_CitySign::
 	end
 
 FortreeCity_EventScript_GymSign::
+cleartrainerflag 0x191   //Jared
+cleartrainerflag 0x194   //Edwardo
+cleartrainerflag 0x28e   //Flint
+cleartrainerflag 0x28f   //Ashley
+cleartrainerflag 0x192   //Humberto
+cleartrainerflag 0x323   //Darius
+
 	msgbox FortreeCity_Text_GymSign, MSGBOX_SIGN
 	end
 

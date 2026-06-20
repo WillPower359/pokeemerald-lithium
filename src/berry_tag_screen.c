@@ -175,7 +175,7 @@ static void TryChangeDisplayedBerry(u8 taskId, s8 toMove);
 static void HandleBagCursorPositionChange(s8 toMove);
 
 static const u8 sText_SizeSlash[] = _("SIZE /");
-static const u8 sText_FirmSlash[] = _("FIRM /");
+static const u8 sText_FirmSlash[] = _("DAYS /");
 static const u8 sText_Var1DotVar2[] = _("{STR_VAR_1}.{STR_VAR_2}”");
 static const u8 sText_NumberVar1Var2[] = _("{NO}{STR_VAR_1} {STR_VAR_2}");
 static const u8 sText_BerryTag[] = _("BERRY TAG");
@@ -443,15 +443,29 @@ static void PrintBerrySize(void)
     }
 }
 
+//static void PrintBerryFirmness(void)
+//{
+//    const struct Berry *berry = GetBerryInfo(sBerryTag->berryId);
+//    AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, sText_FirmSlash, 0, 0x11, TEXT_SKIP_DRAW, NULL);
+//    if (berry->firmness != 0)
+//        AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, sBerryFirmnessStrings[berry->firmness], 0x28, 0x11, 0, NULL);
+//    else
+//        AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, sText_ThreeMarks, 0x28, 0x11, 0, NULL);
+//}
+
+//berry tag hook
 static void PrintBerryFirmness(void)
 {
     const struct Berry *berry = GetBerryInfo(sBerryTag->berryId);
+
     AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, sText_FirmSlash, 0, 0x11, TEXT_SKIP_DRAW, NULL);
-    if (berry->firmness != 0)
-        AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, sBerryFirmnessStrings[berry->firmness], 0x28, 0x11, 0, NULL);
-    else
-        AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, sText_ThreeMarks, 0x28, 0x11, 0, NULL);
+
+    u16 days = berry->growthDuration / 24;
+
+    ConvertIntToDecimalStringN(gStringVar1, days, STR_CONV_MODE_LEFT_ALIGN, 3);
+    AddTextPrinterParameterized(WIN_SIZE_FIRM, FONT_NORMAL, gStringVar1, 0x28, 0x11, 0, NULL);
 }
+//berry tag hook
 
 static void PrintBerryDescription1(void)
 {

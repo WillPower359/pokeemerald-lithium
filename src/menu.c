@@ -2228,11 +2228,48 @@ void BlitMenuInfoIcon(u8 windowId, u8 iconId, u16 x, u16 y)
     BlitBitmapRectToWindow(windowId, &gMenuInfoElements_Gfx[sMenuInfoIcons[iconId].offset * 32], 0, 0, 128, 128, x, y, sMenuInfoIcons[iconId].width, sMenuInfoIcons[iconId].height);
 }
 
+//save screen hook
+u8 CountExtraBadges(void)
+{
+    u8 count = 0;
+
+    static const u16 sExtraBadgeFlags[] =
+    {
+        FLAG_BADGE_ROCK,
+        FLAG_BADGE_GROUND,
+        FLAG_BADGE_STEEL,
+        FLAG_BADGE_BUG,
+        FLAG_BADGE_FIRE,
+        FLAG_BADGE_WATER,
+        FLAG_BADGE_GRASS,
+        FLAG_BADGE_ELECTRIC,
+        FLAG_BADGE_ICE,
+        FLAG_BADGE_PSYCHIC,
+        FLAG_BADGE_GHOST,
+        FLAG_BADGE_DARK,
+        FLAG_BADGE_FAIRY,
+        FLAG_BADGE_DRAGON,
+        FLAG_BADGE_FIGHTING,
+        FLAG_BADGE_FLYING,
+        FLAG_BADGE_NORMAL,
+        FLAG_BADGE_POISON
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(sExtraBadgeFlags); i++)
+    {
+        if (FlagGet(sExtraBadgeFlags[i]))
+            count++;
+    }
+
+    return count;
+}
+//save screen hook
+
 void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
 {
     s32 curFlag;
     s32 flagCount;
-    u8 *endOfString;
+//    u8 *endOfString;		//save menu hook
     u8 *string = dest;
 
     *(string++) = EXT_CTRL_CODE_BEGIN;
@@ -2262,14 +2299,31 @@ void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
         case SAVE_MENU_LOCATION:
             GetMapNameGeneric(string, gMapHeader.regionMapSectionId);
             break;
-        case SAVE_MENU_BADGES:
-            for (curFlag = FLAG_BADGE01_GET, flagCount = 0, endOfString = string + 1; curFlag < FLAG_BADGE01_GET + NUM_BADGES; curFlag++)
-            {
-                if (FlagGet(curFlag))
-                    flagCount++;
-            }
-            *string = flagCount + CHAR_0;
-            *endOfString = EOS;
+//        case SAVE_MENU_BADGES:
+//            for (curFlag = FLAG_BADGE01_GET, flagCount = 0, endOfString = string + 1; curFlag < FLAG_BADGE01_GET + NUM_BADGES; curFlag++)
+//            {
+//                if (FlagGet(curFlag))
+//                    flagCount++;
+//            }
+//            *string = flagCount + CHAR_0;
+//            *endOfString = EOS;
+		case SAVE_MENU_BADGES:
+    for (curFlag = FLAG_BADGE01_GET, flagCount = 0;
+         curFlag < FLAG_BADGE01_GET + NUM_BADGES;
+         curFlag++)
+    {
+        if (FlagGet(curFlag))
+            flagCount++;
+    }
+
+    flagCount += CountExtraBadges(); // save screen hook
+
+    ConvertIntToDecimalStringN(
+        string,
+        flagCount,
+        STR_CONV_MODE_LEFT_ALIGN,
+        2   // supports up to 99 badges (you have 26)
+    );
             break;
     }
 }

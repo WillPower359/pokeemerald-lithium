@@ -304,7 +304,65 @@ Route104_EventScript_RouteSignPetalburg::
 
 Route104_EventScript_RouteSignRustboro::
 	msgbox Route104_Text_RouteSignRustboro, MSGBOX_SIGN
-	end
+	end	
+
+Route104_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_CHALLENGE_TORCH_ROUTE104
+   goto_if TRUE, Route104_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 18, PalletTown_Mayor
+call Route104_EventScript_Resetcall		//
+msgbox MayorsHouse_MimesTorch, MSGBOX_DEFAULT
+setflag FLAG_CHALLENGE_TORCH_ROUTE104
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route104_EventScript_Resetcall:
+cleartrainerflag 0x151   //Ivan
+cleartrainerflag 0x13f   //Billy
+cleartrainerflag 0x25c   //Haley 1
+cleartrainerflag 0x88   //Winston 1
+cleartrainerflag 0x2b8   //DARIAN
+cleartrainerflag 0x1e3   //Gina And Mia 1
+cleartrainerflag 0x72   //Cindy 1
+cleartrainerflag 0x268   //Lyle
+cleartrainerflag 0x26d   //James 1
+return
+
+
+
+Route104_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x151   //Ivan
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x13f   //Billy
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x25c   //Haley 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x88   //Winston 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2b8   //DARIAN
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1e3   //Gina And Mia 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x72   //Cindy 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x268   //Lyle
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x26d   //James 1
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 3
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_CHALLENGE_TORCH_ROUTE104
+goto GetModifiedRewards
+
 
 Route104_EventScript_FlowerShopSign::
 	msgbox Route104_Text_PrettyPetalFlowShop, MSGBOX_SIGN
@@ -864,6 +922,7 @@ Route104_EventScript_Haley::
 	end
 
 Route104_EventScript_TryRegisterHaleyAfterBattle::
+giveitem ITEM_TRAINER_CREST
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	goto_if_set FLAG_HAS_MATCH_CALL, Route104_EventScript_RegisterHaleyAfterBattle
@@ -983,11 +1042,18 @@ Route104_EventScript_Gina::
 	end
 
 Route104_EventScript_Mia::
-	trainerbattle_double TRAINER_GINA_AND_MIA_1, Route104_Text_MiaIntro, Route104_Text_MiaDefeat, Route104_Text_MiaNotEnoughMons
+	trainerbattle_double TRAINER_GINA_AND_MIA_1, Route104_Text_MiaIntro, Route104_Text_MiaDefeat, Route104_Text_MiaNotEnoughMons, Route104_Mia_Loot  // Token/crest
 	special GetPlayerBigGuyGirlString
 	msgbox Route104_Text_MiaPostBattle, MSGBOX_DEFAULT
 	release
 	end
+	
+	Route104_Mia_Loot::
+	giveitem ITEM_TRAINER_CREST
+	msgbox Route104_Text_MiaPostBattle, MSGBOX_DEFAULT
+	release
+	end
+	
 
 Route104_EventScript_Darian::
 	trainerbattle_single TRAINER_DARIAN, Route104_Text_DarianIntro, Route104_Text_DarianDefeat

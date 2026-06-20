@@ -478,6 +478,69 @@ MtChimney_EventScript_MachineOn::
 MtChimney_EventScript_RouteSign::
 	msgbox MtChimney_Text_RouteSign, MSGBOX_SIGN
 	end
+	
+MtChimney_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_CHALLENGE_TORCH_MTCHIMNEY
+   goto_if TRUE, MtChimney_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 6, PalletTown_Mayor		
+call MtChimney_EventScript_Resetcall		//
+msgbox MayorsHouse_MimesTorch, MSGBOX_DEFAULT
+setflag FLAG_CHALLENGE_TORCH_MTCHIMNEY
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+MtChimney_EventScript_Resetcall:
+//Jagged Pass
+cleartrainerflag 0x278   //Eric
+cleartrainerflag 0x1da   //Diana 1
+cleartrainerflag 0xd8   //Ethan 1
+cleartrainerflag 0x236   //Julio
+cleartrainerflag 0xd9   //Autumn
+ //Mt Chimney
+cleartrainerflag 0x7d   //Sheila
+cleartrainerflag 0x7c   //Melissa
+cleartrainerflag 0x7e   //Shirley
+cleartrainerflag 0x139   //Shelby 1
+cleartrainerflag 0x1   //Sawyer 1
+return
+
+
+
+MtChimney_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x278   //Eric
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1da   //Diana 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xd8   //Ethan 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x236   //Julio
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xd9   //Autumn
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x7d   //Sheila
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x7c   //Melissa
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x7e   //Shirley
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x139   //Shelby 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1   //Sawyer 1
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 6
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_CHALLENGE_TORCH_MTCHIMNEY
+goto GetModifiedRewards
+
 
 MtChimney_EventScript_Shelby::
 	trainerbattle_single TRAINER_SHELBY_1, MtChimney_Text_ShelbyIntro, MtChimney_Text_ShelbyDefeat, MtChimney_EventScript_DefeatedShelby
@@ -530,6 +593,7 @@ MtChimney_EventScript_Sawyer::
 
 MtChimney_EventScript_SawyerDefeated::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox MtChimney_Text_SawyerRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_SAWYER_1

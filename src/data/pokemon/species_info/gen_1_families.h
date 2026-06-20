@@ -16,7 +16,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .catchRate = 45,
         .expYield = 64,
         .evYield_SpAttack = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -375,7 +375,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 62 : 65,
         .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -785,7 +785,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 63 : 66,
         .evYield_Defense = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -6069,6 +6069,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sVileplumeLevelUpLearnset,
         .teachableLearnset = sVileplumeTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_BELLOSSOM})
     },
 
 #if P_GEN_2_CROSS_EVOS
@@ -6159,6 +6160,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sBellossomLevelUpLearnset,
         .teachableLearnset = sBellossomTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_VILEPLUME})
     },
 #endif //P_GEN_2_CROSS_EVOS
 #endif //P_FAMILY_ODDISH
@@ -7577,7 +7579,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sPrimeapeLevelUpLearnset,
         .teachableLearnset = sPrimeapeTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_ANNIHILAPE, CONDITIONS({IF_USED_MOVE_X_TIMES, MOVE_RAGE_FIST, 20})}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_ANNIHILAPE, CONDITIONS({IF_USED_MOVE_X_TIMES, MOVE_RAGE_FIST, 20})} ,{EVO_ITEM, ITEM_UPGRADE, SPECIES_ANNIHILAPE}),
     },
 
 #if P_GEN_9_CROSS_EVOS
@@ -8143,6 +8145,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sPoliwrathLevelUpLearnset,
         .teachableLearnset = sPoliwrathTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_POLITOED})
     },
 
 #if P_GEN_2_CROSS_EVOS
@@ -8236,6 +8239,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sPolitoedLevelUpLearnset,
         .teachableLearnset = sPolitoedTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_POLIWRATH})
     },
 #endif //P_GEN_2_CROSS_EVOS
 #endif //P_FAMILY_POLIWAG
@@ -10117,6 +10121,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sSlowbroTeachableLearnset,
         .formSpeciesIdTable = sSlowbroFormSpeciesIdTable,
         .formChangeTable = sSlowbroFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_SLOWKING})
     },
 
 #if P_GEN_2_CROSS_EVOS
@@ -10187,6 +10192,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sSlowkingLevelUpLearnset,
         .teachableLearnset = sSlowkingTeachableLearnset,
         .formSpeciesIdTable = sSlowkingFormSpeciesIdTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_SLOWBRO})
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -10849,7 +10855,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sFarfetchdGalarTeachableLearnset,
         .eggMoveLearnset = sFarfetchdGalarEggMoveLearnset,
         .formSpeciesIdTable = sFarfetchdFormSpeciesIdTable,
-        .evolutions = EVOLUTION({EVO_BATTLE_END, 0, SPECIES_SIRFETCHD, CONDITIONS({IF_CRITICAL_HITS_GE, 3})}),
+        .evolutions = EVOLUTION({EVO_BATTLE_END, 0, SPECIES_SIRFETCHD, CONDITIONS({IF_CRITICAL_HITS_GE, 3})},{EVO_ITEM, ITEM_UPGRADE, SPECIES_SIRFETCHD}),
     },
 
     [SPECIES_SIRFETCHD] =
@@ -13581,6 +13587,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sHitmonleeLevelUpLearnset,
         .teachableLearnset = sHitmonleeTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_TYROGUE})
     },
 
     [SPECIES_HITMONCHAN] =
@@ -13660,6 +13667,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sHitmonchanLevelUpLearnset,
         .teachableLearnset = sHitmonchanTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_TYROGUE})
     },
 
 #if P_GEN_2_CROSS_EVOS
@@ -13734,6 +13742,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sHitmontopLevelUpLearnset,
         .teachableLearnset = sHitmontopTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_TYROGUE})
     },
 #endif //P_GEN_2_CROSS_EVOS
 #endif //P_FAMILY_HITMONS
@@ -15914,6 +15923,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sScizorTeachableLearnset,
         .formSpeciesIdTable = sScizorFormSpeciesIdTable,
         .formChangeTable = sScizorFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_KLEAVOR}),
     },
 
 #if P_MEGA_EVOLUTIONS
@@ -16049,6 +16059,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sKleavorLevelUpLearnset,
         .teachableLearnset = sKleavorTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_SCIZOR}),
     },
 #endif //P_GEN_8_CROSS_EVOS
 #endif //P_FAMILY_SCYTHER
@@ -17616,6 +17627,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
                                 {EVO_LEVEL, 0, SPECIES_LEAFEON, CONDITIONS({IF_IN_MAP, MAP_PETALBURG_WOODS})},
                                 {EVO_ITEM, ITEM_LEAF_STONE, SPECIES_LEAFEON},
                                 {EVO_LEVEL, 0, SPECIES_GLACEON, CONDITIONS({IF_IN_MAP, MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM})},
+								{EVO_ITEM, ITEM_SHINY_STONE, SPECIES_SYLVEON},
+								{EVO_ITEM, ITEM_DAWN_STONE, SPECIES_ESPEON},
+								{EVO_ITEM, ITEM_DUSK_STONE, SPECIES_UMBREON},
                                 {EVO_ITEM, ITEM_ICE_STONE, SPECIES_GLACEON}),
     },
 
@@ -17819,6 +17833,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sVaporeonLevelUpLearnset,
         .teachableLearnset = sVaporeonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 
     [SPECIES_JOLTEON] =
@@ -17885,6 +17900,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sJolteonLevelUpLearnset,
         .teachableLearnset = sJolteonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 
     [SPECIES_FLAREON] =
@@ -17951,6 +17967,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sFlareonLevelUpLearnset,
         .teachableLearnset = sFlareonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 
 #if P_GEN_2_CROSS_EVOS
@@ -18019,6 +18036,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sEspeonLevelUpLearnset,
         .teachableLearnset = sEspeonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 
     [SPECIES_UMBREON] =
@@ -18085,6 +18103,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sUmbreonLevelUpLearnset,
         .teachableLearnset = sUmbreonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -18154,6 +18173,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sLeafeonLevelUpLearnset,
         .teachableLearnset = sLeafeonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 
     [SPECIES_GLACEON] =
@@ -18221,6 +18241,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sGlaceonLevelUpLearnset,
         .teachableLearnset = sGlaceonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 #endif //P_GEN_4_CROSS_EVOS
 
@@ -18291,6 +18312,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sSylveonLevelUpLearnset,
         .teachableLearnset = sSylveonTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_EEVEE}),
     },
 #endif //P_GEN_6_CROSS_EVOS
 #endif //P_FAMILY_EEVEE

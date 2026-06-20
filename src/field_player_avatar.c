@@ -86,6 +86,8 @@ static bool8 ForcedMovement_SlideEast(void);
 static bool8 ForcedMovement_MatJump(void);
 static bool8 ForcedMovement_MatSpin(void);
 static bool8 ForcedMovement_MuddySlope(void);
+static bool8 ForcedMovement_DownhillFlag(void);	//cycling hill hook
+static bool8 ForcedMovement_UphillFlag(void);	//cycling hill hook
 
 static void MovePlayerNotOnBike(u8, u16);
 static u8 CheckMovementInputNotOnBike(u8);
@@ -380,6 +382,21 @@ void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
         {
             npc_clear_strange_bits(playerObjEvent);
             DoPlayerAvatarTransition();
+// Cycling hill hook
+if (ForcedMovement_DownhillFlag())
+{
+    PlayerAllowForcedMovementIfMovingSameDirection();
+    return;
+}
+
+
+if (ForcedMovement_UphillFlag())
+{
+    PlayerAllowForcedMovementIfMovingSameDirection();
+    return;
+}
+
+// Cycling hill hook
             if (TryDoMetatileBehaviorForcedMovement() == 0)
             {
                 MovePlayerAvatarUsingKeypadInput(direction, newKeys, heldKeys);
@@ -637,6 +654,62 @@ static bool8 ForcedMovement_MuddySlope(void)
         return FALSE;
     }
 }
+
+// Cycling hill hook
+static inline bool8 IsDownhillActive(void)
+{
+    return FlagGet(FLAG_MOVEMENT_DOWNHILL);
+}
+
+static inline bool8 IsUphillActive(void)
+{
+    return FlagGet(FLAG_MOVEMENT_UPHILL);
+}
+// Full speed when going/auto-going SOUTH, half speed for other directions.
+static bool8 ForcedMovement_DownhillFlag(void)
+{
+    if (!IsDownhillActive())
+        return FALSE;
+
+    if (JOY_HELD(DPAD_DOWN))
+        return DoForcedMovement(DIR_SOUTH, PlayerWalkFast);
+
+    if (JOY_HELD(DPAD_UP))
+        return DoForcedMovement(DIR_NORTH, PlayerWalkSlow);
+
+    if (JOY_HELD(DPAD_LEFT))
+        return DoForcedMovement(DIR_WEST,  PlayerWalkNormal);
+
+    if (JOY_HELD(DPAD_RIGHT))
+        return DoForcedMovement(DIR_EAST,  PlayerWalkNormal);
+
+    // No input: slide down fast.
+    return DoForcedMovement(DIR_SOUTH, PlayerWalkFast);
+}
+
+static bool8 ForcedMovement_UphillFlag(void)
+{
+    if (!IsUphillActive())
+        return FALSE;
+
+    // Uphill direction: slow movement only
+    if (JOY_HELD(DPAD_UP))
+        return DoForcedMovement(DIR_NORTH, PlayerWalkFast);
+
+    // Other directions allowed, but normal speed
+    if (JOY_HELD(DPAD_DOWN))
+        return DoForcedMovement(DIR_SOUTH, PlayerWalkSlow);
+
+    if (JOY_HELD(DPAD_LEFT))
+        return DoForcedMovement(DIR_WEST, PlayerWalkNormal);
+
+    if (JOY_HELD(DPAD_RIGHT))
+        return DoForcedMovement(DIR_EAST, PlayerWalkNormal);
+
+    // No input: slide down fast.
+    return DoForcedMovement(DIR_NORTH, PlayerWalkFast);
+}
+// Cycling hill hook
 
 static void MovePlayerNotOnBike(u8 direction, u16 heldKeys)
 {
@@ -1520,6 +1593,29 @@ bool8 PartyHasMonWithSurf(void)
     }
     return FALSE;
 }
+
+//surf dive waterfall hook
+bool8 PartyHasMonIsSurfer(void)
+{
+    u8 i;
+
+    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    {
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
+                break;
+if (MonKnowsMove(&gPlayerParty[i], MOVE_SURF)
+             || MonKnowsMove(&gPlayerParty[i], MOVE_WATERFALL)
+             || MonKnowsMove(&gPlayerParty[i], MOVE_DIVE))
+            {
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+//surf dive waterfall hook
 
 bool8 IsPlayerSurfingNorth(void)
 {

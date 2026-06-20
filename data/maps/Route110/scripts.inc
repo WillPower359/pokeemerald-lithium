@@ -114,6 +114,77 @@ Route110_EventScript_SeasideParkingSign::
 Route110_EventScript_MauvilleCitySign::
 	msgbox Route110_Text_MauvilleCitySign, MSGBOX_SIGN
 	end
+	
+Route110_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_CHALLENGE_TORCH_ROUTE110 
+   goto_if TRUE, Route110_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 24, PalletTown_Mayor
+call Route110_EventScript_Resetcall		//
+msgbox MayorsHouse_MimesTorch, MSGBOX_DEFAULT
+setflag FLAG_CHALLENGE_TORCH_ROUTE110 
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route110_EventScript_Resetcall:
+cleartrainerflag 0xe8   //Edward
+cleartrainerflag 0xf3   //Jaclyn
+cleartrainerflag 0x200   //Edwin 1
+cleartrainerflag 0x155   //Dale
+cleartrainerflag 0x15f   //Jacob
+cleartrainerflag 0x160   //Anthony
+cleartrainerflag 0x161   //Benjamin 1
+cleartrainerflag 0x167   //Jasmine
+cleartrainerflag 0x166   //Abigail 1
+cleartrainerflag 0x12e   //Isabel 1
+cleartrainerflag 0x14e   //Timmy
+cleartrainerflag 0x2bb   //Kaleb
+cleartrainerflag 0x2bc   //Joseph
+cleartrainerflag 0x2bd   //Alyssa
+return
+
+
+
+Route110_EventScript_Challenging:
+setvar VAR_TEMP_D, 0
+checktrainerflag 0xe8   //Edward
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x200   //Edwin 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x155   //Dale
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x15f   //Jacob
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x160   //Anthony
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x161   //Benjamin 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x167   //Jasmine
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x166   //Abigail 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x12e   //Isabel 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x14e   //Timmy
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2bb   //Kaleb
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2bc   //Joseph
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2bd   //Alyssa
+   call_if FALSE, RouteMod_EventScript_IncrementD
+goto_if_gt VAR_TEMP_D, 0, PalletTown_EventScript_StillChallengingD
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 7
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_CHALLENGE_TORCH_ROUTE110 
+goto GetModifiedRewards
+
 
 Route110_EventScript_TrainerTipsPrlzSleep::
 	msgbox Route110_Text_TrainerTipsPrlzSleep, MSGBOX_SIGN
@@ -180,6 +251,7 @@ Route110_EventScript_Edwin::
 
 Route110_EventScript_EdwinRegisterMatchCallAfterBattle::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route110_Text_EdwinRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_EDWIN_1
@@ -216,6 +288,7 @@ Route110_EventScript_Benjamin::
 
 Route110_EventScript_BenjaminRegisterMatchCallAfterBattle::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route110_Text_BenjaminRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_BENJAMIN_1
@@ -242,6 +315,7 @@ Route110_EventScript_Abigail::
 
 Route110_EventScript_AbigailRegisterMatchCallAfterBattle::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route110_Text_AbigailRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_ABIGAIL_1
@@ -263,6 +337,7 @@ Route110_EventScript_Isabel::
 
 Route110_EventScript_IsabelRegisterMatchCallAfterBattle::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route110_Text_IsabelRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_ISABEL_1

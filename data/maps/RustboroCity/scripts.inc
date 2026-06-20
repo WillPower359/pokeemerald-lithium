@@ -196,6 +196,11 @@ RustboroCity_EventScript_DevonCorpSign::
 	end
 
 RustboroCity_EventScript_GymSign::
+//route reset
+cleartrainerflag 0x140   //Josh
+cleartrainerflag 0x141   //Tommy
+cleartrainerflag 0x23b   //Marc
+//route reset
 	msgbox RustboroCity_Text_GymSign, MSGBOX_SIGN
 	end
 

@@ -19,6 +19,7 @@ AbandonedShip_Rooms_1F_EventScript_Thalia::
 	end
 
 AbandonedShip_Rooms_1F_EventScript_RegisterThalia::
+giveitem ITEM_TRAINER_CREST
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox AbandonedShip_Rooms_1F_Text_ThaliaRegister, MSGBOX_DEFAULT

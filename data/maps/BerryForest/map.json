@@ -1,0 +1,43 @@
+{
+  "id": "MAP_BERRY_FOREST",
+  "name": "BerryForest",
+  "layout": "LAYOUT_BERRY_FOREST",
+  "music": "MUS_RG_DEX_RATING",
+  "region_map_section": "MAPSEC_BERRY_FOREST",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_FOLLOWER_XERNEAS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(XERNEAS)",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SeviiScripts_Follower_Xerneas",
+      "flag": "FLAG_FOLLOWER_LEGEND"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 31,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_BOND_BRIDGE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

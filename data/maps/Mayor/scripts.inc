@@ -1,0 +1,1656 @@
+Mayor_MapScripts::
+	.byte 0
+
+//VAR_CAMPAIGN_HOENN
+//VAR_CAMPAIGN_KANTO
+//VAR_CAMPAIGN_JOHTO
+MayorsHouse_Eventscripts_Decline:
+msgbox MayorsHouse_Decline, MSGBOX_DEFAULT
+release
+end
+
+Mayors_Eventscripts_Decline:
+msgbox MayorsHouse_Decline, MSGBOX_DEFAULT
+release
+end
+
+MayorsHouse_Eventscripts_DailyReroll:
+setflag FLAG_MAYOR_REROLL
+setvar VAR_CAMPAIGN_HOENN, 0
+setvar VAR_CAMPAIGN_KANTO, 0
+setvar VAR_CAMPAIGN_JOHTO, 0
+random 8
+copyvar VAR_TAX_COLLECTION, VAR_RESULT
+addvar VAR_TAX_COLLECTION, 1
+clearflag FLAG_TAXES_COLLECTED
+return
+
+//hoenn
+MayorsHouse_Eventscripts_CampaignHoenn::
+lock
+faceplayer
+call_if_unset FLAG_MAYOR_REROLL, MayorsHouse_Eventscripts_DailyReroll
+goto_if_eq VAR_CAMPAIGN_HOENN, 0, MayorsHouse_Eventscripts_AskHoenn
+goto MayorsHouse_Eventscripts_ReadHoenn
+
+MayorsHouse_Eventscripts_AskHoenn:
+msgbox MayorsHouse_AskStartH, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+goto MayorsHouse_Eventscripts_RollHoenn
+
+MayorsHouse_Eventscripts_RollHoenn:
+random 28
+copyvar VAR_CAMPAIGN_HOENN, VAR_RESULT
+addvar VAR_CAMPAIGN_HOENN, 1
+goto MayorsHouse_Eventscripts_ReadHoenn
+
+MayorsHouse_Eventscripts_ReadHoenn:
+goto_if_eq VAR_CAMPAIGN_HOENN, 1, MayorsHouse_Eventscripts_Route128			//
+goto_if_eq VAR_CAMPAIGN_HOENN, 2, MayorsHouse_Eventscripts_Route111	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 3, MayorsHouse_Eventscripts_Route119	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 4, MayorsHouse_Eventscripts_Route118		//
+goto_if_eq VAR_CAMPAIGN_HOENN, 5, MayorsHouse_Eventscripts_Route123	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 6, MayorsHouse_Eventscripts_MtChimney	//		
+goto_if_eq VAR_CAMPAIGN_HOENN, 7, MayorsHouse_Eventscripts_Route114	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 8, MayorsHouse_Eventscripts_PacifidlogEast		//
+goto_if_eq VAR_CAMPAIGN_HOENN, 9, MayorsHouse_Eventscripts_Route109	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 10, MayorsHouse_Eventscripts_Route120	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 11, MayorsHouse_Eventscripts_PacifidlogWest	//	
+goto_if_eq VAR_CAMPAIGN_HOENN, 12, MayorsHouse_Eventscripts_Route108	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 13, MayorsHouse_Eventscripts_Route113	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 14, MayorsHouse_Eventscripts_Route115	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 15, MayorsHouse_Eventscripts_Route116	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 16, MayorsHouse_Eventscripts_Route117	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 17, MayorsHouse_Eventscripts_Route121	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 18, MayorsHouse_Eventscripts_Route104	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 19, MayorsHouse_Eventscripts_Route103	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 20, MayorsHouse_Eventscripts_Route124	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 21, MayorsHouse_Eventscripts_Route125	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 22, MayorsHouse_Eventscripts_Route126	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 23, MayorsHouse_Eventscripts_Route127	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 24, MayorsHouse_Eventscripts_Route110	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 25, MayorsHouse_Eventscripts_Route122	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 26, MayorsHouse_Eventscripts_VictoryRoad_1F	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 27, MayorsHouse_Eventscripts_AbandonedShip_Deck	//
+goto_if_eq VAR_CAMPAIGN_HOENN, 28, MayorsHouse_Eventscripts_Route105	//
+release
+end
+
+
+
+MayorsHouse_Eventscripts_PacifidlogEast:
+msgbox MayorsHouse_PacifidlogEast, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+
+MayorsHouse_Eventscripts_Route111:
+msgbox MayorsHouse_Route111, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+MayorsHouse_Eventscripts_Route119:
+msgbox MayorsHouse_Route119, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+
+
+MayorsHouse_Eventscripts_PacifidlogWest:
+msgbox MayorsHouse_PacifidlogWest, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route123:
+msgbox MayorsHouse_Route123, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route110:
+msgbox MayorsHouse_Route110, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route114:
+msgbox MayorsHouse_Route114, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_VictoryRoad_1F:
+msgbox MayorsHouse_VictoryRoad_1F, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route109:
+msgbox MayorsHouse_Route109, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route120:
+msgbox MayorsHouse_Route120, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_MtChimney:
+msgbox MayorsHouse_MtChimney, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route108:
+msgbox MayorsHouse_Route108, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route113:
+msgbox MayorsHouse_Route113, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route115:
+msgbox MayorsHouse_Route115, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route116:
+msgbox MayorsHouse_Route116, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route117:
+msgbox MayorsHouse_Route117, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route121:
+msgbox MayorsHouse_Route121, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route104:
+msgbox MayorsHouse_Route104, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route103:
+msgbox MayorsHouse_Route103, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route124:
+msgbox MayorsHouse_Route124, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route125:
+msgbox MayorsHouse_Route125, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route126:
+msgbox MayorsHouse_Route126, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route127:
+msgbox MayorsHouse_Route127, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_AbandonedShip_Deck:
+msgbox MayorsHouse_AbandonedShip_Deck, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route106:
+msgbox MayorsHouse_Route106, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route118:
+msgbox MayorsHouse_Route118, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route122:
+msgbox MayorsHouse_Route122, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route128:
+msgbox MayorsHouse_Route128, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route112:
+msgbox MayorsHouse_Route112, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route102:
+msgbox MayorsHouse_Route102, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+MayorsHouse_Eventscripts_Route105:
+msgbox MayorsHouse_Route105, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+
+
+//johto
+
+MayorsHouse_Eventscripts_CampaignJohto::
+lock
+faceplayer
+call_if_unset FLAG_MAYOR_REROLL, MayorsHouse_Eventscripts_DailyReroll
+goto_if_eq VAR_CAMPAIGN_JOHTO, 0, MayorsHouse_Eventscripts_RollJohto
+goto MayorsHouse_Eventscripts_ReadJohto
+
+MayorsHouse_Eventscripts_RollJohto:
+msgbox MayorsHouse_AskStartJ, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+random 21
+copyvar VAR_CAMPAIGN_JOHTO, VAR_RESULT
+addvar VAR_CAMPAIGN_JOHTO, 1
+goto MayorsHouse_Eventscripts_ReadJohto
+
+MayorsHouse_Eventscripts_ReadJohto:
+goto_if_eq VAR_CAMPAIGN_JOHTO, 1, MayorsHouse_Eventscripts_Route45	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 2, MayorsHouse_Eventscripts_CycleHill	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 3, MayorsHouse_Eventscripts_LakeofRage	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 4, MayorsHouse_Eventscripts_Route41	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 5, MayorsHouse_Eventscripts_Route46	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 6, MayorsHouse_Eventscripts_CrescentCove	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 7, MayorsHouse_Eventscripts_IlexForest	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 8, MayorsHouse_Eventscripts_Route40	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 9, MayorsHouse_Eventscripts_Route43	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 10, MayorsHouse_Eventscripts_Route32	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 11, MayorsHouse_Eventscripts_Route36	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 12, MayorsHouse_Eventscripts_Route44	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 13, MayorsHouse_Eventscripts_Route39	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 14, MayorsHouse_Eventscripts_Route35	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 15, MayorsHouse_Eventscripts_Route38	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 16, MayorsHouse_Eventscripts_Route42	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 17, MayorsHouse_Eventscripts_Route29	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 18, MayorsHouse_Eventscripts_Route31	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 19, MayorsHouse_Eventscripts_Route34	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 20, MayorsHouse_Eventscripts_Route30	//
+goto_if_eq VAR_CAMPAIGN_JOHTO, 21, MayorsHouse_Eventscripts_Route37	//
+release
+end
+
+MayorsHouse_Eventscripts_Route45:
+msgbox MayorsHouse_Route45, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_CycleHill:
+msgbox MayorsHouse_CycleHill, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_LakeofRage:
+msgbox MayorsHouse_LakeofRage, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route41:
+msgbox MayorsHouse_Route41, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route46:
+msgbox MayorsHouse_Route46, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_CrescentCove:
+msgbox MayorsHouse_CrescentCove, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_IlexForest:
+msgbox MayorsHouse_IlexForest, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route40:
+msgbox MayorsHouse_Route40, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route43:
+msgbox MayorsHouse_Route43, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route32:
+msgbox MayorsHouse_Route32, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route36:
+msgbox MayorsHouse_Route36, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route44:
+msgbox MayorsHouse_Route44, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route39:
+msgbox MayorsHouse_Route39, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route35:
+msgbox MayorsHouse_Route35, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route38:
+msgbox MayorsHouse_Route38, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route42:
+msgbox MayorsHouse_Route42, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route29:
+msgbox MayorsHouse_Route29, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route31:
+msgbox MayorsHouse_Route31, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route34:
+msgbox MayorsHouse_Route34, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route30:
+msgbox MayorsHouse_Route30, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route37:
+msgbox MayorsHouse_Route37, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+
+//kanto
+
+MayorsHouse_Eventscripts_CampaignKanto::
+lock
+faceplayer
+call_if_unset FLAG_MAYOR_REROLL, MayorsHouse_Eventscripts_DailyReroll
+goto_if_eq VAR_CAMPAIGN_KANTO, 0, MayorsHouse_Eventscripts_RollKanto
+goto MayorsHouse_Eventscripts_ReadKanto
+
+MayorsHouse_Eventscripts_RollKanto:
+msgbox MayorsHouse_AskStartK, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+random 24
+copyvar VAR_CAMPAIGN_KANTO, VAR_RESULT
+addvar VAR_CAMPAIGN_KANTO, 1
+goto MayorsHouse_Eventscripts_ReadKanto
+
+MayorsHouse_Eventscripts_ReadKanto:
+goto_if_eq VAR_CAMPAIGN_KANTO, 1, MayorsHouse_Eventscripts_StormsPass		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 2, MayorsHouse_Eventscripts_MetroValley		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 3, MayorsHouse_Eventscripts_Route5		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 4, MayorsHouse_Eventscripts_Route15		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 5, MayorsHouse_Eventscripts_Route9		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 6, MayorsHouse_Eventscripts_VermilionCliffs		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 7, MayorsHouse_Eventscripts_Route12		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 8, MayorsHouse_Eventscripts_Route14		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 9, MayorsHouse_Eventscripts_Route20		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 10, MayorsHouse_Eventscripts_Route8		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 11, MayorsHouse_Eventscripts_Route17		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 12, MayorsHouse_Eventscripts_Route18		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 13, MayorsHouse_Eventscripts_Route19		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 14, MayorsHouse_Eventscripts_Route24		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 15, MayorsHouse_Eventscripts_Route3		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 16, MayorsHouse_Eventscripts_RockTunnel1		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 17, MayorsHouse_Eventscripts_Route21		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 18, MayorsHouse_Eventscripts_Route4		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 19, MayorsHouse_Eventscripts_Route11		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 20, MayorsHouse_Eventscripts_MtMoon
+goto_if_eq VAR_CAMPAIGN_KANTO, 21, MayorsHouse_Eventscripts_Route25		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 22, MayorsHouse_Eventscripts_ViridianForest		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 23, MayorsHouse_Eventscripts_SpottedBeach		//
+goto_if_eq VAR_CAMPAIGN_KANTO, 24, MayorsHouse_Eventscripts_Route6		//
+release
+end
+
+MayorsHouse_Eventscripts_StormsPass:
+msgbox MayorsHouse_StormsPass, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_MetroValley:
+msgbox MayorsHouse_MetroValley, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route5:
+msgbox MayorsHouse_Route5, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route15:
+msgbox MayorsHouse_Route15, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route9:
+msgbox MayorsHouse_Route9, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_VermilionCliffs:
+msgbox MayorsHouse_VermilionCliffs, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route12:
+msgbox MayorsHouse_Route12, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route14:
+msgbox MayorsHouse_Route14, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route20:
+msgbox MayorsHouse_Route20, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route8:
+msgbox MayorsHouse_Route8, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route17:
+msgbox MayorsHouse_Route17, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route18:
+msgbox MayorsHouse_Route18, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route19:
+msgbox MayorsHouse_Route19, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route24:
+msgbox MayorsHouse_Route24, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route3:
+msgbox MayorsHouse_Route3, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_RockTunnel1:
+msgbox MayorsHouse_RockTunnel1, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route21:
+msgbox MayorsHouse_Route21, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route4:
+msgbox MayorsHouse_Route4, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route11:
+msgbox MayorsHouse_Route11, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route13:
+msgbox MayorsHouse_Route13, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route25:
+msgbox MayorsHouse_Route25, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_ViridianForest:
+msgbox MayorsHouse_ViridianForest, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_SpottedBeach:
+msgbox MayorsHouse_SpottedBeach, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route6:
+msgbox MayorsHouse_Route6, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route2:
+msgbox MayorsHouse_Route2, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+MayorsHouse_Eventscripts_Route10:
+msgbox MayorsHouse_Route10, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+MayorsHouse_Eventscripts_MtMoon:
+msgbox MayorsHouse_MtMoon, MSGBOX_DEFAULT
+msgbox MayorsHouse_Mime, MSGBOX_DEFAULT
+release
+end
+
+
+//hoenn mail
+//FLAG_DOMESTIC_PETALBURG
+//FLAG_DOMESTIC_SLATEPORT
+//FLAG_DOMESTIC_MAUVILLE
+//FLAG_DOMESTIC_RUSTBORO
+//FLAG_DOMESTIC_FORTREE
+//FLAG_DOMESTIC_LILYCOVE
+//FLAG_DOMESTIC_MOSSDEEP
+//FLAG_DOMESTIC_SOOTOPOLIS
+//FLAG_DOMESTIC_DEWFORD
+//FLAG_DOMESTIC_LAVARIDGE
+//FLAG_DOMESTIC_FALLARBOR
+//FLAG_DOMESTIC_VERDANTURF
+//FLAG_DOMESTIC_PACIFIDLOG
+
+//FLAG_INTERNATIONAL_SLATEPORT
+//FLAG_INTERNATIONAL_MAUVILLE
+//FLAG_INTERNATIONAL_RUSTBORO
+//FLAG_INTERNATIONAL_MOSSDEEP
+//FLAG_INTERNATIONAL_SOOTOPOLIS
+
+//FLAG_DOMESTIC_CARRYINGHOENN
+//FLAG_INTERNATIONAL_CARRYING
+
+
+
+HoennMail_Eventscripts_RandomMail:
+random 13
+goto_if_eq VAR_RESULT, 0, HoennMail_Eventscripts_GivePetalburg
+goto_if_eq VAR_RESULT, 1, HoennMail_Eventscripts_GiveSlateport
+goto_if_eq VAR_RESULT, 2, HoennMail_Eventscripts_GiveMauville
+goto_if_eq VAR_RESULT, 3, HoennMail_Eventscripts_GiveRustboro
+goto_if_eq VAR_RESULT, 4, HoennMail_Eventscripts_GiveFortree
+goto_if_eq VAR_RESULT, 5, HoennMail_Eventscripts_GiveLilycove
+goto_if_eq VAR_RESULT, 6, HoennMail_Eventscripts_GiveMossdeep
+goto_if_eq VAR_RESULT, 7, HoennMail_Eventscripts_GiveSootopolis
+goto_if_eq VAR_RESULT, 8, HoennMail_Eventscripts_GiveDewford
+goto_if_eq VAR_RESULT, 9, HoennMail_Eventscripts_GiveLavaridge
+goto_if_eq VAR_RESULT, 10, HoennMail_Eventscripts_GiveFallarbor
+goto_if_eq VAR_RESULT, 11, HoennMail_Eventscripts_GiveVerdanturf
+goto_if_eq VAR_RESULT, 12, HoennMail_Eventscripts_GivePacifidlog
+release
+end
+
+HoennMail_Eventscripts_RandomInternationalMail:		
+msgbox MayorsHouse_Internationalcall, MSGBOX_DEFAULT
+random 2
+goto_if_eq VAR_RESULT, 0, HoennMail_Eventscripts_RandomInternationalKanto
+goto_if_eq VAR_RESULT, 1, HoennMail_Eventscripts_RandomInternationalJohto
+release
+end
+
+HoennMail_Eventscripts_RandomInternationalMailJ:		
+msgbox MayorsHouse_Internationalcall, MSGBOX_DEFAULT
+random 2
+goto_if_eq VAR_RESULT, 0, HoennMail_Eventscripts_RandomInternationalKanto
+goto_if_eq VAR_RESULT, 1, HoennMail_Eventscripts_RandomMailtoHoenn
+release
+end
+
+HoennMail_Eventscripts_RandomInternationalMailK:		
+msgbox MayorsHouse_Internationalcall, MSGBOX_DEFAULT
+random 2
+goto_if_eq VAR_RESULT, 0, HoennMail_Eventscripts_RandomMailtoHoenn
+goto_if_eq VAR_RESULT, 1, HoennMail_Eventscripts_RandomInternationalJohto
+release
+end
+
+HoennMail_Eventscripts_RandomInternationalKanto:
+random 5
+goto_if_eq VAR_RESULT, 0, HoennMail_Eventscripts_GiveInterCinnabar
+goto_if_eq VAR_RESULT, 1, HoennMail_Eventscripts_GiveInterSaffron
+goto_if_eq VAR_RESULT, 2, HoennMail_Eventscripts_GiveInterCeladon
+goto_if_eq VAR_RESULT, 3, HoennMail_Eventscripts_GiveInterPewter
+goto_if_eq VAR_RESULT, 4, HoennMail_Eventscripts_GiveInterVermilion
+release
+end
+
+HoennMail_Eventscripts_RandomInternationalJohto:
+random 5
+goto_if_eq VAR_RESULT, 0, HoennMail_Eventscripts_GiveInterBlackthorn
+goto_if_eq VAR_RESULT, 1, HoennMail_Eventscripts_GiveInterEcruteak
+goto_if_eq VAR_RESULT, 2, HoennMail_Eventscripts_GiveInterGoldenrod
+goto_if_eq VAR_RESULT, 3, HoennMail_Eventscripts_GiveInterOlivine
+goto_if_eq VAR_RESULT, 4, HoennMail_Eventscripts_GiveInterAzalea
+release
+end
+
+HoennMail_Eventscripts_RandomMailtoHoenn:		
+random 6
+goto_if_eq VAR_RESULT, 0, HoennMail_Eventscripts_GiveInterMauville
+goto_if_eq VAR_RESULT, 1, HoennMail_Eventscripts_GiveInterMossdeep
+goto_if_eq VAR_RESULT, 2, HoennMail_Eventscripts_GiveInterRustboro
+goto_if_eq VAR_RESULT, 3, HoennMail_Eventscripts_GiveInterSlateport
+goto_if_eq VAR_RESULT, 4, HoennMail_Eventscripts_GiveInterSootopolis
+goto_if_eq VAR_RESULT, 5, HoennMail_Eventscripts_GiveInterLilycove
+release
+end
+
+HoennMail_Eventscripts_CheckInternational:
+msgbox MayorsHouse_International, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, YES, HoennMail_Eventscripts_RecieveInternational
+return
+
+HoennMail_Eventscripts_RecieveInternational:
+clearflag FLAG_INTERNATIONAL_CARRYING
+clearflag FLAG_INTERNATIONAL_MAUVILLE
+clearflag FLAG_INTERNATIONAL_SLATEPORT
+clearflag FLAG_INTERNATIONAL_SOOTOPOLIS
+clearflag FLAG_INTERNATIONAL_RUSTBORO
+clearflag FLAG_INTERNATIONAL_MOSSDEEP
+goto PostOffice_Eventscripts_Postman
+
+
+EventScriptTownspeople_InternationalMailerKanto::		
+lock
+faceplayer
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 2, EventScript_Townspeople_RandomKanto
+checkflag FLAG_INTERNATIONAL_CARRYING
+goto_if TRUE, EventScript_Townspeople_RandomKanto
+goto HoennMail_Eventscripts_RandomInternationalMailK
+
+EventScriptTownspeople_InternationalMailerJohto::		
+lock
+faceplayer
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomJohto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomJohto
+goto_if_eq VAR_TEMP_6, 2, EventScript_Townspeople_RandomJohto
+checkflag FLAG_INTERNATIONAL_CARRYING
+goto_if TRUE, EventScript_Townspeople_RandomJohto
+goto HoennMail_Eventscripts_RandomInternationalMailJ
+
+
+
+//johto
+HoennMail_Eventscripts_GiveInterBlackthorn:
+msgbox Townspeople_Text_BlackthornMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_BLACKTHORN
+release
+end
+
+HoennMail_Eventscripts_GiveInterOlivine:
+msgbox Townspeople_Text_OlivineMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_OLIVINE
+release
+end
+
+HoennMail_Eventscripts_GiveInterEcruteak:
+msgbox Townspeople_Text_EcruteakMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_ECRUTEAK
+release
+end
+
+HoennMail_Eventscripts_GiveInterAzalea:
+msgbox Townspeople_Text_AzaleaMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_AZALEA
+release
+end
+
+HoennMail_Eventscripts_GiveInterGoldenrod:
+msgbox Townspeople_Text_GoldenrodMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_GOLDENROD
+release
+end
+//kanto
+HoennMail_Eventscripts_GiveInterCinnabar:
+msgbox Townspeople_Text_CinnabarMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_CINNABAR
+release
+end
+
+HoennMail_Eventscripts_GiveInterPewter:
+msgbox Townspeople_Text_PewterMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_PEWTER
+release
+end
+
+HoennMail_Eventscripts_GiveInterVermilion:
+msgbox Townspeople_Text_VermilionMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_VERMILION
+release
+end
+
+HoennMail_Eventscripts_GiveInterCeladon:
+msgbox Townspeople_Text_CeladonMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_CELADON
+release
+end
+
+HoennMail_Eventscripts_GiveInterSaffron:
+msgbox Townspeople_Text_SaffronMail, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_SAFFRON
+release
+end
+//hoenn
+HoennMail_Eventscripts_GiveInterMauville:
+msgbox MayorsHouse_TakeMauville, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_MAUVILLE
+release
+end
+
+HoennMail_Eventscripts_GiveInterMossdeep:
+msgbox MayorsHouse_TakeMossdeep, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_MOSSDEEP
+release
+end
+
+HoennMail_Eventscripts_GiveInterSlateport:
+msgbox MayorsHouse_TakeSlateport, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_SLATEPORT
+release
+end
+
+HoennMail_Eventscripts_GiveInterRustboro:
+msgbox MayorsHouse_TakeRustboro, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_RUSTBORO
+release
+end
+
+HoennMail_Eventscripts_GiveInterSootopolis:
+msgbox MayorsHouse_TakeSootopolis, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_SOOTOPOLIS
+release
+end
+
+HoennMail_Eventscripts_GiveInterLilycove:
+msgbox MayorsHouse_TakeLilycove, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_INTERNATIONAL_CARRYING
+setflag FLAG_INTERNATIONAL_LILYCOVE
+release
+end
+
+
+//
+HoennMail_Eventscripts_Petalburg::
+goto_if_set FLAG_DOMESTIC_PETALBURG, HoennMail_Eventscripts_RecievePetalburg
+//call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecievePetalburg:
+clearflag FLAG_DOMESTIC_PETALBURG
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GivePetalburg:
+msgbox MayorsHouse_TakePetalburg, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_PETALBURG
+release
+end
+
+
+HoennMail_Eventscripts_Slateport::
+goto_if_set FLAG_DOMESTIC_SLATEPORT, HoennMail_Eventscripts_RecieveSlateport
+call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveSlateport:
+clearflag FLAG_DOMESTIC_SLATEPORT
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveSlateport:
+msgbox MayorsHouse_TakeSlateport, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_SLATEPORT
+release
+end
+
+HoennMail_Eventscripts_Mauville::
+goto_if_set FLAG_DOMESTIC_MAUVILLE, HoennMail_Eventscripts_RecieveMauville
+call_if_set FLAG_INTERNATIONAL_MAUVILLE, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveMauville:
+clearflag FLAG_DOMESTIC_MAUVILLE
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveMauville:
+msgbox MayorsHouse_TakeMauville, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_MAUVILLE
+release
+end
+
+HoennMail_Eventscripts_Rustboro::
+goto_if_set FLAG_DOMESTIC_RUSTBORO, HoennMail_Eventscripts_RecieveRustboro
+call_if_set FLAG_INTERNATIONAL_RUSTBORO, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveRustboro:
+clearflag FLAG_DOMESTIC_RUSTBORO
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveRustboro:
+msgbox MayorsHouse_TakeRustboro, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_RUSTBORO
+release
+end
+
+HoennMail_Eventscripts_Fortree::
+goto_if_set FLAG_DOMESTIC_FORTREE, HoennMail_Eventscripts_RecieveFortree
+//call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveFortree:
+clearflag FLAG_DOMESTIC_FORTREE
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveFortree:
+msgbox MayorsHouse_TakeFortree, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_FORTREE
+release
+end
+
+HoennMail_Eventscripts_Lilycove::
+goto_if_set FLAG_DOMESTIC_LILYCOVE, HoennMail_Eventscripts_RecieveLilycove
+call_if_set FLAG_INTERNATIONAL_LILYCOVE, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveLilycove:
+clearflag FLAG_DOMESTIC_LILYCOVE
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveLilycove:
+msgbox MayorsHouse_TakeLilycove, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_LILYCOVE
+release
+end
+
+HoennMail_Eventscripts_Mossdeep::
+goto_if_set FLAG_DOMESTIC_MOSSDEEP, HoennMail_Eventscripts_RecieveMossdeep
+call_if_set FLAG_INTERNATIONAL_MOSSDEEP, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveMossdeep:
+clearflag FLAG_DOMESTIC_MOSSDEEP
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveMossdeep:
+msgbox MayorsHouse_TakeMossdeep, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_MOSSDEEP
+release
+end
+
+HoennMail_Eventscripts_Sootopolis::
+goto_if_set FLAG_DOMESTIC_SOOTOPOLIS, HoennMail_Eventscripts_RecieveSootopolis
+call_if_set FLAG_INTERNATIONAL_SOOTOPOLIS, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveSootopolis:
+clearflag FLAG_DOMESTIC_SOOTOPOLIS
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveSootopolis:
+msgbox MayorsHouse_TakeSootopolis, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_SOOTOPOLIS
+release
+end
+
+HoennMail_Eventscripts_Dewford::
+goto_if_set FLAG_DOMESTIC_DEWFORD, HoennMail_Eventscripts_RecieveDewford
+//call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveDewford:
+clearflag FLAG_DOMESTIC_DEWFORD
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveDewford:
+msgbox MayorsHouse_TakeDewford, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_DEWFORD
+release
+end
+
+HoennMail_Eventscripts_Lavaridge::
+goto_if_set FLAG_DOMESTIC_LAVARIDGE, HoennMail_Eventscripts_RecieveLavaridge
+//call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveLavaridge:
+clearflag FLAG_DOMESTIC_LAVARIDGE
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveLavaridge:
+msgbox MayorsHouse_TakeLavaridge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_LAVARIDGE
+release
+end
+
+HoennMail_Eventscripts_Fallarbor::
+goto_if_set FLAG_DOMESTIC_FALLARBOR, HoennMail_Eventscripts_RecieveFallarbor
+//call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveFallarbor:
+clearflag FLAG_DOMESTIC_FALLARBOR
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveFallarbor:
+msgbox MayorsHouse_TakeFallarbor, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_FALLARBOR
+release
+end
+
+HoennMail_Eventscripts_Verdanturf::
+goto_if_set FLAG_DOMESTIC_VERDANTURF, HoennMail_Eventscripts_RecieveVerdanturf
+//call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecieveVerdanturf:
+clearflag FLAG_DOMESTIC_VERDANTURF
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GiveVerdanturf:
+msgbox MayorsHouse_TakeVerdanturf, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_VERDANTURF
+release
+end
+
+HoennMail_Eventscripts_Pacifidlog::
+goto_if_set FLAG_DOMESTIC_PACIFIDLOG, HoennMail_Eventscripts_RecievePacifidlog
+//call_if_set FLAG_INTERNATIONAL_SLATEPORT, HoennMail_Eventscripts_CheckInternational
+goto_if_unset FLAG_DOMESTIC_CARRYINGHOENN, HoennMail_Eventscripts_RandomMail
+goto_if_unset FLAG_INTERNATIONAL_CARRYING, HoennMail_Eventscripts_RandomInternationalMail
+msgbox MayorsHouse_NoMail, MSGBOX_DEFAULT
+release
+end
+
+HoennMail_Eventscripts_RecievePacifidlog:
+clearflag FLAG_DOMESTIC_PACIFIDLOG
+clearflag FLAG_DOMESTIC_CARRYINGHOENN
+goto PostOffice_Eventscripts_RecieveDomestic
+
+HoennMail_Eventscripts_GivePacifidlog:
+msgbox MayorsHouse_TakePacifidlog, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+setflag FLAG_DOMESTIC_CARRYINGHOENN
+setflag FLAG_DOMESTIC_PACIFIDLOG
+release
+end
+
+//tax collection
+
+//VAR_TAX_COLLECTION
+Mayor_Eventscripts_Mayor::
+lock
+faceplayer
+goto_if_gt VAR_TAX_COLLECTION, 10, Mayor_Eventscripts_MayorReward
+call_if_unset FLAG_MAYOR_REROLL, MayorsHouse_Eventscripts_DailyReroll
+goto_if_set FLAG_TAXES_COLLECTED, Mayor_Eventscripts_MayorDone
+msgbox MayorsHouse_MayorIntro, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, MayorsHouse_Eventscripts_Decline
+goto Mayor_Eventscripts_ReadMayor
+
+Mayor_Eventscripts_ReadMayor:
+goto_if_eq VAR_TAX_COLLECTION, 1, Mayor_Eventscripts_Azalea				//A1
+goto_if_eq VAR_TAX_COLLECTION, 2, Mayor_Eventscripts_Violet				//M1
+goto_if_eq VAR_TAX_COLLECTION, 3, Mayor_Eventscripts_Goldenrod			//A2
+goto_if_eq VAR_TAX_COLLECTION, 4, Mayor_Eventscripts_Ecruteak			//M2
+goto_if_eq VAR_TAX_COLLECTION, 5, Mayor_Eventscripts_Olivine			//A3
+goto_if_eq VAR_TAX_COLLECTION, 6, Mayor_Eventscripts_Kobe				//M3
+goto_if_eq VAR_TAX_COLLECTION, 7, Mayor_Eventscripts_Cianwood			//A4
+goto_if_eq VAR_TAX_COLLECTION, 8, Mayor_Eventscripts_Blackthorn			//M4		
+release
+end
+
+
+Mayor_Eventscripts_MayorDone:
+msgbox MayorsHouse_MayorDoneToday, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_MayorReward:
+call_if_eq VAR_TAX_COLLECTION, 11, Mayor_Eventscripts_MayorAqua				//A1
+call_if_eq VAR_TAX_COLLECTION, 12, Mayor_Eventscripts_MayorMagma				//M1
+call_if_eq VAR_TAX_COLLECTION, 13, Mayor_Eventscripts_MayorAqua				//A2
+call_if_eq VAR_TAX_COLLECTION, 14, Mayor_Eventscripts_MayorMagma				//M2
+call_if_eq VAR_TAX_COLLECTION, 15, Mayor_Eventscripts_MayorAqua				//A3
+call_if_eq VAR_TAX_COLLECTION, 16, Mayor_Eventscripts_MayorMagma					//M3
+call_if_eq VAR_TAX_COLLECTION, 17, Mayor_Eventscripts_MayorAqua				//A4
+call_if_eq VAR_TAX_COLLECTION, 18, Mayor_Eventscripts_MayorMagma			//M4	
+msgbox MayorsHouse_MayorReward, MSGBOX_DEFAULT
+addvar VAR_WALLET_GLD, 1
+setflag FLAG_TAXES_COLLECTED
+setvar VAR_TAX_COLLECTION, 0
+release
+end
+
+Mayor_Eventscripts_MayorMagma:
+msgbox Mayor_Text_ThanksMagma, MSGBOX_DEFAULT
+return
+
+Mayor_Eventscripts_MayorAqua:
+msgbox Mayor_Text_ThanksAqua, MSGBOX_DEFAULT
+return
+
+Mayor_Eventscripts_Violet:
+msgbox Mayor_Text_Violet, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_Azalea:
+msgbox Mayor_Text_Azalea, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_Goldenrod:
+msgbox Mayor_Text_Goldenrod, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_Ecruteak:
+msgbox Mayor_Text_Ecruteak, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_Olivine:
+msgbox Mayor_Text_Olivine, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_Cianwood:
+msgbox Mayor_Text_Cianwood, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_Kobe:
+msgbox Mayor_Text_Kobe, MSGBOX_DEFAULT
+release
+end
+
+Mayor_Eventscripts_Blackthorn:
+msgbox Mayor_Text_Blackthorn, MSGBOX_DEFAULT
+release
+end
+
+Route_Eventscripts_TohjoSign::
+msgbox Routescripts_TohjoGuardhouse, MSGBOX_DEFAULT
+release
+end
+
+Routescripts_TohjoGuardhouse:
+	.string "The great Tohjo Guardhouse \nA beacon to  the centuries old \palliance between Johto and Kanto.$"
+
+MayorsHouse_MayorIntro:
+	.string "How do you feel about doing some \ntax collection?$"
+	
+MayorsHouse_MayorDoneToday:
+	.string "Thats all that was bugging me \ntoday. Thanks buddy!$"
+
+MayorsHouse_MayorReward:
+	.string "Hey thanks for helping out! I'll \nwire you some gold to your account \pwith Denny. He's a good friend of \nmine.$"
+	
+Mayor_Text_Violet:
+	.string "I need you to have a word with \nTeam Magma in Violet City.$"
+
+Mayor_Text_Azalea:
+	.string "I need you to have a word with \nTeam Aqua in Azalea City.$"
+	
+Mayor_Text_Goldenrod:
+	.string "I need you to have a word with \nTeam Aqua in Goldenrod City.$"
+	
+Mayor_Text_Ecruteak:
+	.string "I need you to have a word with \nTeam Magma in Ecruteak City.$"
+	
+Mayor_Text_Olivine:
+	.string "I need you to have a word with \nTeam Aqua in Olivine City.$"
+	
+Mayor_Text_Cianwood:
+	.string "I need you to have a word with \nTeam Aqua in Cianwood City.$"
+	
+Mayor_Text_Kobe:
+	.string "I need you to have a word with \nTeam Magma in Bonsai Cliffs.$"
+	
+Mayor_Text_Blackthorn:
+	.string "I need you to have a word with \nTeam Magma in Blackthorn City.$"
+
+
+Mayor_Text_ThanksMagma:
+	.string "I got a rich apology from Team Magma \ntoday {PLAYER}.$"
+	
+Mayor_Text_ThanksAqua:
+	.string "Team Aqua made a big donation to the \ntaxpayer coffers today!$"
+
+
+//hoenn mail
+MayorsHouse_International:
+	.string "Would you like me to check \ninternational mail?$"
+	
+MayorsHouse_Internationalcall:
+	.string "I need some help with some \ninternational mail.$"
+	
+MayorsHouse_Domestic:
+	.string "Ahh, you have some mail for me.$"
+	
+MayorsHouse_NoMail:
+	.string "It looks like your bags already \nfull.$"
+	
+MayorsHouse_TakePetalburg:
+	.string "Can you take this mail to Petalburg.$"
+
+MayorsHouse_TakeSlateport:
+	.string "Can you take this mail to Slateport.$"
+	
+MayorsHouse_TakeMauville:
+	.string "Can you take this mail to Mauville.$"
+	
+MayorsHouse_TakeRustboro:
+	.string "Can you take this mail to Rustboro.$"
+
+MayorsHouse_TakeFortree:
+	.string "Can you take this mail to Fortree.$"
+
+MayorsHouse_TakeLilycove:
+	.string "Can you take this mail to Lilycove.$"
+	
+MayorsHouse_TakeMossdeep:
+	.string "Can you take this mail to Mossdeep.$"
+	
+MayorsHouse_TakeSootopolis:
+	.string "Can you take this mail to Sootopolis.$"
+	
+MayorsHouse_TakeDewford:
+	.string "Can you take this mail to Dewford.$"
+	
+MayorsHouse_TakeLavaridge:
+	.string "Can you take this mail to Lavaridge.$"
+	
+MayorsHouse_TakeFallarbor:
+	.string "Can you take this mail to Fallarbor.$"
+	
+MayorsHouse_TakeVerdanturf:
+	.string "Can you take this mail to Verdanturf.$"
+	
+MayorsHouse_TakePacifidlog:
+	.string "Can you take this mail to Pacifidlog.$"
+
+//mayor
+MayorsHouse_AskStartH:
+	.string "Would you like to do some campaigning\nfor the mayor in Hoenn?$"
+	
+MayorsHouse_AskStartK:
+	.string "Would you like to do some campaigning\nfor the mayor in Kanto?$"
+	
+MayorsHouse_AskStartJ:
+	.string "Would you like to do some campaigning\nfor the mayor in Johto?$"
+	
+MayorsHouse_Decline:
+	.string "Well there's plenty of mail if you \nchange your mind.$"
+
+Mayors_Decline:
+	.string "Sounds like you don't support the\ngreater good.$"
+	
+MayorsHouse_Mime:
+	.string "The local Mime will attend to \nyou from there.$"
+	
+MayorsHouse_MimesTorch:
+	.string "You're handed a torch in case you \pneed to go off map!$"
+
+//bounties
+MayorsHouse_PacifidlogEast:
+	.string "I need you campaigning West \n of Pacifidlog.$"
+MayorsHouse_Route111:
+	.string "I need you campaigning around \nRoute 111.$"
+MayorsHouse_Route105:
+	.string "I need you campaigning around \nRoute 105 and 106.$"
+MayorsHouse_Route119:
+	.string "I need you campaigning around \nRoute 119.$"
+MayorsHouse_PacifidlogWest:
+	.string "I need you campaigning East \nof Pacifidlog.$"
+MayorsHouse_Route123:
+	.string "I need you campaigning around \nRoute 123.$"
+MayorsHouse_Route110:
+	.string "I need you campaigning around \nRoute 110.$"
+MayorsHouse_Route114:
+	.string "I need you campaigning around \nRoute 114.$"
+MayorsHouse_VictoryRoad_1F:
+	.string "I need you campaigning through \nVictory Road in Hoenn.$"
+MayorsHouse_Route109:
+	.string "I need you campaigning around \nRoute 109.$"
+MayorsHouse_Route120:
+	.string "I need you campaigning around \nRoute 120.$"
+MayorsHouse_MtChimney:
+	.string "I need you campaigning around \nMt. Chimney.$"
+MayorsHouse_Route108:
+	.string "I need you campaigning around \nRoute 108.$"
+MayorsHouse_Route113:
+	.string "I need you campaigning around \nRoute 113.$"
+MayorsHouse_Route115:
+	.string "I need you campaigning around \nRoute 115.$"
+MayorsHouse_Route116:
+	.string "I need you campaigning around \nRoute 116.$"
+MayorsHouse_Route117:
+	.string "I need you campaigning around \nRoute 117.$"
+MayorsHouse_Route121:
+	.string "I need you campaigning around \nRoute 121.$"
+MayorsHouse_Route104:
+	.string "I need you campaigning around \nRoute 104.$"
+MayorsHouse_Route103:
+	.string "I need you campaigning around \nRoute 103.$"
+MayorsHouse_Route124:
+	.string "I need you campaigning around \nRoute 124.$"
+MayorsHouse_Route125:
+	.string "I need you campaigning around \nRoute 125.$"
+MayorsHouse_Route126:
+	.string "I need you campaigning around \nRoute 126.$"
+MayorsHouse_Route127:
+	.string "I need you campaigning around \nRoute 127.$"
+MayorsHouse_AbandonedShip_Deck:
+	.string "I need you campaigning through \nthe Abandoned Ship east of Dewford.$"
+MayorsHouse_Route106:
+	.string "I need you campaigning around \nRoute 106.$"
+MayorsHouse_Route118:
+	.string "I need you campaigning around \nRoute 118.$"
+MayorsHouse_Route122:
+	.string "I need you campaigning through \nMt. Pyre.$"
+MayorsHouse_Route128:
+	.string "I need you campaigning around \nRoute 128.$"
+MayorsHouse_Route112:
+	.string "I need you campaigning around \nRoute 112.$"
+MayorsHouse_Route102:
+	.string "I need you campaigning around \nRoute 102.$"
+MayorsHouse_Route45:
+	.string "I need you campaigning around \nRoute 45.$"
+MayorsHouse_CycleHill:
+	.string "I need you campaigning down \nCycle Hill.$"
+MayorsHouse_LakeofRage:
+	.string "I need you campaigning around \nLake of Rage.$"
+MayorsHouse_Route41:
+	.string "I need you campaigning around \nRoute 41.$"
+MayorsHouse_Route46:
+	.string "I need you campaigning around \nRoute 46.$"
+MayorsHouse_CrescentCove:
+	.string "I need you campaigning around \nCrescent Cove.$"
+MayorsHouse_IlexForest:
+	.string "I need you campaigning through \nIlex Forest.$"
+MayorsHouse_Route40:
+	.string "I need you campaigning around \nRoute 40.$"
+MayorsHouse_Route43:
+	.string "I need you campaigning around \nRoute 43.$"
+MayorsHouse_Route32:
+	.string "I need you campaigning around \nRoute 32.$"
+MayorsHouse_Route36:
+	.string "I need you campaigning around \nRoute 36.$"
+MayorsHouse_Route44:
+	.string "I need you campaigning around \nRoute 44.$"
+MayorsHouse_Route39:
+	.string "I need you campaigning around \nRoute 39.$"
+MayorsHouse_Route35:
+	.string "I need you campaigning around \nRoute 35.$"
+MayorsHouse_Route38:
+	.string "I need you campaigning around \nRoute 38.$"
+MayorsHouse_Route42:
+	.string "I need you campaigning around \nRoute 42.$"
+MayorsHouse_Route29:
+	.string "I need you campaigning around \nRoute 29.$"
+MayorsHouse_Route31:
+	.string "I need you campaigning around \nRoute 31.$"
+MayorsHouse_Route34:
+	.string "I need you campaigning around \nRoute 34.$"
+MayorsHouse_Route30:
+	.string "I need you campaigning around \nRoute 30.$"
+MayorsHouse_Route37:
+	.string "I need you campaigning around \nRoute 37.$"
+MayorsHouse_StormsPass:
+	.string "I need you campaigning through \nStorms Pass.$"
+MayorsHouse_MetroValley:
+	.string "I need you campaigning through \nMetro Valley.$"
+MayorsHouse_Route5:
+	.string "I need you campaigning around \nRoute 5.$"
+MayorsHouse_Route15:
+	.string "I need you campaigning around \nRoute 15.$"
+MayorsHouse_Route9:
+	.string "I need you campaigning around \nRoute 9.$"
+MayorsHouse_VermilionCliffs:
+	.string "I need you campaigning around \nVermilion Cliffs.$"
+MayorsHouse_Route12:
+	.string "I need you campaigning around \nRoute 12.$"
+MayorsHouse_Route14:
+	.string "I need you campaigning around \nRoute 14.$"
+MayorsHouse_Route20:
+	.string "I need you campaigning around \nRoute 20.$"
+MayorsHouse_Route8:
+	.string "I need you campaigning around \nRoute 8.$"
+MayorsHouse_Route17:
+	.string "I need you campaigning around \nRoute 17.$"
+MayorsHouse_Route18:
+	.string "I need you campaigning around \nRoute 18.$"
+MayorsHouse_Route19:
+	.string "I need you campaigning around \nRoute 19.$"
+MayorsHouse_Route24:
+	.string "I need you campaigning around \nRoute 24.$"
+MayorsHouse_Route3:
+	.string "I need you campaigning around \nRoute 3.$"
+MayorsHouse_RockTunnel1:
+	.string "I need you campaigning around \nRock Tunnel.$"
+MayorsHouse_Route21:
+	.string "I need you campaigning around \nRoute 21.$"
+MayorsHouse_Route4:
+	.string "I need you campaigning around \nRoute 4.$"
+MayorsHouse_Route11:
+	.string "I need you campaigning around \nRoute 11.$"
+MayorsHouse_Route13:
+	.string "I need you campaigning around \nRoute 13.$"
+MayorsHouse_Route25:
+	.string "I need you campaigning around \nRoute 25.$"
+MayorsHouse_ViridianForest:
+	.string "I need you campaigning around \nViridian Forest.$"
+MayorsHouse_SpottedBeach:
+	.string "I need you campaigning around \nSpotted Beach.$"
+MayorsHouse_Route6:
+	.string "I need you campaigning around \nRoute 6.$"
+MayorsHouse_Route2:
+	.string "I need you campaigning around \nRoute 2.$"
+MayorsHouse_Route10:
+	.string "I need you campaigning around \nRoute 10.$"
+MayorsHouse_MtMoon:
+	.string "I need you campaigning around \nMt. Moon.$"
+MayorsHouse_118Surf:
+	.string "The mime needs you to know you'll \nneed to surf for this route okay?$"

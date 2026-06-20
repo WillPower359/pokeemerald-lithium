@@ -373,6 +373,75 @@ Route109_EventScript_SeashoreHouseSign::
 Route109_EventScript_TrainerTipsSign::
 	msgbox Route109_Text_TrainerTipsSign, MSGBOX_SIGN
 	end
+	
+Route109_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route109_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 9, PalletTown_Mayor
+call Route109_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route109_EventScript_Resetcall:
+cleartrainerflag 0x9e   //David
+cleartrainerflag 0x1c0   //Alice
+cleartrainerflag 0x1ea   //Huey
+cleartrainerflag 0x1eb   //Edmond
+cleartrainerflag 0x40   //Ricky 1
+cleartrainerflag 0x39   //Lola 1
+cleartrainerflag 0x3a   //Austina
+cleartrainerflag 0x3b   //Gwen
+cleartrainerflag 0x159   //Carter
+cleartrainerflag 0x2a8   //Mel and Paul
+cleartrainerflag 0x2ba   //Chandler
+cleartrainerflag 0x2b9   //Hailey
+cleartrainerflag 0x2e6   //Elijah
+return
+
+
+
+Route109_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x9e   //David
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1c0   //Alice
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1ea   //Huey
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1eb   //Edmond
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x40   //Ricky 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x39   //Lola 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x3a   //Austina
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x3b   //Gwen
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x159   //Carter
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2a8   //Mel and Paul
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2ba   //Chandler
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2b9   //Hailey
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2e6   //Elijah
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 5
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route109_EventScript_David::
 	trainerbattle_single TRAINER_DAVID, Route109_Text_DavidIntro, Route109_Text_DavidDefeated
@@ -403,6 +472,7 @@ Route109_EventScript_Ricky::
 	end
 
 Route109_EventScript_RickyRegisterMatchCallAfterBattle::
+giveitem ITEM_TRAINER_CREST
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route109_Text_RickyRegister, MSGBOX_DEFAULT
@@ -424,6 +494,7 @@ Route109_EventScript_Lola::
 	end
 
 Route109_EventScript_LolaRegisterMatchCallAfterBattle::
+giveitem ITEM_TRAINER_CREST
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route109_Text_LolaRegister, MSGBOX_DEFAULT

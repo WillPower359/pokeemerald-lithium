@@ -23,8 +23,12 @@
 #include "window.h"
 #include "constants/songs.h"
 #include "constants/rgb.h"
+#include "A File.h"
 
 #define STARTER_MON_COUNT   3
+//hook
+#define STARTER_MON1_COUNT   3
+#define STARTER_MON2_COUNT   3
 
 // Position of the sprite of the selected starter Pokémon
 #define STARTER_PKMN_POS_X (DISPLAY_WIDTH / 2)
@@ -116,6 +120,20 @@ static const u16 sStarterMon[STARTER_MON_COUNT] =
     SPECIES_TORCHIC,
     SPECIES_MUDKIP,
 };
+
+//hook
+static const u16 sStarterMon1[STARTER_MON1_COUNT] = {
+    SPECIES_TURTWIG,
+    SPECIES_CHIMCHAR,
+    SPECIES_PIPLUP,
+};
+
+static const u16 sStarterMon2[STARTER_MON2_COUNT] = {
+    SPECIES_SNIVY,
+    SPECIES_TEPIG,
+    SPECIES_OSHAWOTT,
+};
+//hook
 
 static const struct BgTemplate sBgTemplates[3] =
 {
@@ -352,6 +370,15 @@ u16 GetStarterPokemon(u16 chosenStarterId)
 {
     if (chosenStarterId > STARTER_MON_COUNT)
         chosenStarterId = 0;
+	
+	
+	//hook
+    if (FlagGet(FLAG_STARTER_RANDOM))
+        return GetRandomizedStarterSpecies(chosenStarterId);
+    else
+	//hook
+
+
     return sStarterMon[chosenStarterId];
 }
 

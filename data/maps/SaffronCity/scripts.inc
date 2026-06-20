@@ -1,0 +1,47 @@
+SaffronCity_MapScripts::
+	.byte 0
+
+
+EventScriptTownspeople_SaffronFuchsia::		
+lock
+faceplayer
+checkflag FLAG_DOMESTIC_SAFFRON
+goto_if TRUE, PostOffice_Eventscripts_RecieveDomesticSaffron
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 2, EventScript_Townspeople_RandomKanto
+checkflag FLAG_DOMESTIC_CARRYINGKANTO
+goto_if TRUE, EventScript_Townspeople_RandomKanto
+msgbox Townspeople_Text_FuchsiaMail, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setflag FLAG_DOMESTIC_FUCHSIA
+setflag FLAG_DOMESTIC_CARRYINGKANTO
+release
+end
+
+PostOffice_Eventscripts_RecieveDomesticSaffron:
+clearflag FLAG_DOMESTIC_SAFFRON
+clearflag FLAG_DOMESTIC_CARRYINGKANTO
+goto PostOffice_Eventscripts_RecieveDomestic
+
+EventScriptTownspeople_SaffronGoldenrod::		
+lock
+faceplayer
+goto_if_eq VAR_TEMP_6, 0, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 1, EventScript_Townspeople_RandomKanto
+goto_if_eq VAR_TEMP_6, 2, EventScript_Townspeople_RandomKanto
+checkflag FLAG_INTERNATIONAL_CARRYING
+goto_if TRUE, EventScript_Townspeople_RandomKanto
+msgbox Townspeople_Text_GoldenrodMail, MSGBOX_YESNO
+compare VAR_RESULT, FALSE
+goto_if_eq Decline_Dungeon
+setflag FLAG_INTERNATIONAL_GOLDENROD
+setflag FLAG_INTERNATIONAL_CARRYING
+release
+end
+
+
+
+
+

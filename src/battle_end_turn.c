@@ -34,7 +34,8 @@ enum EndTurnResolutionOrder
     ENDTURN_BURN,
     ENDTURN_FROSTBITE,
     ENDTURN_NIGHTMARE,
-    ENDTURN_CURSE,
+    ENDTURN_CURSE,  //class warlock
+	ENDTURN_WARLOCK,
     ENDTURN_WRAP,
     ENDTURN_SALT_CURE,
     ENDTURN_OCTOLOCK,
@@ -153,6 +154,34 @@ static bool32 HandleEndTurnOrder(u32 battler)
 
     return effect;
 }
+
+
+//class: warlock looses 1/7% health each turn
+static bool32 HandleEndTurnWarlock(u32 battler)
+{
+    bool32 effect = FALSE;
+
+    gBattleStruct->turnEffectsBattlerId++;
+
+    if (!IsBattlerAlive(battler))
+        return FALSE;
+
+    if (HasClass(battler, CLASS_WARLOCK)
+     && !IsBattlerProtectedByMagicGuard(battler, GetBattlerAbility(battler)))
+    {
+        gBattleScripting.battler = battler;
+        gBattleStruct->moveDamage[battler] = GetNonDynamaxMaxHP(battler) / 7;
+        if (gBattleStruct->moveDamage[battler] == 0)
+            gBattleStruct->moveDamage[battler] = 1;
+
+        BattleScriptExecute(BattleScript_CurseTurnDmg);
+        effect = TRUE;
+    }
+
+    return effect;
+}
+//class: warlock looses 25% health each turn
+
 
 static bool32 HandleEndTurnVarious(u32 battler)
 {
@@ -1544,6 +1573,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(u32 battler) =
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
     [ENDTURN_CURSE] = HandleEndTurnCurse,
+	[ENDTURN_WARLOCK] = HandleEndTurnWarlock,  // class: warlock
     [ENDTURN_WRAP] = HandleEndTurnWrap,
     [ENDTURN_SALT_CURE] = HandleEndTurnSaltCure,
     [ENDTURN_OCTOLOCK] = HandleEndTurnOctolock,

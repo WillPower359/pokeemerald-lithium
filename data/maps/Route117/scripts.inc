@@ -64,6 +64,65 @@ Route117_EventScript_Girl::
 Route117_EventScript_RouteSignVerdanturf::
 	msgbox Route117_Text_RouteSignVerdanturf, MSGBOX_SIGN
 	end
+	
+Route117_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route117_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 16, PalletTown_Mayor
+call Route117_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route117_EventScript_Resetcall:
+cleartrainerflag 0x21a   //Isaac 1
+cleartrainerflag 0x221   //Lydia 1
+cleartrainerflag 0x16c   //Dylan 1
+cleartrainerflag 0x171   //Maria 1
+cleartrainerflag 0xe3   //Derek
+cleartrainerflag 0x11f   //Anna and Meg 1
+cleartrainerflag 0x2f3   //Melina
+cleartrainerflag 0x2f4   //Brandi
+cleartrainerflag 0x2f5   //Aisha
+cleartrainerflag 0x27a   //Mike 1 (tunnel)
+return
+
+Route117_EventScript_Challenge::
+
+
+Route117_EventScript_Challenging:
+setvar VAR_TEMP_D, 0
+checktrainerflag 0x21a   //Isaac 1
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0x221   //Lydia 1
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0x16c   //Dylan 1
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0x171   //Maria 1
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0xe3   //Derek
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0x11f   //Anna and Meg 1
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0x2f3   //Melina
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0x2f4   //Brandi
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+checktrainerflag 0x2f5   //Aisha
+   call_if FALSE, RouteMod_EventScript_IncrementD 
+   goto_if_gt VAR_TEMP_D, 0, PalletTown_EventScript_StillChallengingD
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 5
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route117_EventScript_RouteSignMauville::
 	msgbox Route117_Text_RouteSignMauville, MSGBOX_SIGN
@@ -83,6 +142,7 @@ Route117_EventScript_Isaac::
 
 Route117_EventScript_RegisterIsaac::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route117_Text_IsaacRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_ISAAC_1
@@ -104,6 +164,7 @@ Route117_EventScript_Lydia::
 
 Route117_EventScript_RegisterLydia::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route117_Text_LydiaRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_LYDIA_1
@@ -125,6 +186,7 @@ Route117_EventScript_Dylan::
 
 Route117_EventScript_RegisterDylan::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route117_Text_DylanRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_DYLAN_1
@@ -146,6 +208,7 @@ Route117_EventScript_Maria::
 
 Route117_EventScript_RegisterMaria::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route117_Text_MariaRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_MARIA_1
@@ -191,6 +254,7 @@ Route117_EventScript_Meg::
 
 Route117_EventScript_RegisterMeg::
 	msgbox Route117_Text_AnnaAndMegRegister, MSGBOX_DEFAULT
+	giveitem ITEM_TRAINER_CREST
 	register_matchcall TRAINER_ANNA_AND_MEG_1
 	release
 	end

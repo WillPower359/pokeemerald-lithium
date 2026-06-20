@@ -41,6 +41,9 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
+
+
+
 #define TAG_SCROLL_ARROW   2100
 #define TAG_ITEM_ICON_BASE 9110 // immune to time blending
 
@@ -1050,6 +1053,7 @@ static void Task_BuyMenu(u8 taskId)
         }
     }
 }
+
 
 static void Task_BuyHowManyDialogueInit(u8 taskId)
 {

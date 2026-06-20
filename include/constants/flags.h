@@ -22,7 +22,7 @@
 #define FLAG_TEMP_B      (TEMP_FLAGS_START + 0xB)  // Unused Flag
 #define FLAG_TEMP_C      (TEMP_FLAGS_START + 0xC)  // Unused Flag
 #define FLAG_TEMP_D      (TEMP_FLAGS_START + 0xD)  // Unused Flag
-#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower pokemon won't be spawned
+#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // 
 #define FLAG_TEMP_F      (TEMP_FLAGS_START + 0xF)  // Unused Flag
 #define FLAG_TEMP_10     (TEMP_FLAGS_START + 0x10) // Unused Flag
 #define FLAG_TEMP_11     (TEMP_FLAGS_START + 0x11)
@@ -43,50 +43,49 @@
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
+#define FLAG_DUNGEON_ROCK    0x20 
+#define FLAG_DUNGEON_GROUND    0x21 
+#define FLAG_DUNGEON_STEEL    0x22 
+#define FLAG_DUNGEON_BUG    0x23 
+#define FLAG_DUNGEON_FIRE    0x24 
+#define FLAG_DUNGEON_WATER    0x25 
+#define FLAG_DUNGEON_GRASS    0x26 
+#define FLAG_DUNGEON_ELECTRIC    0x27 
+#define FLAG_DUNGEON_ICE    0x28 
+#define FLAG_DUNGEON_PSYCHIC    0x29 
+#define FLAG_DUNGEON_GHOST    0x2A 
+#define FLAG_DUNGEON_DARK    0x2B 
+#define FLAG_DUNGEON_FAIRY    0x2C 
+#define FLAG_DUNGEON_DRAGON    0x2D 
+#define FLAG_DUNGEON_FIGHTING    0x2E 
+#define FLAG_DUNGEON_FLYING    0x2F 
+#define FLAG_DUNGEON_NORMAL    0x30 
+#define FLAG_DUNGEON_POISON    0x31 
+#define FLAG_DUNGEON_LEVEL2    0x32 		//unused
+#define FLAG_BADGE_ROCK    0x34 
+#define FLAG_BADGE_GROUND    0x35 
+#define FLAG_BADGE_STEEL    0x36 
+#define FLAG_BADGE_BUG    0x37 
+#define FLAG_BADGE_FIRE    0x38 
+#define FLAG_BADGE_WATER    0x39 
+#define FLAG_BADGE_GRASS    0x3A 
+#define FLAG_BADGE_ELECTRIC    0x3B 
+#define FLAG_BADGE_ICE    0x3C
+#define FLAG_BADGE_PSYCHIC    0x3D 
+#define FLAG_BADGE_GHOST    0x3E 
+#define FLAG_BADGE_DARK    0x3F 
+#define FLAG_BADGE_FAIRY    0x40 
+#define FLAG_BADGE_DRAGON    0x41 
+#define FLAG_BADGE_FIGHTING    0x42 
+#define FLAG_BADGE_FLYING    0x43 
+#define FLAG_BADGE_NORMAL    0x44 
+#define FLAG_BADGE_POISON    0x45 
+#define FLAG_VR_CLEAR    0x46 // 
+#define FLAG_MTS_CLEAR    0x47 // 
+#define FLAG_BERRY_VENDOR    0x48 // 
+#define FLAG_MILITARY_BOUNTY1    0x49 // 
+#define FLAG_MILITARY_BOUNTY2    0x4A // 
+#define FLAG_MILITARY_BOUNTY3    0x4B // 
 #define FLAG_UNUSED_0x04C    0x4C // Unused Flag
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
@@ -545,179 +544,179 @@
 #define FLAG_HIDDEN_ITEMS_START                                                         0x1F4
 #define FLAG_HIDDEN_ITEM_LAVARIDGE_TOWN_ICE_HEAL             (FLAG_HIDDEN_ITEMS_START + 0x00)
 #define FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET                  (FLAG_HIDDEN_ITEMS_START + 0x01)
-#define FLAG_HIDDEN_ITEM_ROUTE_111_STARDUST                  (FLAG_HIDDEN_ITEMS_START + 0x02)
-#define FLAG_HIDDEN_ITEM_ROUTE_113_ETHER                     (FLAG_HIDDEN_ITEMS_START + 0x03)
-#define FLAG_HIDDEN_ITEM_ROUTE_114_CARBOS                    (FLAG_HIDDEN_ITEMS_START + 0x04)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM                   (FLAG_HIDDEN_ITEMS_START + 0x05)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL                (FLAG_HIDDEN_ITEMS_START + 0x06)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL               (FLAG_HIDDEN_ITEMS_START + 0x07)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_CARBOS               (FLAG_HIDDEN_ITEMS_START + 0x08)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_GREEN_SHARD          (FLAG_HIDDEN_ITEMS_START + 0x09)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x0A)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_BIG_PEARL            (FLAG_HIDDEN_ITEMS_START + 0x0B)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_BLUE_SHARD           (FLAG_HIDDEN_ITEMS_START + 0x0C)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1        (FLAG_HIDDEN_ITEMS_START + 0x0D)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE          (FLAG_HIDDEN_ITEMS_START + 0x0E)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL           (FLAG_HIDDEN_ITEMS_START + 0x0F)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_STARDUST             (FLAG_HIDDEN_ITEMS_START + 0x10)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x11)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_YELLOW_SHARD         (FLAG_HIDDEN_ITEMS_START + 0x12)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_IRON                 (FLAG_HIDDEN_ITEMS_START + 0x13)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_BIG_PEARL            (FLAG_HIDDEN_ITEMS_START + 0x14)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_STAR_PIECE           (FLAG_HIDDEN_ITEMS_START + 0x15)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP                (FLAG_HIDDEN_ITEMS_START + 0x16)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_HEART_SCALE          (FLAG_HIDDEN_ITEMS_START + 0x17)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD            (FLAG_HIDDEN_ITEMS_START + 0x18)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_128_PROTEIN              (FLAG_HIDDEN_ITEMS_START + 0x19)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_128_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x1A)
-#define FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE           (FLAG_HIDDEN_ITEMS_START + 0x1B)
-#define FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET               (FLAG_HIDDEN_ITEMS_START + 0x1C)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL         (FLAG_HIDDEN_ITEMS_START + 0x1D)
-#define FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM            (FLAG_HIDDEN_ITEMS_START + 0x1E)
-#define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY             (FLAG_HIDDEN_ITEMS_START + 0x1F)
-#define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY             (FLAG_HIDDEN_ITEMS_START + 0x20)
+#define FLAG_HIDDEN_ITEM_DUNGEON_1                  		 (FLAG_HIDDEN_ITEMS_START + 0x02)   
+#define FLAG_HIDDEN_ITEM_DUNGEON_2                   		 (FLAG_HIDDEN_ITEMS_START + 0x03)  
+#define FLAG_HIDDEN_ITEM_DUNGEON_3             	       		 (FLAG_HIDDEN_ITEMS_START + 0x04)
+#define FLAG_HIDDEN_ITEM_DUNGEON_4            	      		 (FLAG_HIDDEN_ITEMS_START + 0x05)
+#define FLAG_HIDDEN_ITEM_DUNGEON_5            		  	     (FLAG_HIDDEN_ITEMS_START + 0x06)
+#define FLAG_HIDDEN_ITEM_DUNGEON_6           		   		 (FLAG_HIDDEN_ITEMS_START + 0x07)
+#define FLAG_HIDDEN_ITEM_DUNGEON_7         		     		 (FLAG_HIDDEN_ITEMS_START + 0x08)  //
+#define FLAG_HIDDEN_ITEM_DUNGEON_8         					 (FLAG_HIDDEN_ITEMS_START + 0x09)  //
+#define FLAG_HIDDEN_ITEM_DUNGEON_9          	      		 (FLAG_HIDDEN_ITEMS_START + 0x0A)  //
+#define FLAG_HIDDEN_ITEM_DUNGEON_10         	   			 (FLAG_HIDDEN_ITEMS_START + 0x0B)  //
+#define FLAG_HIDDEN_ITEM_DUNGEON_11        		   			 (FLAG_HIDDEN_ITEMS_START + 0x0C)  //
+#define FLAG_HIDDEN_ITEM_DUNGEON_12       					 (FLAG_HIDDEN_ITEMS_START + 0x0D)  //
+#define FLAG_CHALLENGE_TORCH_ROUTE109					     (FLAG_HIDDEN_ITEMS_START + 0x0E)
+#define FLAG_CHALLENGE_TORCH_ABANDONEDSHIP			         (FLAG_HIDDEN_ITEMS_START + 0x0F)
+#define FLAG_CHALLENGE_TORCH_ROUTE104			             (FLAG_HIDDEN_ITEMS_START + 0x10)
+#define FLAG_CHALLENGE_TORCH_ROUTE110  		                 (FLAG_HIDDEN_ITEMS_START + 0x11)
+#define FLAG_CHALLENGE_TORCH_MTCHIMNEY				         (FLAG_HIDDEN_ITEMS_START + 0x12)
+#define FLAG_CHALLENGE_TORCH_MTPYRE		   	                 (FLAG_HIDDEN_ITEMS_START + 0x13)
+#define FLAG_CHALLENGE_TORCH_PACIFIDLOGWEST				     (FLAG_HIDDEN_ITEMS_START + 0x14)
+#define FLAG_CHALLENGE_TORCH_PACIFIDLOGEAST		             (FLAG_HIDDEN_ITEMS_START + 0x15)
+#define FLAG_UNDERGROUND_INSURANCE				             (FLAG_HIDDEN_ITEMS_START + 0x16)
+#define FLAG_ROCKET_GRUDGEMATCH					             (FLAG_HIDDEN_ITEMS_START + 0x17)
+#define FLAG_DIGLETTS_UNLOCKED					             (FLAG_HIDDEN_ITEMS_START + 0x18)
+#define FLAG_CHALLENGE_TORCH_VICTORYROAD	                 (FLAG_HIDDEN_ITEMS_START + 0x19)
+#define FLAG_DOUBLE_REWARDSFLAG				                 (FLAG_HIDDEN_ITEMS_START + 0x1A)		//good luck flag
+#define FLAG_WI_MARTIAL					             (FLAG_HIDDEN_ITEMS_START + 0x1B)		
+#define FLAG_WI_MYSTICAL			                 (FLAG_HIDDEN_ITEMS_START + 0x1C)		
+#define FLAG_WI_ELEMENTAL			                 (FLAG_HIDDEN_ITEMS_START + 0x1D)		
+#define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY			 (FLAG_HIDDEN_ITEMS_START + 0x1E)
+#define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY			 (FLAG_HIDDEN_ITEMS_START + 0x1F)
+#define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_3_KEY			 (FLAG_HIDDEN_ITEMS_START + 0x20)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_4_KEY             (FLAG_HIDDEN_ITEMS_START + 0x21)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_6_KEY             (FLAG_HIDDEN_ITEMS_START + 0x22)
-#define FLAG_HIDDEN_ITEM_SS_TIDAL_LOWER_DECK_LEFTOVERS       (FLAG_HIDDEN_ITEMS_START + 0x23)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_CALCIUM              (FLAG_HIDDEN_ITEMS_START + 0x24)
-#define FLAG_HIDDEN_ITEM_ROUTE_104_POTION                    (FLAG_HIDDEN_ITEMS_START + 0x25)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_2        (FLAG_HIDDEN_ITEMS_START + 0x26)
-#define FLAG_HIDDEN_ITEM_ROUTE_121_HP_UP                     (FLAG_HIDDEN_ITEMS_START + 0x27)
-#define FLAG_HIDDEN_ITEM_ROUTE_121_NUGGET                    (FLAG_HIDDEN_ITEMS_START + 0x28)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x29)
-#define FLAG_HIDDEN_ITEM_ROUTE_114_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x2A)
-#define FLAG_HIDDEN_ITEM_LILYCOVE_CITY_PP_UP                 (FLAG_HIDDEN_ITEMS_START + 0x2B)
-#define FLAG_HIDDEN_ITEM_ROUTE_104_SUPER_POTION              (FLAG_HIDDEN_ITEMS_START + 0x2C)
-#define FLAG_HIDDEN_ITEM_ROUTE_116_SUPER_POTION              (FLAG_HIDDEN_ITEMS_START + 0x2D)
-#define FLAG_HIDDEN_ITEM_ROUTE_106_STARDUST                  (FLAG_HIDDEN_ITEMS_START + 0x2E)
-#define FLAG_HIDDEN_ITEM_ROUTE_106_HEART_SCALE               (FLAG_HIDDEN_ITEMS_START + 0x2F)
-#define FLAG_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_1        (FLAG_HIDDEN_ITEMS_START + 0x30)
-#define FLAG_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_2        (FLAG_HIDDEN_ITEMS_START + 0x31)
-#define FLAG_HIDDEN_ITEM_ROUTE_109_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x32)
-#define FLAG_HIDDEN_ITEM_ROUTE_109_GREAT_BALL                (FLAG_HIDDEN_ITEMS_START + 0x33)
-#define FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_1             (FLAG_HIDDEN_ITEMS_START + 0x34)
-#define FLAG_HIDDEN_ITEM_ROUTE_110_GREAT_BALL                (FLAG_HIDDEN_ITEMS_START + 0x35)
-#define FLAG_HIDDEN_ITEM_ROUTE_110_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x36)
-#define FLAG_HIDDEN_ITEM_ROUTE_110_FULL_HEAL                 (FLAG_HIDDEN_ITEMS_START + 0x37)
-#define FLAG_HIDDEN_ITEM_ROUTE_111_PROTEIN                   (FLAG_HIDDEN_ITEMS_START + 0x38)
-#define FLAG_HIDDEN_ITEM_ROUTE_111_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x39)
-#define FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POTION              (FLAG_HIDDEN_ITEMS_START + 0x3A)
-#define FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_1     (FLAG_HIDDEN_ITEMS_START + 0x3B)
-#define FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_2     (FLAG_HIDDEN_ITEMS_START + 0x3C)
-#define FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POKE_BALL           (FLAG_HIDDEN_ITEMS_START + 0x3D)
-#define FLAG_HIDDEN_ITEM_ROUTE_104_POKE_BALL                 (FLAG_HIDDEN_ITEMS_START + 0x3E)
-#define FLAG_HIDDEN_ITEM_ROUTE_106_POKE_BALL                 (FLAG_HIDDEN_ITEMS_START + 0x3F)
-#define FLAG_HIDDEN_ITEM_ROUTE_109_ETHER                     (FLAG_HIDDEN_ITEMS_START + 0x40)
-#define FLAG_HIDDEN_ITEM_ROUTE_110_POKE_BALL                 (FLAG_HIDDEN_ITEMS_START + 0x41)
-#define FLAG_HIDDEN_ITEM_ROUTE_118_HEART_SCALE               (FLAG_HIDDEN_ITEMS_START + 0x42)
-#define FLAG_HIDDEN_ITEM_ROUTE_118_IRON                      (FLAG_HIDDEN_ITEMS_START + 0x43)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_FULL_HEAL                 (FLAG_HIDDEN_ITEMS_START + 0x44)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_2              (FLAG_HIDDEN_ITEMS_START + 0x45)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_ZINC                      (FLAG_HIDDEN_ITEMS_START + 0x46)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1              (FLAG_HIDDEN_ITEMS_START + 0x47)
-#define FLAG_HIDDEN_ITEM_ROUTE_117_REPEL                     (FLAG_HIDDEN_ITEMS_START + 0x48)
-#define FLAG_HIDDEN_ITEM_ROUTE_121_FULL_HEAL                 (FLAG_HIDDEN_ITEMS_START + 0x49)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_HYPER_POTION              (FLAG_HIDDEN_ITEMS_START + 0x4A)
-#define FLAG_HIDDEN_ITEM_LILYCOVE_CITY_POKE_BALL             (FLAG_HIDDEN_ITEMS_START + 0x4B)
-#define FLAG_HIDDEN_ITEM_JAGGED_PASS_GREAT_BALL              (FLAG_HIDDEN_ITEMS_START + 0x4C)
-#define FLAG_HIDDEN_ITEM_JAGGED_PASS_FULL_HEAL               (FLAG_HIDDEN_ITEMS_START + 0x4D)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_MAX_ETHER          (FLAG_HIDDEN_ITEMS_START + 0x4E)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_ZINC                 (FLAG_HIDDEN_ITEMS_START + 0x4F)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_RARE_CANDY           (FLAG_HIDDEN_ITEMS_START + 0x50)
-#define FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL          (FLAG_HIDDEN_ITEMS_START + 0x51)
-#define FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_ELIXIR             (FLAG_HIDDEN_ITEMS_START + 0x52)
-#define FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL          (FLAG_HIDDEN_ITEMS_START + 0x53)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x54)
-#define FLAG_HIDDEN_ITEM_ROUTE_104_ANTIDOTE                  (FLAG_HIDDEN_ITEMS_START + 0x55)
-#define FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x56)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_MAX_ETHER                 (FLAG_HIDDEN_ITEMS_START + 0x57)
-#define FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE               (FLAG_HIDDEN_ITEMS_START + 0x58)
-#define FLAG_HIDDEN_ITEM_ROUTE_105_HEART_SCALE               (FLAG_HIDDEN_ITEMS_START + 0x59)
-#define FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_2             (FLAG_HIDDEN_ITEMS_START + 0x5A)
-#define FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3             (FLAG_HIDDEN_ITEMS_START + 0x5B)
-#define FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1             (FLAG_HIDDEN_ITEMS_START + 0x5C)
-#define FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2             (FLAG_HIDDEN_ITEMS_START + 0x5D)
-#define FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_3             (FLAG_HIDDEN_ITEMS_START + 0x5E)
-#define FLAG_HIDDEN_ITEM_PETALBURG_CITY_RARE_CANDY           (FLAG_HIDDEN_ITEMS_START + 0x5F)
+#define FLAG_WI_NATURAL   					     (FLAG_HIDDEN_ITEMS_START + 0x23)		
+#define FLAG_DOMESTIC_KOBE        				     (FLAG_HIDDEN_ITEMS_START + 0x24)		
+#define FLAG_DOMESTIC_CARRYINGJOHTO          		         (FLAG_HIDDEN_ITEMS_START + 0x25)		
+#define FLAG_DOMESTIC_PEWTER					        (FLAG_HIDDEN_ITEMS_START + 0x26)
+#define FLAG_DOMESTIC_CERULEAN                     (FLAG_HIDDEN_ITEMS_START + 0x27)  
+#define FLAG_DOMESTIC_VERMILION                    (FLAG_HIDDEN_ITEMS_START + 0x28)
+#define FLAG_DOMESTIC_LAVENDER                     (FLAG_HIDDEN_ITEMS_START + 0x29)
+#define FLAG_DOMESTIC_SAFFRON                     (FLAG_HIDDEN_ITEMS_START + 0x2A)
+#define FLAG_DOMESTIC_CELADON                 (FLAG_HIDDEN_ITEMS_START + 0x2B)
+#define FLAG_DOMESTIC_FUCHSIA              (FLAG_HIDDEN_ITEMS_START + 0x2C)
+#define FLAG_DOMESTIC_CINNABAR              (FLAG_HIDDEN_ITEMS_START + 0x2D)
+#define FLAG_DOMESTIC_VIRIDIAN                  (FLAG_HIDDEN_ITEMS_START + 0x2E)
+#define FLAG_DOMESTIC_PALLETTOWN               (FLAG_HIDDEN_ITEMS_START + 0x2F)
+#define FLAG_DOMESTIC_UNDERGROUNDCITY        (FLAG_HIDDEN_ITEMS_START + 0x30)
+#define FLAG_DOMESTIC_NEWBARKTOWN        (FLAG_HIDDEN_ITEMS_START + 0x31)
+#define FLAG_DOMESTIC_CHERRYGROVE                    (FLAG_HIDDEN_ITEMS_START + 0x32)
+#define FLAG_DOMESTIC_VIOLET                (FLAG_HIDDEN_ITEMS_START + 0x33)
+#define FLAG_DOMESTIC_AZALEA             (FLAG_HIDDEN_ITEMS_START + 0x34)
+#define FLAG_DOMESTIC_GOLDENROD                (FLAG_HIDDEN_ITEMS_START + 0x35)
+#define FLAG_DOMESTIC_ECRUTEAK                    (FLAG_HIDDEN_ITEMS_START + 0x36)
+#define FLAG_DOMESTIC_OLIVINE                (FLAG_HIDDEN_ITEMS_START + 0x37)
+#define FLAG_DOMESTIC_CIANWOOD                  (FLAG_HIDDEN_ITEMS_START + 0x38)
+#define FLAG_DOMESTIC_FAIRYTOWN                (FLAG_HIDDEN_ITEMS_START + 0x39)
+#define FLAG_DOMESTIC_MAHOGANY              (FLAG_HIDDEN_ITEMS_START + 0x3A)
+#define FLAG_DOMESTIC_BLACKTHORN     (FLAG_HIDDEN_ITEMS_START + 0x3B)
+#define FLAG_INTERNATIONAL_VERMILION     (FLAG_HIDDEN_ITEMS_START + 0x3C)
+#define FLAG_INTERNATIONAL_CELADON           (FLAG_HIDDEN_ITEMS_START + 0x3D)
+#define FLAG_INTERNATIONAL_SAFFRON                 (FLAG_HIDDEN_ITEMS_START + 0x3E)
+#define FLAG_INTERNATIONAL_CINNABAR                 (FLAG_HIDDEN_ITEMS_START + 0x3F)
+#define FLAG_INTERNATIONAL_BLACKTHORN                     (FLAG_HIDDEN_ITEMS_START + 0x40)
+#define FLAG_INTERNATIONAL_ECRUTEAK                 (FLAG_HIDDEN_ITEMS_START + 0x41)
+#define FLAG_INTERNATIONAL_OLIVINE               	(FLAG_HIDDEN_ITEMS_START + 0x42)
+#define FLAG_INTERNATIONAL_AZALEA                      (FLAG_HIDDEN_ITEMS_START + 0x43)
+#define FLAG_INTERNATIONAL_GOLDENROD                 (FLAG_HIDDEN_ITEMS_START + 0x44)
+#define FLAG_INTERNATIONAL_PEWTER              		(FLAG_HIDDEN_ITEMS_START + 0x45)
+#define FLAG_DOMESTIC_CARRYINGKANTO                      (FLAG_HIDDEN_ITEMS_START + 0x46)
+#define FLAG_INTERNATIONAL_CARRYING              	(FLAG_HIDDEN_ITEMS_START + 0x47)
+#define FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET                     (FLAG_HIDDEN_ITEMS_START + 0x48)
+#define FLAG_HOUSECHALLENGE_LIANG        	         (FLAG_HIDDEN_ITEMS_START + 0x49)	//Underground city
+#define FLAG_HOUSECHALLENGE_ZHAO            	  (FLAG_HIDDEN_ITEMS_START + 0x4A)		//route 19 
+#define FLAG_HOUSECHALLENGE_GUO           	  (FLAG_HIDDEN_ITEMS_START + 0x4B)			//route 10
+#define FLAG_HOUSECHALLENGE_WANG              (FLAG_HIDDEN_ITEMS_START + 0x4C)			//Metro Valley
+#define FLAG_HOUSECHALLENGE_CHEN               (FLAG_HIDDEN_ITEMS_START + 0x4D)			//Ilex forest
+#define FLAG_HOUSECHALLENGE_ZHENG          		(FLAG_HIDDEN_ITEMS_START + 0x4E)		//Lake of Rage
+#define FLAG_HOUSECHALLENGE_SUN                 (FLAG_HIDDEN_ITEMS_START + 0x4F)		//Route 39	
+#define FLAG_HOUSECHALLENGE_KONG		           (FLAG_HIDDEN_ITEMS_START + 0x50)		//Cycle hill
+#define FLAG_HOUSECHALLENGE_LI          (FLAG_HIDDEN_ITEMS_START + 0x51)				//final - kanto
+#define FLAG_HOUSECHALLENGE_CAI             (FLAG_HIDDEN_ITEMS_START + 0x52)			//final - johto
+#define FLAG_DOMESTIC_CARRYINGHOENN          (FLAG_HIDDEN_ITEMS_START + 0x53)
+#define FLAG_INTERNATIONAL_SLATEPORT                    (FLAG_HIDDEN_ITEMS_START + 0x54)
+#define FLAG_INTERNATIONAL_MAUVILLE                  (FLAG_HIDDEN_ITEMS_START + 0x55)
+#define FLAG_INTERNATIONAL_RUSTBORO                (FLAG_HIDDEN_ITEMS_START + 0x56)
+#define FLAG_INTERNATIONAL_MOSSDEEP                 (FLAG_HIDDEN_ITEMS_START + 0x57)
+#define FLAG_INTERNATIONAL_SOOTOPOLIS               (FLAG_HIDDEN_ITEMS_START + 0x58)
+#define FLAG_DOMESTIC_PETALBURG               (FLAG_HIDDEN_ITEMS_START + 0x59)
+#define FLAG_DOMESTIC_SLATEPORT             (FLAG_HIDDEN_ITEMS_START + 0x5A)
+#define FLAG_GUARDSMEN_WATERBOY             (FLAG_HIDDEN_ITEMS_START + 0x5B)
+#define FLAG_GUARDSMEN_SODAPOP             (FLAG_HIDDEN_ITEMS_START + 0x5C)
+#define FLAG_SHINY_NURSERY             (FLAG_HIDDEN_ITEMS_START + 0x5D)
+#define FLAG_DOMESTIC_MAUVILLE             (FLAG_HIDDEN_ITEMS_START + 0x5E)
+#define FLAG_DOMESTIC_RUSTBORO           (FLAG_HIDDEN_ITEMS_START + 0x5F)
 #define FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES             (FLAG_HIDDEN_ITEMS_START + 0x60)
-#define FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE               (FLAG_HIDDEN_ITEMS_START + 0x61)
-#define FLAG_HIDDEN_ITEM_ROUTE_113_NUGGET                    (FLAG_HIDDEN_ITEMS_START + 0x62)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP                     (FLAG_HIDDEN_ITEMS_START + 0x63)
-#define FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE                (FLAG_HIDDEN_ITEMS_START + 0x64)
+#define FLAG_DOMESTIC_FORTREE               (FLAG_HIDDEN_ITEMS_START + 0x61)
+#define FLAG_DOMESTIC_LILYCOVE                    (FLAG_HIDDEN_ITEMS_START + 0x62)
+#define FLAG_DOMESTIC_MOSSDEEP                     (FLAG_HIDDEN_ITEMS_START + 0x63)
+#define FLAG_DOMESTIC_SOOTOPOLIS                (FLAG_HIDDEN_ITEMS_START + 0x64)
 #define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM            (FLAG_HIDDEN_ITEMS_START + 0x65)
 #define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC               (FLAG_HIDDEN_ITEMS_START + 0x66)
 #define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN            (FLAG_HIDDEN_ITEMS_START + 0x67)
 #define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON               (FLAG_HIDDEN_ITEMS_START + 0x68)
-#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_SOUTH_EAST_FULL_RESTORE (FLAG_HIDDEN_ITEMS_START + 0x69)
-#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_RARE_CANDY   (FLAG_HIDDEN_ITEMS_START + 0x6A)
-#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC         (FLAG_HIDDEN_ITEMS_START + 0x6B)
-#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_SOUTH_EAST_PP_UP        (FLAG_HIDDEN_ITEMS_START + 0x6C)
+#define FLAG_INTERNATIONAL_LILYCOVE (FLAG_HIDDEN_ITEMS_START + 0x69)
+#define FLAG_DOMESTIC_DEWFORD   (FLAG_HIDDEN_ITEMS_START + 0x6A)
+#define FLAG_DOMESTIC_LAVARIDGE         (FLAG_HIDDEN_ITEMS_START + 0x6B)
+#define FLAG_DOMESTIC_FALLARBOR        (FLAG_HIDDEN_ITEMS_START + 0x6C)
 #define FLAG_HIDDEN_ITEM_NAVEL_ROCK_TOP_SACRED_ASH           (FLAG_HIDDEN_ITEMS_START + 0x6D)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
-#define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
+#define FLAG_DOMESTIC_VERDANTURF                (FLAG_HIDDEN_ITEMS_START + 0x6E)
+#define FLAG_DOMESTIC_PACIFIDLOG                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
+#define FLAG_RANDOMIZER_ENABLED 0x264  // Randomizer hook
+#define FLAG_FORCE_LEVEL 0x265   // Levelizer
+#define FLAG_HEROIC_LEVEL  0x266 // Custom
+#define FLAG_MODIFIER_MONS  0x267 // Start clear on death Range
+#define FLAG_LEGENDS_MARTIAL  0x268 
+#define FLAG_LEGENDS_MYSTICAL  0x269 
+#define FLAG_LEGENDS_ELEMENTAL  0x26A 
+#define FLAG_LEGENDS_STRUCTURAL  0x26B 
+#define FLAG_LEGENDS_UNUSED  0x26C    // 
+#define FLAG_ROCKETTRASH1  0x26D // 
+#define FLAG_ROCKETTRASH2  0x26E // 
+#define FLAG_ROCKETTRASH3  0x26F // 
+#define FLAG_ROCKETTRASH4  0x270 // 
+#define FLAG_ROCKETTRASH5  0x271 // 
+#define FLAG_MODIFIER_ITEMS 0x272 //item modifiers
+#define FLAG_ITEMS_REDCARD  0x273 
+#define FLAG_ITEMS_ROCKYHELM  0x274   
+#define FLAG_ITEMS_LEFTOVERS  0x275  
+#define FLAG_ITEMS_SHOALBELL  0x276 
+#define FLAG_ROCKETTRASH6  0x277 // 
+#define FLAG_WILDROCKET1  0x278 // 
+#define FLAG_MODIFIER_DAMAGE  0x279 // damage modifiers
+#define FLAG_DAMAGE_SPECIAL  0x27A 
+#define FLAG_DAMAGE_PHYSICAL  0x27B 
+#define FLAG_MODIFIER_STATS  0x27C // stat modifiers
+#define FLAG_STATS_HP  0x27D 
+#define FLAG_STATS_ATK  0x27E 
+#define FLAG_STATS_DEF  0x27F 
+#define FLAG_STATS_SPA  0x280 
+#define FLAG_STATS_SPD  0x281 
+#define FLAG_STATS_SPE  0x282 
+#define FLAG_HIDDEN_TREASURE  0x283 // mining jackpot
+#define FLAG_MASTER_LEVEL  0x284 // 
+#define FLAG_MINING_1  0x285 // mining flags
+#define FLAG_MINING_2  0x286 
+#define FLAG_MINING_3  0x287
+#define FLAG_MINING_4  0x288 
+#define FLAG_MINING_5  0x289 
+#define FLAG_MINING_6  0x28A 
+#define FLAG_ROCKETWARNING  0x28B //
+#define FLAG_SPECTATORMODE  0x28C // 
+#define FLAG_WILDROCKET2  0x28D //  
+#define FLAG_WILDROCKET3  0x28E //  
+#define FLAG_WILDROCKET4  0x28F //  
+#define FLAG_WILDROCKET5  0x290 //  
+#define FLAG_WILDROCKET6  0x291 //  
+#define FLAG_ARMYNAVY_SHERPA  0x292 //
+#define FLAG_SYS_NOITEMS  0x293 //
+#define FLAG_MOVEMENT_UPHILL  0x294
+#define FLAG_MOVEMENT_DOWNHILL  0x295 
+#define FLAG_UNUSED_0x296  0x296 // End clear on death Range
+#define FLAG_STARTER_RANDOM  0x297 
+#define FLAG_MILITARY_ACTIVE  0x298 // 
+#define FLAG_SILPHCOSAVED  0x299 //  Flag
+#define FLAG_MINING_7  0x29A //  Flag
+#define FLAG_MINING_8  0x29B //  Flag
+#define FLAG_MINING_9  0x29C //  Flag
+#define FLAG_MINING_10  0x29D //  Flag
+#define FLAG_NUZLOCK1  0x29E //  Flag
+#define FLAG_NUZLOCK2  0x29F //  Flag
+#define FLAG_NUZLOCK3  0x2A0 //  Flag
+#define FLAG_NUZLOCK4  0x2A1 //  Flag
 #define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
 #define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
 #define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
@@ -729,21 +728,21 @@
 #define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
 #define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
 #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
+#define FLAG_MULTISWITCH_1  0x2AD // Unused Flag
 #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_BONDGIFT  0x2AF //  Flag
+#define FLAG_EXPSHARE  0x2B0 //  Flag
+#define FLAG_DISABLE_OVERWORLD_FOLLOWERS  0x2B1 // Unused Flag
+#define FLAG_FOLLOWER_PARTNER_BRENDAN  0x2B2 
+#define FLAG_FOLLOWER_PARTNER_MAY  0x2B3 
+#define FLAG_FOLLOWER_PARTNER_ASH  0x2B4 
+#define FLAG_FOLLOWER_PARTNER_STEVEN  0x2B5 
+#define FLAG_FOLLOWER_QUEST  0x2B6 
+#define FLAG_FOLLOWER_LEGEND  0x2B7 
+#define FLAG_FOLLOWER_MISC  0x2B8 
+#define FLAG_FOLLOWER_GAME  0x2B9 
+#define FLAG_FOLLOWER_GRUNT  0x2BA 
+#define FLAG_FOLLOWER_POOCH  0x2BB 
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
@@ -776,7 +775,7 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
 
-#define FLAG_UNUSED_0x2D9                                           0x2D9 // Unused Flag
+#define FLAG_NEWGAMEPLUSMONEY                                           0x2D9 
 
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
@@ -873,7 +872,7 @@
 #define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE         0x336
 #define FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA                          0x337
 #define FLAG_HIDE_PETALBURG_GYM_WALLYS_DAD                          0x338
-#define FLAG_HIDE_LEGEND_MON_CAVE_OF_ORIGIN                         0x339 // Unused, leftover from R/S
+#define FLAG_PROGRESSION_COMPLETE                        0x339 // new game plus flag
 #define FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE                            0x33A
 #define FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE                             0x33B
 #define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_ARCHIE                     0x33C
@@ -1049,12 +1048,12 @@
 #define FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON                           0x3E6
 #define FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT                0x3E7
 
-// Item Ball Flags
-#define FLAG_ITEM_ROUTE_102_POTION                                  0x3E8
-#define FLAG_ITEM_ROUTE_116_X_SPECIAL                               0x3E9
-#define FLAG_ITEM_ROUTE_104_PP_UP                                   0x3EA
-#define FLAG_ITEM_ROUTE_105_IRON                                    0x3EB
-#define FLAG_ITEM_ROUTE_106_PROTEIN                                 0x3EC
+// Item Ball Flags - now quest flag hook!
+#define FLAG_RR_MEOWTH                                  			0x3E8
+#define FLAG_RR_BILLS_VAPOREON                              		0x3E9
+#define FLAG_RR_BILLS_JOLTEON                                   	0x3EA
+#define FLAG_RR_BILLS_FLAREON                                   	0x3EB
+#define FLAG_RR_BILLS_FAVOR			                                 0x3EC
 #define FLAG_ITEM_ROUTE_109_PP_UP                                   0x3ED
 #define FLAG_ITEM_ROUTE_110_RARE_CANDY                              0x3EE
 #define FLAG_ITEM_ROUTE_110_DIRE_HIT                                0x3EF
@@ -1175,18 +1174,18 @@
 #define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                            0x462
 #define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                        0x463
 #define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0x464
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_INVESTOR_GRADE                0x465 // 
+#define FLAG_SPICES_RECIEVED                  0x466 // 
+#define FLAG_SPICES_DELIVERED                  0x467 // 
 #define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
 #define FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET                           0x46C
-#define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
+#define FLAG_ITEM_WI_DISABLEMOD                      				 0x46D //unused
 #define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
 #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
+#define FLAG_LEFTOVERMONS                                         0x470 // 
 #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
 #define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
@@ -1195,7 +1194,7 @@
 #define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
 #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
 #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
+#define FLAG_DAILY_TRADEDONE                                           0x479 //
 #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
 #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
@@ -1222,30 +1221,30 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
+#define FLAG_TAXES_COLLECTED                                           0x493 // 
+#define FLAG_BOUNTYHUNTER_KANTO                                           0x494 // 
+#define FLAG_BOUNTYHUNTER_JOHTO                                           0x495 // 
+#define FLAG_ELITE4BOUND_KANTO                                           0x496 // 
+#define FLAG_ELITE4BOUND_JOHTO                                           0x497 //
+#define FLAG_ELITE4CHAMP_KANTO                                           0x498  //
+#define FLAG_ELITE4CHAMP_JOHTO                                           0x499 //
+#define FLAG_ELITE4HIDE_HOENN                                           0x49A // 
+#define FLAG_ELITE4HIDE_JOHTO                                           0x49B // 
+#define FLAG_ELITE4HIDE_KANTO                                           0x49C //
+#define FLAG_ELITE4HIDE_ANNOUNCERS                                           0x49D // 
+#define FLAG_DOUBLEWILD                                          0x49E //
+#define FLAG_SEVENPOINTACCESS                                           0x49F // 
+#define FLAG_WILD_RANDOM4                                          0x4A0 // 
+#define FLAG_WILD_RANDOM5                                           0x4A1 // 
+#define FLAG_WILD_RANDOM6                                           0x4A2 // 
+#define FLAG_WILD_RANDOM7                                           0x4A3 // 
+#define FLAG_WILD_RANDOM8                                           0x4A4 // 
+#define FLAG_WILD_RANDOM9                                           0x4A5 // 
+#define FLAG_PALANTIR                                           0x4A6 // 
+#define FLAG_WILDS_CASUAL                                           0x4A7 // 
+#define FLAG_WILDS_SURVIVAL                                           0x4A8 // 
+#define FLAG_AUTO_KANTO                                           0x4A9 // 
+#define FLAG_AUTO_JOHTO                                           0x4AA // 
 #define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
 #define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
 #define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
@@ -1402,7 +1401,7 @@
 #define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C)
 #define FLAG_SYS_CRUISE_MODE                        (SYSTEM_FLAGS + 0x2D)
 
-#define FLAG_UNUSED_0x88E                           (SYSTEM_FLAGS + 0x2E) // Unused Flag
+#define FLAG_HALLOFFAME                           (SYSTEM_FLAGS + 0x2E) // Unused Flag
 #define FLAG_UNUSED_0x88F                           (SYSTEM_FLAGS + 0x2F) // Unused Flag
 
 #define FLAG_SYS_TV_HOME                            (SYSTEM_FLAGS + 0x30)
@@ -1412,7 +1411,8 @@
 #define FLAG_SYS_MIX_RECORD                         (SYSTEM_FLAGS + 0x34)
 #define FLAG_SYS_CLOCK_SET                          (SYSTEM_FLAGS + 0x35)
 #define FLAG_SYS_NATIONAL_DEX                       (SYSTEM_FLAGS + 0x36)
-#define FLAG_SYS_CAVE_SHIP                          (SYSTEM_FLAGS + 0x37) // Unused Flag, leftover from R/S debug, presumably used by Emerald's debug too
+#define FLAG_RECEIVED_POKEDEX FLAG_RECEIVED_POKEDEX_FROM_BIRCH   //hook for early nationaldex
+#define FLAG_SYS_UNUSED			                      (SYSTEM_FLAGS + 0x37) // army navy mode
 #define FLAG_SYS_CAVE_WONDER                        (SYSTEM_FLAGS + 0x38) // Unused Flag, same as above
 #define FLAG_SYS_CAVE_BATTLE                        (SYSTEM_FLAGS + 0x39) // Unused Flag, same as above
 #define FLAG_SYS_SHOAL_TIDE                         (SYSTEM_FLAGS + 0x3A)
@@ -1506,13 +1506,13 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
-#define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
-#define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
-#define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
-#define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
-#define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
+#define FLAG_MAYORS_BONUS                           (SYSTEM_FLAGS + 0x85) //
+#define FLAG_MAYORS_BONUS2                           (SYSTEM_FLAGS + 0x86) // 
+#define FLAG_HOLD_SPECIAL                           (SYSTEM_FLAGS + 0x87) //
+#define FLAG_HOLD_PHYSICAL                           (SYSTEM_FLAGS + 0x88) // 
+#define FLAG_CHALLENGE_TORCH_ROUTE105                    (SYSTEM_FLAGS + 0x89) // 
+#define FLAG_ROCKETLEGEND_LOOSE                          (SYSTEM_FLAGS + 0x8A) // 
+#define FLAG_CHALLENGE_TORCH_MTMOON                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
 #define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
 #define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
 #define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
@@ -1556,30 +1556,30 @@
 #define FLAG_UNUSED_0x914                           (SYSTEM_FLAGS + 0xB4) // Unused Flag
 #define FLAG_UNUSED_0x915                           (SYSTEM_FLAGS + 0xB5) // Unused Flag
 #define FLAG_UNUSED_0x916                           (SYSTEM_FLAGS + 0xB6) // Unused Flag
-#define FLAG_UNUSED_0x917                           (SYSTEM_FLAGS + 0xB7) // Unused Flag
-#define FLAG_UNUSED_0x918                           (SYSTEM_FLAGS + 0xB8) // Unused Flag
-#define FLAG_UNUSED_0x919                           (SYSTEM_FLAGS + 0xB9) // Unused Flag
-#define FLAG_UNUSED_0x91A                           (SYSTEM_FLAGS + 0xBA) // Unused Flag
-#define FLAG_UNUSED_0x91B                           (SYSTEM_FLAGS + 0xBB) // Unused Flag
-#define FLAG_UNUSED_0x91C                           (SYSTEM_FLAGS + 0xBC) // Unused Flag
-#define FLAG_UNUSED_0x91D                           (SYSTEM_FLAGS + 0xBD) // Unused Flag
-#define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
+#define FLAG_DETECTOR_MODE                           (SYSTEM_FLAGS + 0xB7) // Unused Flag
+#define FLAG_DEXNAV_GET                           (SYSTEM_FLAGS + 0xB8) // Unused Flag
+#define FLAG_DN_SEARCHING                           (SYSTEM_FLAGS + 0xB9) // Unused Flag
+#define FLAG_NO_CATCHING                           (SYSTEM_FLAGS + 0xBA) // Unused Flag
+#define FLAG_POKE_RIDER                           (SYSTEM_FLAGS + 0xBB) // Unused Flag
+#define FLAG_NO_ENCOUNTER                           (SYSTEM_FLAGS + 0xBC) // Unused Flag
+#define FLAG_NO_COLLISION                           (SYSTEM_FLAGS + 0xBD) // Unused Flag
+#define FLAG_NO_TRAINER_SEE                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
 #define FLAG_UNUSED_0x91F                           (SYSTEM_FLAGS + 0xBF) // Unused Flag
 
 // Daily Flags
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
 #define DAILY_FLAGS_START                           (FLAG_UNUSED_0x91F + (8 - FLAG_UNUSED_0x91F % 8))
-#define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
+#define FLAG_UNUSED_0x00                           (DAILY_FLAGS_START + 0x0)  //unused
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
-#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
-#define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
-#define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
-#define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag
-#define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7)  // Unused Flag
-#define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8)  // Unused Flag
-#define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9)  // Unused Flag
+#define FLAG_DAILY_QUOTES                         (DAILY_FLAGS_START + 0x3)  //
+#define FLAG_DAILY_BERRY                           (DAILY_FLAGS_START + 0x4)  //
+#define FLAG_BANK_INTEREST                           (DAILY_FLAGS_START + 0x5)  
+#define FLAG_DAILY_WIN                           (DAILY_FLAGS_START + 0x6)  
+#define FLAG_DAILY_FOUNTAIN                           (DAILY_FLAGS_START + 0x7)  
+#define FLAG_CYCLEHILL_WIND                           (DAILY_FLAGS_START + 0x8)  //
+#define FLAG_MAYOR_REROLL                          (DAILY_FLAGS_START + 0x9)  //
 #define FLAG_DAILY_PICKED_LOTO_TICKET               (DAILY_FLAGS_START + 0xA)
 #define FLAG_DAILY_ROUTE_114_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xB)
 #define FLAG_DAILY_ROUTE_111_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xC)
@@ -1589,16 +1589,15 @@
 #define FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY       (DAILY_FLAGS_START + 0x10)
 #define FLAG_DAILY_BERRY_MASTERS_WIFE               (DAILY_FLAGS_START + 0x11)
 #define FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY        (DAILY_FLAGS_START + 0x12)
-#define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
+#define FLAG_DAILY_MON                           (DAILY_FLAGS_START + 0x13) // 
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
-
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
-#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
+#define FLAG_DAILY_CAVEHUNT                           (DAILY_FLAGS_START + 0x15) // 
+#define FLAG_ROBS_BURGLERY                           (DAILY_FLAGS_START + 0x16) // 
+#define FLAG_ROCKET_DAILYLEGEND                           (DAILY_FLAGS_START + 0x17) // 
+#define FLAG_MTMORTER_DAILY                           (DAILY_FLAGS_START + 0x18) //
+#define FLAG_WI_DAILY                           (DAILY_FLAGS_START + 0x19) //
+#define FLAG_DAILY_DIRECTOR                           (DAILY_FLAGS_START + 0x1A) // 
+#define FLAG_DAILY_TRADE                           (DAILY_FLAGS_START + 0x1B) //
 #define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
 #define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
 #define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag

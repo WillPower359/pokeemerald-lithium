@@ -556,17 +556,10 @@
     },
     {
       "x": 11,
-      "y": 3,
-      "elevation": 0,
-      "dest_map": "MAP_MOSSDEEP_CITY_GYM",
-      "dest_warp_id": "11"
-    },
-    {
-      "x": 11,
       "y": 35,
       "elevation": 3,
       "dest_map": "MAP_MOSSDEEP_CITY_GYM",
-      "dest_warp_id": "10"
+      "dest_warp_id": "12"
     },
     {
       "x": 13,
@@ -580,7 +573,14 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_MOSSDEEP_CITY_GYM",
-      "dest_warp_id": "12"
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_MOSSDEEP_CITY_GYM",
+      "dest_warp_id": "11"
     }
   ],
   "coord_events": [

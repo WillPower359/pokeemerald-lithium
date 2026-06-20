@@ -80,7 +80,6 @@ int GameClear(void)
             TryPutSpotTheCutiesOnAir(&gPlayerParty[ribbonCounts[0].partyIndex], MON_DATA_CHAMPION_RIBBON);
         }
     }
-
     SetMainCallback2(CB2_DoHallOfFameScreen);
     return 0;
 }

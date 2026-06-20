@@ -645,3 +645,28 @@ static void StartCutTreeFieldEffect(void)
     FieldEffectActiveListRemove(FLDEFF_USE_CUT_ON_TREE);
     ScriptContext_Enable();
 }
+
+// follower special - cut grass
+void FieldMoveCutGrass(void)
+{
+    u8 monId = 0;
+
+    // 1. Select Pokémon from menu for animation (like Teleport / Sweet Scent)
+    monId = GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = monId;
+
+    // 2. Run the Cut setup logic (this sets up the tile map, callbacks, etc.)
+    if (SetUpFieldMove_Cut())
+    {
+        // Start the animation normally
+        FieldEffectStart(FLDEFF_USE_CUT_ON_GRASS);
+    }
+    else
+    {
+        // Optional: play error SE or message if no grass
+        PlaySE(SE_FAILURE);
+        ScriptContext_Enable();
+    }
+}
+
+

@@ -9,6 +9,8 @@ struct PokedexAreaMapTemplate
     u32 unk:20; // never read
 };
 
+
+u8 GetActivePokedexAreaMap(void);  //hook
 void LoadPokedexAreaMapGfx(const struct PokedexAreaMapTemplate *template);
 bool32 TryShowPokedexAreaMap(void);
 void PokedexAreaMapChangeBgY(u32 move);

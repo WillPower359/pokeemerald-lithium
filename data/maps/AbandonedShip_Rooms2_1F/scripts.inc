@@ -29,6 +29,7 @@ AbandonedShip_Rooms2_1F_EventScript_Kira::
 	end
 
 AbandonedShip_Rooms2_1F_EventScript_RegisterKira::
+giveitem ITEM_TRAINER_CREST
 	msgbox AbandonedShip_Rooms2_1F_Text_KiraRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_KIRA_AND_DAN_1
 	release

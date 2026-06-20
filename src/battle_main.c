@@ -77,9 +77,34 @@
 #include "constants/weather.h"
 #include "cable_club.h"
 
+// ===== Legend Pool Hooks (local to battle_main.c) =====
+
+// externs for your 18 pools + counts (OK to repeat externs here)
+extern const u16 legendaryPoolRock[];     extern const u16 legendaryPoolRockCount;
+extern const u16 legendaryPoolWater[];    extern const u16 legendaryPoolWaterCount;
+extern const u16 legendaryPoolElectric[]; extern const u16 legendaryPoolElectricCount;
+extern const u16 legendaryPoolFlying[];   extern const u16 legendaryPoolFlyingCount;
+extern const u16 legendaryPoolFighting[]; extern const u16 legendaryPoolFightingCount;
+extern const u16 legendaryPoolGrass[];    extern const u16 legendaryPoolGrassCount;
+extern const u16 legendaryPoolDragon[];   extern const u16 legendaryPoolDragonCount;
+extern const u16 legendaryPoolDark[];     extern const u16 legendaryPoolDarkCount;
+extern const u16 legendaryPoolPsychic[];  extern const u16 legendaryPoolPsychicCount;
+extern const u16 legendaryPoolFire[];     extern const u16 legendaryPoolFireCount;
+extern const u16 legendaryPoolGround[];   extern const u16 legendaryPoolGroundCount;
+extern const u16 legendaryPoolFairy[];    extern const u16 legendaryPoolFairyCount;
+extern const u16 legendaryPoolPoison[];   extern const u16 legendaryPoolPoisonCount;
+extern const u16 legendaryPoolIce[];      extern const u16 legendaryPoolIceCount;
+extern const u16 legendaryPoolSteel[];    extern const u16 legendaryPoolSteelCount;
+extern const u16 legendaryPoolGhost[];    extern const u16 legendaryPoolGhostCount;
+extern const u16 legendaryPoolBug[];      extern const u16 legendaryPoolBugCount;
+extern const u16 legendaryPoolNormal[];   extern const u16 legendaryPoolNormalCount;
+//end legend hook
+
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
-
+extern void EnableNationalPokedex(void);  //randomizer hook
+static inline bool32 AnyItemModifierFlagOn(void);  //modifier hook
+static u16 GetForcedModifierItem(u32 stableHash);  //modifier hook
 static void CB2_InitBattleInternal(void);
 static void CB2_PreInitMultiBattle(void);
 static void CB2_PreInitIngamePlayerPartnerBattle(void);
@@ -127,6 +152,7 @@ static void HandleEndTurn_FinishBattle(void);
 static u32 Crc32B (const u8 *data, u32 size);
 static u32 GeneratePartyHash(const struct Trainer *trainer, u32 i);
 static s32 Factorial(s32);
+
 
 EWRAM_DATA u16 gBattle_BG0_X = 0;
 EWRAM_DATA u16 gBattle_BG0_Y = 0;
@@ -306,62 +332,62 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
 {
     [TRAINER_CLASS_PKMN_TRAINER_1] = { _("{PKMN} TRAINER") },
     [TRAINER_CLASS_PKMN_TRAINER_2] = { _("{PKMN} TRAINER") },
-    [TRAINER_CLASS_HIKER] = { _("HIKER"), 10 },
+    [TRAINER_CLASS_HIKER] = { _("HIKER"), 11 },
     [TRAINER_CLASS_TEAM_AQUA] = { _("TEAM AQUA") },
-    [TRAINER_CLASS_PKMN_BREEDER] = { _("{PKMN} BREEDER"), 10, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_HEAL : BALL_FRIEND },
-    [TRAINER_CLASS_COOLTRAINER] = { _("COOLTRAINER"), 12, BALL_ULTRA },
-    [TRAINER_CLASS_BIRD_KEEPER] = { _("BIRD KEEPER"), 8 },
-    [TRAINER_CLASS_COLLECTOR] = { _("COLLECTOR"), 15, BALL_PREMIER },
-    [TRAINER_CLASS_SWIMMER_M] = { _("SWIMMER♂"), 2, BALL_DIVE },
+    [TRAINER_CLASS_PKMN_BREEDER] = { _("{PKMN} BREEDER"), 13, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_HEAL : BALL_FRIEND },
+    [TRAINER_CLASS_COOLTRAINER] = { _("COOLTRAINER"), 13, BALL_ULTRA },
+    [TRAINER_CLASS_BIRD_KEEPER] = { _("BIRD KEEPER"), 9 },
+    [TRAINER_CLASS_COLLECTOR] = { _("COLLECTOR"), 14, BALL_PREMIER },
+    [TRAINER_CLASS_SWIMMER_M] = { _("SWIMMER♂"), 4, BALL_DIVE },
     [TRAINER_CLASS_TEAM_MAGMA] = { _("TEAM MAGMA") },
     [TRAINER_CLASS_EXPERT] = { _("EXPERT"), 10 },
-    [TRAINER_CLASS_AQUA_ADMIN] = { _("AQUA ADMIN"), 10 },
-    [TRAINER_CLASS_BLACK_BELT] = { _("BLACK BELT"), 8, BALL_ULTRA },
-    [TRAINER_CLASS_AQUA_LEADER] = { _("AQUA LEADER"), 20, BALL_MASTER },
-    [TRAINER_CLASS_HEX_MANIAC] = { _("HEX MANIAC"), 6 },
-    [TRAINER_CLASS_AROMA_LADY] = { _("AROMA LADY"), 10 },
-    [TRAINER_CLASS_RUIN_MANIAC] = { _("RUIN MANIAC"), 15 },
-    [TRAINER_CLASS_INTERVIEWER] = { _("INTERVIEWER"), 12 },
-    [TRAINER_CLASS_TUBER_F] = { _("TUBER"), 1 },
-    [TRAINER_CLASS_TUBER_M] = { _("TUBER"), 1 },
-    [TRAINER_CLASS_LADY] = { _("LADY"), 50 },
-    [TRAINER_CLASS_BEAUTY] = { _("BEAUTY"), 20 },
-    [TRAINER_CLASS_RICH_BOY] = { _("RICH BOY"), 50 },
-    [TRAINER_CLASS_POKEMANIAC] = { _("POKéMANIAC"), 15 },
-    [TRAINER_CLASS_GUITARIST] = { _("GUITARIST"), 8 },
+    [TRAINER_CLASS_AQUA_ADMIN] = { _("AQUA ADMIN"), 12 },
+    [TRAINER_CLASS_BLACK_BELT] = { _("BLACK BELT"), 9, BALL_ULTRA },
+    [TRAINER_CLASS_AQUA_LEADER] = { _("AQUA LEADER"), 21, BALL_MASTER },
+    [TRAINER_CLASS_HEX_MANIAC] = { _("HEX MANIAC"), 7 },
+    [TRAINER_CLASS_AROMA_LADY] = { _("AROMA LADY"), 11 },
+    [TRAINER_CLASS_RUIN_MANIAC] = { _("RUIN MANIAC"), 14 },
+    [TRAINER_CLASS_INTERVIEWER] = { _("INTERVIEWER"), 13 },
+    [TRAINER_CLASS_TUBER_F] = { _("TUBER"), 4 },
+    [TRAINER_CLASS_TUBER_M] = { _("TUBER"), 4 },
+    [TRAINER_CLASS_LADY] = { _("LADY"), 12 },
+    [TRAINER_CLASS_BEAUTY] = { _("BEAUTY"), 10 },
+    [TRAINER_CLASS_RICH_BOY] = { _("RICH BOY"), 12 },
+    [TRAINER_CLASS_POKEMANIAC] = { _("POKéMANIAC"), 11 },
+    [TRAINER_CLASS_GUITARIST] = { _("GUITARIST"), 9 },
     [TRAINER_CLASS_KINDLER] = { _("KINDLER"), 8 },
-    [TRAINER_CLASS_CAMPER] = { _("CAMPER"), 4 },
-    [TRAINER_CLASS_PICNICKER] = { _("PICNICKER"), 4 },
-    [TRAINER_CLASS_BUG_MANIAC] = { _("BUG MANIAC"), 15 },
-    [TRAINER_CLASS_PSYCHIC] = { _("PSYCHIC"), 6 },
-    [TRAINER_CLASS_GENTLEMAN] = { _("GENTLEMAN"), 20, BALL_LUXURY },
-    [TRAINER_CLASS_ELITE_FOUR] = { _("ELITE FOUR"), 25, BALL_ULTRA },
-    [TRAINER_CLASS_LEADER] = { _("LEADER"), 25 },
+    [TRAINER_CLASS_CAMPER] = { _("CAMPER"), 5 },
+    [TRAINER_CLASS_PICNICKER] = { _("PICNICKER"), 5 },
+    [TRAINER_CLASS_BUG_MANIAC] = { _("BUG MANIAC"), 13 },
+    [TRAINER_CLASS_PSYCHIC] = { _("PSYCHIC"), 7 },
+    [TRAINER_CLASS_GENTLEMAN] = { _("GENTLEMAN"), 13, BALL_LUXURY },
+    [TRAINER_CLASS_ELITE_FOUR] = { _("ELITE FOUR"), 20, BALL_ULTRA },
+    [TRAINER_CLASS_LEADER] = { _("LEADER"), 17 },
     [TRAINER_CLASS_SCHOOL_KID] = { _("SCHOOL KID") },
-    [TRAINER_CLASS_SR_AND_JR] = { _("SR. AND JR."), 4 },
+    [TRAINER_CLASS_SR_AND_JR] = { _("SR. AND JR."), 5 },
     [TRAINER_CLASS_WINSTRATE] = { _("WINSTRATE"), 10 },
-    [TRAINER_CLASS_POKEFAN] = { _("POKéFAN"), 20 },
-    [TRAINER_CLASS_YOUNGSTER] = { _("YOUNGSTER"), 4 },
-    [TRAINER_CLASS_CHAMPION] = { _("CHAMPION"), 50 },
-    [TRAINER_CLASS_FISHERMAN] = { _("FISHERMAN"), 10, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
+    [TRAINER_CLASS_POKEFAN] = { _("POKéFAN"), 12 },
+    [TRAINER_CLASS_YOUNGSTER] = { _("YOUNGSTER"), 5 },
+    [TRAINER_CLASS_CHAMPION] = { _("CHAMPION"), 25 },
+    [TRAINER_CLASS_FISHERMAN] = { _("FISHERMAN"), 8, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
     [TRAINER_CLASS_TRIATHLETE] = { _("TRIATHLETE"), 10 },
     [TRAINER_CLASS_DRAGON_TAMER] = { _("DRAGON TAMER"), 12 },
-    [TRAINER_CLASS_NINJA_BOY] = { _("NINJA BOY"), 3 },
-    [TRAINER_CLASS_BATTLE_GIRL] = { _("BATTLE GIRL"), 6 },
+    [TRAINER_CLASS_NINJA_BOY] = { _("NINJA BOY"), 4 },
+    [TRAINER_CLASS_BATTLE_GIRL] = { _("BATTLE GIRL"), 7 },
     [TRAINER_CLASS_PARASOL_LADY] = { _("PARASOL LADY"), 10 },
-    [TRAINER_CLASS_SWIMMER_F] = { _("SWIMMER♀"), 2, BALL_DIVE },
-    [TRAINER_CLASS_TWINS] = { _("TWINS"), 3 },
-    [TRAINER_CLASS_SAILOR] = { _("SAILOR"), 8 },
-    [TRAINER_CLASS_COOLTRAINER_2] = { _("COOLTRAINER"), 5, BALL_ULTRA },
-    [TRAINER_CLASS_MAGMA_ADMIN] = { _("MAGMA ADMIN"), 10 },
+    [TRAINER_CLASS_SWIMMER_F] = { _("SWIMMER♀"), 4, BALL_DIVE },
+    [TRAINER_CLASS_TWINS] = { _("TWINS"), 5 },
+    [TRAINER_CLASS_SAILOR] = { _("SAILOR"), 9 },
+    [TRAINER_CLASS_COOLTRAINER_2] = { _("COOLTRAINER"), 10, BALL_ULTRA },
+    [TRAINER_CLASS_MAGMA_ADMIN] = { _("MAGMA ADMIN"), 14 },
     [TRAINER_CLASS_RIVAL] = { _("{PKMN} TRAINER"), 15 },
-    [TRAINER_CLASS_BUG_CATCHER] = { _("BUG CATCHER"), 4 },
+    [TRAINER_CLASS_BUG_CATCHER] = { _("BUG CATCHER"), 5 },
     [TRAINER_CLASS_PKMN_RANGER] = { _("{PKMN} RANGER"), 12 },
     [TRAINER_CLASS_MAGMA_LEADER] = { _("MAGMA LEADER"), 20, BALL_MASTER },
-    [TRAINER_CLASS_LASS] = { _("LASS"), 4 },
-    [TRAINER_CLASS_YOUNG_COUPLE] = { _("YOUNG COUPLE"), 8 },
-    [TRAINER_CLASS_OLD_COUPLE] = { _("OLD COUPLE"), 10 },
-    [TRAINER_CLASS_SIS_AND_BRO] = { _("SIS AND BRO"), 3 },
+    [TRAINER_CLASS_LASS] = { _("LASS"), 5 },
+    [TRAINER_CLASS_YOUNG_COUPLE] = { _("YOUNG COUPLE"), 9 },
+    [TRAINER_CLASS_OLD_COUPLE] = { _("OLD COUPLE"), 11 },
+    [TRAINER_CLASS_SIS_AND_BRO] = { _("SIS AND BRO"), 5 },
     [TRAINER_CLASS_SALON_MAIDEN] = { _("SALON MAIDEN") },
     [TRAINER_CLASS_DOME_ACE] = { _("DOME ACE") },
     [TRAINER_CLASS_PALACE_MAVEN] = { _("PALACE MAVEN") },
@@ -370,7 +396,12 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PIKE_QUEEN] = { _("PIKE QUEEN") },
     [TRAINER_CLASS_PYRAMID_KING] = { _("PYRAMID KING") },
     [TRAINER_CLASS_RS_PROTAG] = { _("{PKMN} TRAINER") },
+	[TRAINER_CLASS_TEAM_KANTO] = { _("TEAM KANTO"), 13, BALL_LUXURY },
+    [TRAINER_CLASS_TEAM_JOHTO] = { _("TEAM JOHTO"), 13, BALL_PREMIER },
+	[TRAINER_CLASS_TEAM_ROCKET] = { _("TEAM ROCKET"), 7, BALL_ULTRA },
 };
+
+
 
 static void (*const sTurnActionsFuncsTable[])(void) =
 {
@@ -1296,7 +1327,8 @@ static void SetMultiPartnerMenuParty(u8 offset)
         gMultiPartnerParty[i].species     = GetMonData(&gPlayerParty[offset + i], MON_DATA_SPECIES);
         gMultiPartnerParty[i].heldItem    = GetMonData(&gPlayerParty[offset + i], MON_DATA_HELD_ITEM);
         GetMonData(&gPlayerParty[offset + i], MON_DATA_NICKNAME, gMultiPartnerParty[i].nickname);
-        gMultiPartnerParty[i].level       = GetMonData(&gPlayerParty[offset + i], MON_DATA_LEVEL);
+    //    gMultiPartnerParty[i].level       = GetMonData(&gPlayerParty[offset + i], MON_DATA_LEVEL);
+	gMultiPartnerParty[i].level       = GetAveragePlayerPartyLevel();  //hook
         gMultiPartnerParty[i].hp          = GetMonData(&gPlayerParty[offset + i], MON_DATA_HP);
         gMultiPartnerParty[i].maxhp       = GetMonData(&gPlayerParty[offset + i], MON_DATA_MAX_HP);
         gMultiPartnerParty[i].status      = GetMonData(&gPlayerParty[offset + i], MON_DATA_STATUS);
@@ -1876,6 +1908,271 @@ void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon 
     }
 }
 
+//modifiers hook
+static inline bool32 AnyItemModifierFlagOn(void)
+{
+    return FlagGet(FLAG_ITEMS_REDCARD)
+        || FlagGet(FLAG_ITEMS_ROCKYHELM)
+        || FlagGet(FLAG_ITEMS_LEFTOVERS)
+        || FlagGet(FLAG_ITEMS_SHOALBELL);
+}
+
+static u16 GetForcedModifierItem(u32 stableHash)
+{
+    if (!AnyItemModifierFlagOn())
+        return ITEM_NONE;
+
+    u16 enabled[4];
+    u8  cnt = 0;
+
+    if (FlagGet(FLAG_ITEMS_REDCARD))   enabled[cnt++] = ITEM_RED_CARD;
+    if (FlagGet(FLAG_ITEMS_ROCKYHELM)) enabled[cnt++] = ITEM_ROCKY_HELMET;
+    if (FlagGet(FLAG_ITEMS_LEFTOVERS)) enabled[cnt++] = ITEM_LEFTOVERS;
+    if (FlagGet(FLAG_ITEMS_SHOALBELL)) enabled[cnt++] = ITEM_SHELL_BELL;
+
+    if (cnt == 0)
+        return ITEM_NONE;
+
+    // Deterministic per-mon pick among enabled items
+    return enabled[stableHash % cnt];
+}
+
+//legendary modifier helper
+//legendary modifier pools
+// Martial: Fighting / Flying / Normal / Poison / Dragon
+static const u16 sLegendMartialPool[] =
+{
+SPECIES_ARCEUS,
+SPECIES_ARTICUNO,
+SPECIES_COBALION,
+SPECIES_DIALGA,
+SPECIES_ENAMORUS,
+SPECIES_ETERNATUS,
+SPECIES_MEWTWO_MEGA_X,
+SPECIES_HO_OH,
+SPECIES_KELDEO,
+SPECIES_KORAIDON,
+SPECIES_URSHIFU,
+SPECIES_KYUREM,
+SPECIES_LANDORUS,
+SPECIES_LUGIA,
+SPECIES_MARSHADOW,
+SPECIES_MOLTRES,
+SPECIES_PALKIA,
+SPECIES_RAYQUAZA,
+SPECIES_REGIDRAGO,
+SPECIES_REGIGIGAS,
+SPECIES_TERAPAGOS_STELLAR,
+SPECIES_TERRAKION,
+SPECIES_THUNDURUS,
+SPECIES_TORNADUS,
+SPECIES_VIRIZION,
+SPECIES_SILVALLY,
+SPECIES_YVELTAL,
+SPECIES_ZAMAZENTA,
+SPECIES_ZAPDOS_GALAR,
+SPECIES_SALAMENCE_MEGA,
+SPECIES_AERODACTYL_MEGA,
+};
+
+// Mystic: Psychic / Ghost / Dark / Fairy
+static const u16 sLegendMysticPool[] =
+{
+SPECIES_ARTICUNO_GALAR,
+SPECIES_AZELF,
+SPECIES_BLACEPHALON,
+SPECIES_CALYREX_SHADOW,
+SPECIES_CELEBI,
+SPECIES_CRESSELIA,
+SPECIES_DARKRAI,
+SPECIES_DEOXYS,
+SPECIES_DIANCIE,
+SPECIES_ENAMORUS,
+SPECIES_GIRATINA,
+SPECIES_HOOPA_UNBOUND,
+SPECIES_JIRACHI,
+SPECIES_LATIAS,
+SPECIES_LATIOS,
+SPECIES_LUGIA,
+SPECIES_LUNALA,
+SPECIES_MAGEARNA,
+SPECIES_MARSHADOW,
+SPECIES_MELOETTA,
+SPECIES_MESPRIT,
+SPECIES_MEW,
+SPECIES_MEWTWO_MEGA_Y,
+SPECIES_MOLTRES_GALAR,
+SPECIES_NECROZMA,
+SPECIES_PECHARUNT,
+SPECIES_SOLGALEO,
+SPECIES_UXIE,
+SPECIES_VICTINI,
+SPECIES_XERNEAS,
+SPECIES_YVELTAL,
+SPECIES_ZACIAN,
+};
+
+// Elemental: Fire / Water / Grass / Electric / Ice
+static const u16 sLegendElementalPool[] =
+{
+SPECIES_ARTICUNO,
+SPECIES_BLACEPHALON,
+SPECIES_CALYREX_ICE,
+SPECIES_CELEBI,
+SPECIES_ENTEI,
+SPECIES_GROUDON,
+SPECIES_HEATRAN,
+SPECIES_HO_OH,
+SPECIES_KELDEO,
+SPECIES_KYOGRE,
+SPECIES_KYUREM,
+SPECIES_MANAPHY,
+SPECIES_MIRAIDON,
+SPECIES_MOLTRES,
+SPECIES_PALKIA,
+SPECIES_RAIKOU,
+SPECIES_REGICE,
+SPECIES_REGIELEKI,
+SPECIES_RESHIRAM,
+SPECIES_SHAYMIN,
+SPECIES_SUICUNE,
+SPECIES_THUNDURUS,
+SPECIES_VICTINI,
+SPECIES_VIRIZION,
+SPECIES_VOLCANION,
+SPECIES_ZAPDOS,
+SPECIES_ZARUDE,
+SPECIES_ZEKROM,
+SPECIES_ZERAORA,
+SPECIES_GYARADOS_MEGA,
+};
+
+// Structural: Rock / Ground / Steel / Bug
+static const u16 sLegendStructuralPool[] =
+{
+SPECIES_COBALION,
+SPECIES_DIALGA,
+SPECIES_DIANCIE,
+SPECIES_GENESECT,
+SPECIES_GROUDON,
+SPECIES_HEATRAN,
+SPECIES_AEGISLASH,
+SPECIES_JIRACHI,
+SPECIES_LANDORUS,
+SPECIES_MAGEARNA,
+SPECIES_MELMETAL,
+SPECIES_NECROZMA,
+SPECIES_REGIROCK,
+SPECIES_REGISTEEL,
+SPECIES_SOLGALEO,
+SPECIES_STAKATAKA,
+SPECIES_TERRAKION,
+SPECIES_ZACIAN_CROWNED,
+SPECIES_ZAMAZENTA_HERO,
+SPECIES_ZYGARDE_COMPLETE,
+SPECIES_ZYGARDE_50,
+SPECIES_METAGROSS_MEGA,
+SPECIES_TYRANITAR_MEGA,
+SPECIES_GARCHOMP_MEGA,
+SPECIES_AGGRON_MEGA,
+SPECIES_STEELIX_MEGA,
+};
+
+
+static bool32 AnyLegendFlagOn(void)
+{
+    return FlagGet(FLAG_LEGENDS_MARTIAL)
+        || FlagGet(FLAG_LEGENDS_MYSTICAL)
+        || FlagGet(FLAG_LEGENDS_ELEMENTAL)
+        || FlagGet(FLAG_LEGENDS_STRUCTURAL);
+}
+
+
+static u16 PickLegendSpecies(u32 stableHash)
+{
+    u32 total = 0;
+
+    // Step 1: count total size
+    if (FlagGet(FLAG_LEGENDS_MARTIAL))
+        total += ARRAY_COUNT(sLegendMartialPool);
+
+    if (FlagGet(FLAG_LEGENDS_MYSTICAL))
+        total += ARRAY_COUNT(sLegendMysticPool);
+
+    if (FlagGet(FLAG_LEGENDS_ELEMENTAL))
+        total += ARRAY_COUNT(sLegendElementalPool);
+
+    if (FlagGet(FLAG_LEGENDS_STRUCTURAL))
+        total += ARRAY_COUNT(sLegendStructuralPool);
+
+    if (total == 0)
+        return SPECIES_NONE;
+
+    // Step 2: pick global index
+    u32 index = stableHash % total;
+
+    // Step 3: resolve into the correct pool
+    if (FlagGet(FLAG_LEGENDS_MARTIAL))
+    {
+        if (index < ARRAY_COUNT(sLegendMartialPool))
+            return sLegendMartialPool[index];
+        index -= ARRAY_COUNT(sLegendMartialPool);
+    }
+
+    if (FlagGet(FLAG_LEGENDS_MYSTICAL))
+    {
+        if (index < ARRAY_COUNT(sLegendMysticPool))
+            return sLegendMysticPool[index];
+        index -= ARRAY_COUNT(sLegendMysticPool);
+    }
+
+    if (FlagGet(FLAG_LEGENDS_ELEMENTAL))
+    {
+        if (index < ARRAY_COUNT(sLegendElementalPool))
+            return sLegendElementalPool[index];
+        index -= ARRAY_COUNT(sLegendElementalPool);
+    }
+
+    if (FlagGet(FLAG_LEGENDS_STRUCTURAL))
+    {
+        if (index < ARRAY_COUNT(sLegendStructuralPool))
+            return sLegendStructuralPool[index];
+        index -= ARRAY_COUNT(sLegendStructuralPool);
+    }
+
+    return SPECIES_NONE; // safety fallback
+}
+
+
+
+static bool8 ApplyMaxEVIVModifiers(struct Pokemon *mon)
+{
+    if (!FlagGet(FLAG_MODIFIER_STATS))
+        return FALSE;
+
+    bool8 changed = FALSE;
+    const u8 ev252 = 252;
+    const u8 iv31  = 31;
+
+    if (FlagGet(FLAG_STATS_HP))  { SetMonData(mon, MON_DATA_HP_IV,     &iv31); SetMonData(mon, MON_DATA_HP_EV,     &ev252); changed = TRUE; }
+    if (FlagGet(FLAG_STATS_ATK)) { SetMonData(mon, MON_DATA_ATK_IV,    &iv31); SetMonData(mon, MON_DATA_ATK_EV,    &ev252); changed = TRUE; }
+    if (FlagGet(FLAG_STATS_DEF)) { SetMonData(mon, MON_DATA_DEF_IV,    &iv31); SetMonData(mon, MON_DATA_DEF_EV,    &ev252); changed = TRUE; }
+    if (FlagGet(FLAG_STATS_SPA)) { SetMonData(mon, MON_DATA_SPATK_IV,  &iv31); SetMonData(mon, MON_DATA_SPATK_EV,  &ev252); changed = TRUE; }
+    if (FlagGet(FLAG_STATS_SPD)) { SetMonData(mon, MON_DATA_SPDEF_IV,  &iv31); SetMonData(mon, MON_DATA_SPDEF_EV,  &ev252); changed = TRUE; }
+    if (FlagGet(FLAG_STATS_SPE)) { SetMonData(mon, MON_DATA_SPEED_IV,  &iv31); SetMonData(mon, MON_DATA_SPEED_EV,  &ev252); changed = TRUE; }
+
+    if (changed)
+    {
+        CalculateMonStats(mon);
+        // Top off HP so the mon doesn’t spawn “missing” health after EV changes:
+        u16 maxHp = GetMonData(mon, MON_DATA_MAX_HP, NULL);
+        SetMonData(mon, MON_DATA_HP, &maxHp);
+    }
+    return changed;
+}
+//end modifier hook helpers
+
+
 u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer, bool32 firstTrainer, u32 battleTypeFlags)
 {
     u32 personalityValue;
@@ -1933,8 +2230,56 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 otIdType = OT_ID_PRESET;
                 fixedOtId = HIHALF(personalityValue) ^ LOHALF(personalityValue);
             }
-            CreateMon(&party[i], partyData[monIndex].species, partyData[monIndex].lvl, 0, TRUE, personalityValue, otIdType, fixedOtId);
-            SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
+			
+			//start hook randomizer
+			//use flag #define FLAG_FORCE_LEVEL 0x265
+			
+u16 species = partyData[monIndex].species;
+u8 level = partyData[monIndex].lvl;
+
+
+
+if (FlagGet(FLAG_RANDOMIZER_ENABLED))
+{
+    do {
+        species = Random() % NUM_SPECIES;
+    } while (species == SPECIES_NONE
+          || species >= NUM_SPECIES
+          || gSpeciesInfo[species].baseHP == 0);
+}
+
+//legend pools modifier hook
+if (AnyLegendFlagOn())
+{
+    u16 legend = PickLegendSpecies(personalityHash);
+    if (legend != SPECIES_NONE)
+        species = legend;   // legend override wins
+}
+
+if (FlagGet(FLAG_FORCE_LEVEL))
+{
+    level = GetAveragePlayerPartyLevel();
+
+    if (FlagGet(FLAG_HEROIC_LEVEL))
+        level = (level * 5) / 4;  // 1.25× scaling
+		
+    if (FlagGet(FLAG_MASTER_LEVEL))
+        level = (level * 6) / 4;  // 1.5× scaling
+		
+        if (level > MAX_LEVEL)
+            level = MAX_LEVEL;  // Clamp to 100 just in case
+}
+
+CreateMon(&party[i], species, level, 0, TRUE, personalityValue, otIdType, fixedOtId);
+    EnableNationalPokedex();
+GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);    
+u16 forcedItem = GetForcedModifierItem(personalityHash);
+{
+    u16 item = (forcedItem != ITEM_NONE) ? forcedItem : partyData[monIndex].heldItem;
+    SetMonData(&party[i], MON_DATA_HELD_ITEM, &item);
+}
+                    ///end randomizer hook
+//            SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
 
             CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);
             SetMonData(&party[i], MON_DATA_IVS, &(partyData[monIndex].iv));
@@ -1947,6 +2292,10 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 SetMonData(&party[i], MON_DATA_SPDEF_EV, &(partyData[monIndex].ev[4]));
                 SetMonData(&party[i], MON_DATA_SPEED_EV, &(partyData[monIndex].ev[5]));
             }
+			
+			//EV IV mod hook
+			ApplyMaxEVIVModifiers(&party[i]);
+			//EV IV mod hook
             if (partyData[monIndex].ability != ABILITY_NONE)
             {
                 const struct SpeciesInfo *speciesInfo = &gSpeciesInfo[partyData[monIndex].species];
@@ -2696,6 +3045,38 @@ void SpriteCB_FaintOpponentMon(struct Sprite *sprite)
     sprite->data[3] = 8 - yOffset / 8;
     sprite->data[4] = 1;
     sprite->callback = SpriteCB_AnimFaintOpponent;
+
+	// KO Count Increment 
+//if (!(gBattleTypeFlags & BATTLE_TYPE_WILD))  //disqualifies wild battles but doesnt work
+{
+    u8 attacker = gBattlerAttacker;
+
+    if (attacker < MAX_BATTLERS_COUNT && GetBattlerSide(attacker) == B_SIDE_PLAYER)
+    {
+        u8 partyIndex = gBattlerPartyIndexes[attacker];
+        struct Pokemon *attackingMon = &gPlayerParty[partyIndex];
+
+        u8 coolCount = GetMonData(attackingMon, MON_DATA_COOL);
+        u8 sheenCount = GetMonData(attackingMon, MON_DATA_SHEEN);
+
+
+        if (coolCount == 255)
+{
+    coolCount = 0;
+    if (sheenCount < 255)
+        sheenCount++;
+}
+else
+{
+    coolCount++;
+
+}
+
+        SetMonData(attackingMon, MON_DATA_COOL, &coolCount);
+        SetMonData(attackingMon, MON_DATA_SHEEN, &sheenCount);
+    }
+}
+//KO hook
 }
 
 static void SpriteCB_AnimFaintOpponent(struct Sprite *sprite)
@@ -3070,7 +3451,12 @@ static void BattleStartClearSetData(void)
     gBattleStruct->safariCatchFactor = gSpeciesInfo[GetMonData(&gEnemyParty[0], MON_DATA_SPECIES)].catchRate * 100 / 1275;
     gBattleStruct->safariEscapeFactor = 3;
     gBattleStruct->wildVictorySong = 0;
-    gBattleStruct->moneyMultiplier = 1;
+	gBattleStruct->moneyMultiplier = 1;
+	//herioc flag hook
+	if (FlagGet(FLAG_MASTER_LEVEL))
+    gBattleStruct->moneyMultiplier *= 2;
+//herioc flag hook
+
 
     gBattleStruct->givenExpMons = 0;
     gBattleStruct->palaceFlags = 0;
@@ -3363,6 +3749,7 @@ const u8* FaintClearSetData(u32 battler)
 
     Ai_UpdateFaintData(battler);
     TryBattleFormChange(battler, FORM_CHANGE_FAINT);
+	
 
     // If the fainted mon was involved in a Sky Drop
     if (gBattleStruct->skyDropTargets[battler] != SKY_DROP_NO_TARGET)
@@ -3451,12 +3838,32 @@ static void DoBattleIntro(void)
                 memset(&gBattleMons[battler], 0, sizeof(struct BattlePokemon));
             }
             else
+				
             {
                 memcpy(&gBattleMons[battler], &gBattleResources->bufferB[battler][4], sizeof(struct BattlePokemon));
                 gBattleMons[battler].types[0] = gSpeciesInfo[gBattleMons[battler].species].types[0];
                 gBattleMons[battler].types[1] = gSpeciesInfo[gBattleMons[battler].species].types[1];
                 gBattleMons[battler].types[2] = TYPE_MYSTERY;
                 gBattleMons[battler].ability = GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum);
+				
+//class: Defender apply priority targeting				
+{
+    //struct Pokemon *mon = GetBattlerMon(battler); // pointer to in-party data
+    if (HasClass(battler, CLASS_DEFENDER))
+    {
+        u32 side = GetBattlerSide(battler);
+        gSideTimers[side].defenderTimer = 1;
+        gSideTimers[side].defenderTarget = battler;
+    }
+}			
+//class: Defender apply priority targeting			
+// Ascension hook: scale stats before first turn
+{
+    struct Pokemon *mon = GetBattlerMon(battler); // pointer into gPlayerParty or gEnemyParty
+    ApplyAscensionStats(&gBattleMons[battler], mon, GetMonData(mon, MON_DATA_LEVEL));
+}
+// Ascension hook: scale stats before first turn
+				
                 gBattleStruct->hpOnSwitchout[GetBattlerSide(battler)] = gBattleMons[battler].hp;
                 gBattleMons[battler].status2 = 0;
                 for (i = 0; i < NUM_BATTLE_STATS; i++)
@@ -4762,7 +5169,15 @@ u32 GetBattlerTotalSpeedStat(u32 battler)
 {
     u32 ability = GetBattlerAbility(battler);
     enum ItemHoldEffect holdEffect = GetBattlerHoldEffect(battler, TRUE);
-    return GetBattlerTotalSpeedStatArgs(battler, ability, holdEffect);
+
+	//class: enforcer hook
+	    u32 speed = GetBattlerTotalSpeedStatArgs(battler, ability, holdEffect);
+    if (HasClass(battler, CLASS_ENFORCER))
+        speed = (speed * 50) / 100;
+    return speed;
+	// class: Enforcer hook — Apply 50% speed penalty
+//	return GetBattlerTotalSpeedStatArgs(battler, ability, holdEffect);
+	
 }
 
 s32 GetChosenMovePriority(u32 battler, u32 ability)
@@ -4819,7 +5234,8 @@ s32 GetWhichBattlerFasterArgs(u32 battler1, u32 battler2, bool32 ignoreChosenMov
                               enum ItemHoldEffect holdEffectBattler1, enum ItemHoldEffect holdEffectBattler2, u32 speedBattler1, u32 speedBattler2, s32 priority1, s32 priority2)
 {
     u32 strikesFirst = 0;
-
+	
+		
     if (priority1 == priority2)
     {
         // Quick Claw / Quick Draw / Custap Berry - always first

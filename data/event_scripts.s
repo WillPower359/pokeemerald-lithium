@@ -1157,3 +1157,817 @@ EventScript_VsSeekerChargingDone::
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
 	.include "data/scripts/dexnav.inc"
+
+	.include "data/maps/PalletTown/scripts.inc"
+
+	.include "data/maps/Route1/scripts.inc"
+
+	.include "data/maps/VirdianCity/scripts.inc"
+
+	.include "data/maps/Route22/scripts.inc"
+
+	.include "data/maps/ViridianPokecenter/scripts.inc"
+
+	.include "data/maps/Virdian_Mart/scripts.inc"
+
+	.include "data/maps/RobsHouse/scripts.inc"
+
+	.include "data/maps/ViridianGuardhouse/scripts.inc"
+
+	.include "data/maps/ViridianForest/scripts.inc"
+
+	.include "data/maps/PewterGuardhouse/scripts.inc"
+
+	.include "data/maps/TohjoGuardhouse/scripts.inc"
+
+	.include "data/maps/PewterCity/scripts.inc"
+
+	.include "data/maps/Route3/scripts.inc"
+
+	.include "data/maps/PewterPokecenter/scripts.inc"
+
+	.include "data/maps/PewterMart/scripts.inc"
+
+	.include "data/maps/MtMoonPokecenter/scripts.inc"
+
+	.include "data/maps/PewterMuseum/scripts.inc"
+
+	.include "data/maps/MtMoon/scripts.inc"
+
+	.include "data/maps/MtMoon2/scripts.inc"
+
+	.include "data/maps/MtMoonDepths/scripts.inc"
+
+	.include "data/maps/Route4/scripts.inc"
+
+	.include "data/maps/CeruleanLake/scripts.inc"
+
+	.include "data/maps/MtMoonSummit/scripts.inc"
+
+	.include "data/maps/CeruleanPokecenter/scripts.inc"
+
+	.include "data/maps/PewterCityRocketRoundup/scripts.inc"
+
+	.include "data/maps/Route3Stub/scripts.inc"
+
+	.include "data/maps/PewterMuseumRocketRoundup/scripts.inc"
+
+	.include "data/maps/PewterGym/scripts.inc"
+
+	.include "data/maps/Cerulean_House1/scripts.inc"
+
+	.include "data/maps/CeruleanCave/scripts.inc"
+
+	.include "data/maps/CeruleanCave2/scripts.inc"
+
+	.include "data/maps/CeruleanHouse2/scripts.inc"
+
+	.include "data/maps/CeruleanDive/scripts.inc"
+
+	.include "data/maps/CeruleanDepthsDive/scripts.inc"
+
+	.include "data/maps/CeruleanGym/scripts.inc"
+
+	.include "data/maps/CeruleanMart/scripts.inc"
+
+	.include "data/maps/CeruleanGuardhouseSouth/scripts.inc"
+
+	.include "data/maps/CeruleanGuardhouseWest/scripts.inc"
+
+	.include "data/maps/CeruleanGuardhouseNorth/scripts.inc"
+
+	.include "data/maps/CeruleanCaveDepths/scripts.inc"
+
+	.include "data/maps/CeruleanCaveDepths2/scripts.inc"
+
+	.include "data/maps/Route25/scripts.inc"
+
+	.include "data/maps/Route24/scripts.inc"
+
+	.include "data/maps/SpottedBeach/scripts.inc"
+
+	.include "data/maps/CeruleanRRStub/scripts.inc"
+
+	.include "data/maps/CeruleanLakeRR/scripts.inc"
+
+	.include "data/maps/Lakehouse2/scripts.inc"
+
+	.include "data/maps/Lakehouse1/scripts.inc"
+
+	.include "data/maps/CeruleanMartRR/scripts.inc"
+
+	.include "data/maps/RobsCerulean/scripts.inc"
+
+	.include "data/maps/OaksLab/scripts.inc"
+
+	.include "data/maps/PewterStashouse/scripts.inc"
+
+	.include "data/maps/CeruleanStashouse/scripts.inc"
+
+	.include "data/maps/MaysHouse/scripts.inc"
+
+	.include "data/maps/BillsHouse/scripts.inc"
+
+	.include "data/maps/GarysHouse/scripts.inc"
+
+	.include "data/maps/SeviiISLE1/scripts.inc"
+
+	.include "data/maps/AshsHouse/scripts.inc"
+
+	.include "data/maps/AshsHouse2/scripts.inc"
+
+	.include "data/maps/Route5/scripts.inc"
+
+	.include "data/maps/Route2/scripts.inc"
+
+	.include "data/maps/VirdianGuardhouseEast/scripts.inc"
+
+	.include "data/maps/Route9/scripts.inc"
+
+	.include "data/maps/Route10/scripts.inc"
+
+	.include "data/maps/UndergroundCity/scripts.inc"
+
+	.include "data/maps/VirdianForestHouse/scripts.inc"
+
+	.include "data/maps/Route5DayCare/scripts.inc"
+
+	.include "data/maps/UndergroundFlowerShop/scripts.inc"
+
+	.include "data/maps/UndergroundCafe/scripts.inc"
+
+	.include "data/maps/UndergroundApt21/scripts.inc"
+
+	.include "data/maps/UndergroundSchool/scripts.inc"
+
+	.include "data/maps/UndergroundApt11/scripts.inc"
+
+	.include "data/maps/UndergroundApt12/scripts.inc"
+
+	.include "data/maps/Route6/scripts.inc"
+
+	.include "data/maps/VermilionCity/scripts.inc"
+
+	.include "data/maps/Route11/scripts.inc"
+
+	.include "data/maps/VermilionCliffs/scripts.inc"
+
+	.include "data/maps/PowerPlant/scripts.inc"
+
+	.include "data/maps/RockTunnelDen/scripts.inc"
+
+	.include "data/maps/Route10House/scripts.inc"
+
+	.include "data/maps/RockTunnelPokecenter/scripts.inc"
+
+	.include "data/maps/VermilionPokecenter/scripts.inc"
+
+	.include "data/maps/VermilionMart/scripts.inc"
+
+	.include "data/maps/VermilionFanClub/scripts.inc"
+
+	.include "data/maps/VermilionGym/scripts.inc"
+
+	.include "data/maps/VermilionStashouse/scripts.inc"
+
+	.include "data/maps/VermilionRRStub2/scripts.inc"
+
+	.include "data/maps/VermillionRRStub1/scripts.inc"
+
+	.include "data/maps/VermilionRR/scripts.inc"
+
+	.include "data/maps/VermilionFanClubRR/scripts.inc"
+
+	.include "data/maps/RockTunnel1/scripts.inc"
+
+	.include "data/maps/MossyHillCenter/scripts.inc"
+
+	.include "data/maps/MossyHillSouth/scripts.inc"
+
+	.include "data/maps/MossyHillNorth/scripts.inc"
+
+	.include "data/maps/MossyHillEast/scripts.inc"
+
+	.include "data/maps/UVC_DeptStore1/scripts.inc"
+
+	.include "data/maps/UVC_DeptStore2/scripts.inc"
+
+	.include "data/maps/PewterHouse/scripts.inc"
+
+	.include "data/maps/PowerPlantOffice/scripts.inc"
+
+	.include "data/maps/CeladonCity/scripts.inc"
+
+	.include "data/maps/CeladonDeptRoof/scripts.inc"
+
+	.include "data/maps/CeladonDeptElevator/scripts.inc"
+
+	.include "data/maps/CeladonDept1/scripts.inc"
+
+	.include "data/maps/CeladonDeptElevator_2/scripts.inc"
+
+	.include "data/maps/CeladonDept3/scripts.inc"
+
+	.include "data/maps/CeladonDept2/scripts.inc"
+
+	.include "data/maps/CeladonCasino1/scripts.inc"
+
+	.include "data/maps/CeladonCasino2/scripts.inc"
+
+	.include "data/maps/LavenderTown/scripts.inc"
+
+	.include "data/maps/SaffronCity/scripts.inc"
+
+	.include "data/maps/Route7/scripts.inc"
+
+	.include "data/maps/Route8/scripts.inc"
+
+	.include "data/maps/CeladonGym/scripts.inc"
+
+	.include "data/maps/CeladonGuardhouse/scripts.inc"
+
+	.include "data/maps/SaffronGuardhouse/scripts.inc"
+
+	.include "data/maps/LavenderPokecenter/scripts.inc"
+
+	.include "data/maps/CeladonPokecenter/scripts.inc"
+
+	.include "data/maps/SaffronPokecenter/scripts.inc"
+
+	.include "data/maps/SaffronMart/scripts.inc"
+
+	.include "data/maps/PokemonTower1F/scripts.inc"
+
+	.include "data/maps/MetroValley/scripts.inc"
+
+	.include "data/maps/StormsPass/scripts.inc"
+
+	.include "data/maps/Matrix2/scripts.inc"
+
+	.include "data/maps/Matrix3/scripts.inc"
+
+	.include "data/maps/Matrix1/scripts.inc"
+
+	.include "data/maps/VirdianGym/scripts.inc"
+
+	.include "data/maps/SilphCo/scripts.inc"
+
+	.include "data/maps/CeladonFinancialCenter/scripts.inc"
+
+	.include "data/maps/DiglettsCave/scripts.inc"
+
+	.include "data/maps/LavenderMansion/scripts.inc"
+
+	.include "data/maps/LavenderMart/scripts.inc"
+
+	.include "data/maps/SilphCo2/scripts.inc"
+
+	.include "data/maps/SilphCo3/scripts.inc"
+
+	.include "data/maps/SilphCo4/scripts.inc"
+
+	.include "data/maps/SilphCo5/scripts.inc"
+
+	.include "data/maps/PokemonTower2F/scripts.inc"
+
+	.include "data/maps/LavenderFalls/scripts.inc"
+
+	.include "data/maps/LavenderDive/scripts.inc"
+
+	.include "data/maps/LavenderTemple/scripts.inc"
+
+	.include "data/maps/LavenderGym/scripts.inc"
+
+	.include "data/maps/SaffronGym/scripts.inc"
+
+	.include "data/maps/SaffronDojo/scripts.inc"
+
+	.include "data/maps/LavenderOdditiesShop/scripts.inc"
+
+	.include "data/maps/SilphCoLobby/scripts.inc"
+
+	.include "data/maps/Route7_RR/scripts.inc"
+
+	.include "data/maps/SaffronRR/scripts.inc"
+
+	.include "data/maps/SilphCoRR/scripts.inc"
+
+	.include "data/maps/CeladonRR/scripts.inc"
+
+	.include "data/maps/CeladonStashouse/scripts.inc"
+
+	.include "data/maps/LavenderStashouse/scripts.inc"
+
+	.include "data/maps/CeladonDept1RR/scripts.inc"
+
+	.include "data/maps/CeladonDept4RR/scripts.inc"
+
+	.include "data/maps/CeladonDept3RR/scripts.inc"
+
+	.include "data/maps/CeladonDept2RR/scripts.inc"
+
+	.include "data/maps/CeladonCasinoRR1/scripts.inc"
+
+	.include "data/maps/CeladonCasinoRR2/scripts.inc"
+
+	.include "data/maps/VermilionGuardhouse/scripts.inc"
+
+	.include "data/maps/Route17/scripts.inc"
+
+	.include "data/maps/Route18/scripts.inc"
+
+	.include "data/maps/FusciaDive/scripts.inc"
+
+	.include "data/maps/Route12/scripts.inc"
+
+	.include "data/maps/Route13/scripts.inc"
+
+	.include "data/maps/Route14/scripts.inc"
+
+	.include "data/maps/Route15/scripts.inc"
+
+	.include "data/maps/FuchsiaCity/scripts.inc"
+
+	.include "data/maps/DiglettsCave_2/scripts.inc"
+
+	.include "data/maps/Route21/scripts.inc"
+
+	.include "data/maps/Route20/scripts.inc"
+
+	.include "data/maps/Route11Guardhouse/scripts.inc"
+
+	.include "data/maps/RobsSaffron/scripts.inc"
+
+	.include "data/maps/CinnabarIsland/scripts.inc"
+
+	.include "data/maps/Route19/scripts.inc"
+
+	.include "data/maps/SeafoamCave1/scripts.inc"
+
+	.include "data/maps/SeafoamIslands/scripts.inc"
+
+	.include "data/maps/FuchsiaGuardhouse/scripts.inc"
+
+	.include "data/maps/FuchsiaPokecenter/scripts.inc"
+
+	.include "data/maps/FuchsiaMart/scripts.inc"
+
+	.include "data/maps/CinnabarPokecenter/scripts.inc"
+
+	.include "data/maps/CinnabarMart/scripts.inc"
+
+	.include "data/maps/SeafoamCave2/scripts.inc"
+
+	.include "data/maps/DiglettsDepths1/scripts.inc"
+
+	.include "data/maps/SafariZone1/scripts.inc"
+
+	.include "data/maps/SafariZone2/scripts.inc"
+
+	.include "data/maps/SafariZone3/scripts.inc"
+
+	.include "data/maps/Underground1/scripts.inc"
+
+	.include "data/maps/DiglettsDepths2/scripts.inc"
+
+	.include "data/maps/FuchsiaGym/scripts.inc"
+
+	.include "data/maps/CinnabarCafe/scripts.inc"
+
+	.include "data/maps/CinnabarGym/scripts.inc"
+
+	.include "data/maps/CinnabarCave/scripts.inc"
+
+	.include "data/maps/SeafoamDive/scripts.inc"
+
+	.include "data/maps/TreasureBeach/scripts.inc"
+
+	.include "data/maps/KindleRoad/scripts.inc"
+
+	.include "data/maps/MtEmber/scripts.inc"
+
+	.include "data/maps/TwoIsland/scripts.inc"
+
+	.include "data/maps/CapeBrink/scripts.inc"
+
+	.include "data/maps/ThreeIsland/scripts.inc"
+
+	.include "data/maps/BondBridge/scripts.inc"
+
+	.include "data/maps/BerryForest/scripts.inc"
+
+	.include "data/maps/FourIsland/scripts.inc"
+
+	.include "data/maps/FiveIsland/scripts.inc"
+
+	.include "data/maps/FiveIslandMeadow/scripts.inc"
+
+	.include "data/maps/MemorialPillar/scripts.inc"
+
+	.include "data/maps/ResortGorgeous/scripts.inc"
+
+	.include "data/maps/SixIsland/scripts.inc"
+
+	.include "data/maps/WaterPath/scripts.inc"
+
+	.include "data/maps/RuinValley/scripts.inc"
+
+	.include "data/maps/PatternBush/scripts.inc"
+
+	.include "data/maps/WaterPath2/scripts.inc"
+
+	.include "data/maps/SevaultCanyon2/scripts.inc"
+
+	.include "data/maps/SevenIsland/scripts.inc"
+
+	.include "data/maps/SevaultCanyon1/scripts.inc"
+
+	.include "data/maps/Underground2/scripts.inc"
+
+	.include "data/maps/LostCave/scripts.inc"
+
+	.include "data/maps/IcefallCavern/scripts.inc"
+
+	.include "data/maps/Underground3/scripts.inc"
+
+	.include "data/maps/Underground4/scripts.inc"
+
+	.include "data/maps/Underground5/scripts.inc"
+
+	.include "data/maps/Underground6/scripts.inc"
+
+	.include "data/maps/CinnabarStation/scripts.inc"
+
+	.include "data/maps/CinnabarHouse/scripts.inc"
+
+	.include "data/maps/UndergroundPokecenter/scripts.inc"
+
+	.include "data/maps/CinnabarRR/scripts.inc"
+
+	.include "data/maps/CinnabarCaveRR/scripts.inc"
+
+	.include "data/maps/NewBarkTown/scripts.inc"
+
+	.include "data/maps/Route29/scripts.inc"
+
+	.include "data/maps/CherrygroveCity/scripts.inc"
+
+	.include "data/maps/Route31/scripts.inc"
+
+	.include "data/maps/Route30/scripts.inc"
+
+	.include "data/maps/VioletCity/scripts.inc"
+
+	.include "data/maps/Route32/scripts.inc"
+
+	.include "data/maps/Route33/scripts.inc"
+
+	.include "data/maps/AzaleaTown/scripts.inc"
+
+	.include "data/maps/IlexForest/scripts.inc"
+
+	.include "data/maps/Route34/scripts.inc"
+
+	.include "data/maps/Route35/scripts.inc"
+
+	.include "data/maps/Route36/scripts.inc"
+
+	.include "data/maps/SafariGuardhouse/scripts.inc"
+
+	.include "data/maps/CinnabarCave2/scripts.inc"
+
+	.include "data/maps/SeafoamDive_2/scripts.inc"
+
+	.include "data/maps/Route37/scripts.inc"
+
+	.include "data/maps/Route38/scripts.inc"
+
+	.include "data/maps/EcruteakCity/scripts.inc"
+
+	.include "data/maps/Route39/scripts.inc"
+
+	.include "data/maps/Route42/scripts.inc"
+
+	.include "data/maps/Route43/scripts.inc"
+
+	.include "data/maps/LakeofRage/scripts.inc"
+
+	.include "data/maps/Route44/scripts.inc"
+
+	.include "data/maps/Route45/scripts.inc"
+
+	.include "data/maps/Route46/scripts.inc"
+
+	.include "data/maps/MahoganyTown/scripts.inc"
+
+	.include "data/maps/OlivineCity/scripts.inc"
+
+	.include "data/maps/CianwoodCity/scripts.inc"
+
+	.include "data/maps/BlackthornCity/scripts.inc"
+
+	.include "data/maps/GoldenrodCity/scripts.inc"
+
+	.include "data/maps/TohjoFalls/scripts.inc"
+
+	.include "data/maps/Route40/scripts.inc"
+
+	.include "data/maps/JohtoNursery/scripts.inc"
+
+	.include "data/maps/CianwoodNursery/scripts.inc"
+
+	.include "data/maps/MahoganyNursery/scripts.inc"
+
+	.include "data/maps/BerryShop/scripts.inc"
+
+	.include "data/maps/CrestHouse2/scripts.inc"
+
+	.include "data/maps/CrestHouse1/scripts.inc"
+
+	.include "data/maps/DarkCave/scripts.inc"
+
+	.include "data/maps/CherrygrovePokecenter/scripts.inc"
+
+	.include "data/maps/VioletCityPokecenter/scripts.inc"
+
+	.include "data/maps/AzaleaTownPokecenter/scripts.inc"
+
+	.include "data/maps/GoldenrodPokecenter/scripts.inc"
+
+	.include "data/maps/EcruteakCityPokecenter/scripts.inc"
+
+	.include "data/maps/OlivineCityPokecenter/scripts.inc"
+
+	.include "data/maps/CianwoodPokecenter/scripts.inc"
+
+	.include "data/maps/MahoganyTownPokecenter/scripts.inc"
+
+	.include "data/maps/BlackthornCityPokecenter/scripts.inc"
+
+	.include "data/maps/CherrygroveMart/scripts.inc"
+
+	.include "data/maps/VioletCityMart/scripts.inc"
+
+	.include "data/maps/AzaleaMart/scripts.inc"
+
+	.include "data/maps/EcruteakCityMart/scripts.inc"
+
+	.include "data/maps/OlivineCityMart/scripts.inc"
+
+	.include "data/maps/MahoganyTownMart/scripts.inc"
+
+	.include "data/maps/BlackthornCityMart/scripts.inc"
+
+	.include "data/maps/PewterPostOffice/scripts.inc"
+
+	.include "data/maps/SecretGarden/scripts.inc"
+
+	.include "data/maps/BerryShop_Fuchsia/scripts.inc"
+
+	.include "data/maps/BerryShop_Celadon/scripts.inc"
+
+	.include "data/maps/BerryShop_Azalea/scripts.inc"
+
+	.include "data/maps/BerryShop_Route43/scripts.inc"
+
+	.include "data/maps/Route41/scripts.inc"
+
+	.include "data/maps/ElmsLab/scripts.inc"
+
+	.include "data/maps/BrendensHouse/scripts.inc"
+
+	.include "data/maps/CrescentCove/scripts.inc"
+
+	.include "data/maps/GoldenrodFanClub/scripts.inc"
+
+	.include "data/maps/Route32Pokecenter/scripts.inc"
+
+	.include "data/maps/CycleHill/scripts.inc"
+
+	.include "data/maps/MetroValleyGuardhouse/scripts.inc"
+
+	.include "data/maps/StormsPassGuardhouse/scripts.inc"
+
+	.include "data/maps/FuchsiaGuardhouseWest/scripts.inc"
+
+	.include "data/maps/VioletGuardhouse/scripts.inc"
+
+	.include "data/maps/AlpsGuardhouse/scripts.inc"
+
+	.include "data/maps/IlexGuardhouse/scripts.inc"
+
+	.include "data/maps/IlexGuardhouseNorth/scripts.inc"
+
+	.include "data/maps/GoldenrodGuardhouseSouth/scripts.inc"
+
+	.include "data/maps/GoldenrodGuardhouseNorth/scripts.inc"
+
+	.include "data/maps/NationalGuardhouseSouth/scripts.inc"
+
+	.include "data/maps/NationalGuardhouseEast/scripts.inc"
+
+	.include "data/maps/EcruteakGuardhouseEast/scripts.inc"
+
+	.include "data/maps/EcruteakGuardhouseWest/scripts.inc"
+
+	.include "data/maps/MahoganyGuardhouse/scripts.inc"
+
+	.include "data/maps/Route46Guardhouse/scripts.inc"
+
+	.include "data/maps/Kobe/scripts.inc"
+
+	.include "data/maps/VermilionPostOffice/scripts.inc"
+
+	.include "data/maps/CeladonPostOffice/scripts.inc"
+
+	.include "data/maps/SaffronPostOffice/scripts.inc"
+
+	.include "data/maps/CinnabarPostOffice/scripts.inc"
+
+	.include "data/maps/AzaleaPostOffice/scripts.inc"
+
+	.include "data/maps/GoldenrodPostOffice/scripts.inc"
+
+	.include "data/maps/EcruteakPostOffice/scripts.inc"
+
+	.include "data/maps/OlivinePostOffice/scripts.inc"
+
+	.include "data/maps/BlackthornPostOffice/scripts.inc"
+
+	.include "data/maps/Route17Guardhouse/scripts.inc"
+
+	.include "data/maps/CycleHillGuardhouse/scripts.inc"
+
+	.include "data/maps/CianwoodGuardhouse/scripts.inc"
+
+	.include "data/maps/ChallengeHouseRt19/scripts.inc"
+
+	.include "data/maps/ChallengeHouseMetroValley/scripts.inc"
+
+	.include "data/maps/ChallengeHouseRt10/scripts.inc"
+
+	.include "data/maps/ChallengeHouseRt39/scripts.inc"
+
+	.include "data/maps/ChallengeHouseCycleHill/scripts.inc"
+
+	.include "data/maps/ChallengeHouseLoR/scripts.inc"
+
+	.include "data/maps/ChallengeHouseIlex/scripts.inc"
+
+	.include "data/maps/UCGuardhouse/scripts.inc"
+
+	.include "data/maps/ChallengeHouseKantoFinal/scripts.inc"
+
+	.include "data/maps/ChallengeHouseJohtoFinal/scripts.inc"
+
+	.include "data/maps/SaffronGems/scripts.inc"
+
+	.include "data/maps/SaffronTrainStation/scripts.inc"
+
+	.include "data/maps/EcruteakMints/scripts.inc"
+
+	.include "data/maps/EcruteakOddities/scripts.inc"
+
+	.include "data/maps/BlackthornForms/scripts.inc"
+
+	.include "data/maps/KobeDeptRoof_2/scripts.inc"
+
+	.include "data/maps/KobeCliffsPokecenter/scripts.inc"
+
+	.include "data/maps/VioletIncense/scripts.inc"
+
+	.include "data/maps/GoldenrodStore/scripts.inc"
+
+	.include "data/maps/GoldenrodTrainStation/scripts.inc"
+
+	.include "data/maps/CwoodMansion/scripts.inc"
+
+	.include "data/maps/NP/scripts.inc"
+
+	.include "data/maps/RoA/scripts.inc"
+
+	.include "data/maps/WI1/scripts.inc"
+
+	.include "data/maps/JF/scripts.inc"
+
+	.include "data/maps/JT/scripts.inc"
+
+	.include "data/maps/SD/scripts.inc"
+
+	.include "data/maps/IP/scripts.inc"
+
+	.include "data/maps/WI2/scripts.inc"
+
+	.include "data/maps/JG8/scripts.inc"
+
+	.include "data/maps/JG2/scripts.inc"
+
+	.include "data/maps/JG9/scripts.inc"
+
+	.include "data/maps/JG6/scripts.inc"
+
+	.include "data/maps/JG7/scripts.inc"
+
+	.include "data/maps/JG1/scripts.inc"
+
+	.include "data/maps/JG5/scripts.inc"
+
+	.include "data/maps/JG3/scripts.inc"
+
+	.include "data/maps/JG4/scripts.inc"
+
+	.include "data/maps/VR/scripts.inc"
+
+	.include "data/maps/MTS/scripts.inc"
+
+	.include "data/maps/Mayor/scripts.inc"
+
+	.include "data/maps/DC1/scripts.inc"
+
+	.include "data/maps/DV1/scripts.inc"
+
+	.include "data/maps/DO1/scripts.inc"
+
+	.include "data/maps/DK1/scripts.inc"
+
+	.include "data/maps/DE1/scripts.inc"
+
+	.include "data/maps/DM1/scripts.inc"
+
+	.include "data/maps/DB1/scripts.inc"
+
+	.include "data/maps/DG1/scripts.inc"
+
+	.include "data/maps/DA1/scripts.inc"
+
+	.include "data/maps/DC2/scripts.inc"
+
+	.include "data/maps/DV2/scripts.inc"
+
+	.include "data/maps/DM2/scripts.inc"
+
+	.include "data/maps/DB2/scripts.inc"
+
+	.include "data/maps/DG2/scripts.inc"
+
+	.include "data/maps/DK2/scripts.inc"
+
+	.include "data/maps/DA2/scripts.inc"
+
+	.include "data/maps/DM3/scripts.inc"
+
+	.include "data/maps/DV3/scripts.inc"
+
+	.include "data/maps/DO3/scripts.inc"
+
+	.include "data/maps/DC3/scripts.inc"
+
+	.include "data/maps/DK3/scripts.inc"
+
+	.include "data/maps/DA3/scripts.inc"
+
+	.include "data/maps/DB3/scripts.inc"
+
+	.include "data/maps/DO2/scripts.inc"
+
+	.include "data/maps/WIDive/scripts.inc"
+
+	.include "data/maps/DO4/scripts.inc"
+
+	.include "data/maps/DG3/scripts.inc"
+
+	.include "data/maps/PP3/scripts.inc"
+
+	.include "data/maps/MM2/scripts.inc"
+
+	.include "data/maps/DD3/scripts.inc"
+
+	.include "data/maps/DE2/scripts.inc"
+
+	.include "data/maps/DE3/scripts.inc"
+
+	.include "data/maps/DE4/scripts.inc"
+
+	.include "data/maps/TRB2/scripts.inc"
+
+	.include "data/maps/TRB1/scripts.inc"
+
+	.include "data/maps/TRB3/scripts.inc"
+
+	.include "data/maps/TRB4/scripts.inc"
+
+	.include "data/maps/Army1/scripts.inc"
+
+	.include "data/maps/Navy1/scripts.inc"
+
+	.include "data/maps/Navy3/scripts.inc"
+
+	.include "data/maps/Navy2/scripts.inc"
+
+	.include "data/maps/Army3/scripts.inc"
+
+	.include "data/maps/ARMY2/scripts.inc"
+
+	.include "data/maps/Navy0/scripts.inc"
+
+	.include "data/maps/MM/scripts.inc"

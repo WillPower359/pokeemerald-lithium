@@ -39,6 +39,13 @@ MauvilleCity_EventScript_CitySign::
 	end
 
 MauvilleCity_EventScript_GymSign::
+	// Mauville Gym reset
+cleartrainerflag 0xbf   //Kirk
+cleartrainerflag 0xc2   //Shawn
+cleartrainerflag 0x143   //Ben
+cleartrainerflag 0x289   //Vivian
+cleartrainerflag 0x322   //Angelo
+//route reset
 	msgbox MauvilleCity_Text_GymSign, MSGBOX_SIGN
 	end
 

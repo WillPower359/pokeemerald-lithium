@@ -140,6 +140,160 @@ static const struct HealLocation sHealLocationsPokemonCenter[NUM_HEAL_LOCATIONS 
         .mapNum = MAP_NUM(MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F),
         DEFAULT_POKEMON_CENTER_COORDS,
     },
+	//kanto hook 
+	    [HEAL_LOCATION_PALLET_TOWN - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_PALLET_TOWN),
+        .mapNum = MAP_NUM(MAP_PALLET_TOWN),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		    [HEAL_LOCATION_VIRDIAN_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_VIRDIAN_CITY),
+        .mapNum = MAP_NUM(MAP_VIRDIAN_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		    [HEAL_LOCATION_PEWTER_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_PEWTER_CITY),
+        .mapNum = MAP_NUM(MAP_PEWTER_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		    [HEAL_LOCATION_ROUTE3 - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_ROUTE3),
+        .mapNum = MAP_NUM(MAP_ROUTE3),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		    [HEAL_LOCATION_CERULEAN_LAKE - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_CERULEAN_LAKE),
+        .mapNum = MAP_NUM(MAP_CERULEAN_LAKE),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+			    [HEAL_LOCATION_ROUTE25 - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_ROUTE25),
+        .mapNum = MAP_NUM(MAP_ROUTE25),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+			    [HEAL_LOCATION_VERMILION_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_VERMILION_CITY),
+        .mapNum = MAP_NUM(MAP_VERMILION_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+			    [HEAL_LOCATION_ROUTE10 - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_ROUTE10),
+        .mapNum = MAP_NUM(MAP_ROUTE10),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+				    [HEAL_LOCATION_CELADON_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_CELADON_CITY),
+        .mapNum = MAP_NUM(MAP_CELADON_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+					[HEAL_LOCATION_SAFFRON_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_SAFFRON_CITY),
+        .mapNum = MAP_NUM(MAP_SAFFRON_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+					[HEAL_LOCATION_LAVENDER_TOWN - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_LAVENDER_TOWN),
+        .mapNum = MAP_NUM(MAP_LAVENDER_TOWN),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+	
+	
+					[HEAL_LOCATION_FUCHSIA_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_FUCHSIA_CITY),
+        .mapNum = MAP_NUM(MAP_FUCHSIA_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+					[HEAL_LOCATION_CINNABAR_ISLAND - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_CINNABAR_ISLAND),
+        .mapNum = MAP_NUM(MAP_CINNABAR_ISLAND),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+	//johto
+		[HEAL_LOCATION_NEW_BARK_TOWN - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_NEW_BARK_TOWN),
+        .mapNum = MAP_NUM(MAP_NEW_BARK_TOWN),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_CHERRYGROVE_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_CHERRYGROVE_CITY),
+        .mapNum = MAP_NUM(MAP_CHERRYGROVE_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_VIOLET_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_VIOLET_CITY),
+        .mapNum = MAP_NUM(MAP_VIOLET_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_AZALEA_TOWN - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_AZALEA_TOWN),
+        .mapNum = MAP_NUM(MAP_AZALEA_TOWN),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_ROUTE32 - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_ROUTE32),
+        .mapNum = MAP_NUM(MAP_ROUTE32),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_GOLDENROD_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_GOLDENROD_CITY),
+        .mapNum = MAP_NUM(MAP_GOLDENROD_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_ECRUTEAK_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_ECRUTEAK_CITY),
+        .mapNum = MAP_NUM(MAP_ECRUTEAK_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_OLIVINE_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_OLIVINE_CITY),
+        .mapNum = MAP_NUM(MAP_OLIVINE_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_CIANWOOD_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_CIANWOOD_CITY),
+        .mapNum = MAP_NUM(MAP_CIANWOOD_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_KOBE - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_KOBE),
+        .mapNum = MAP_NUM(MAP_KOBE),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_MAHOGANY_TOWN - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_MAHOGANY_TOWN),
+        .mapNum = MAP_NUM(MAP_MAHOGANY_TOWN),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
+		[HEAL_LOCATION_BLACKTHORN_CITY - 1] =
+    {
+        .mapGroup = MAP_GROUP(MAP_BLACKTHORN_CITY),
+        .mapNum = MAP_NUM(MAP_BLACKTHORN_CITY),
+        DEFAULT_POKEMON_CENTER_COORDS,
+    },
 };
 
 #undef DEFAULT_POKEMON_CENTER_COORDS

@@ -11,6 +11,7 @@ MtPyre_6F_EventScript_Valerie::
 
 MtPyre_6F_EventScript_RegisterValerie::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox MtPyre_6F_Text_ValerieRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_VALERIE_1

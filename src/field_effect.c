@@ -39,6 +39,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/map_types.h"
+#include "constants/weather.h"
 
 #define subsprite_table(ptr) {.subsprites = ptr, .subspriteCount = (sizeof ptr) / (sizeof(struct Subsprite))}
 
@@ -2775,6 +2776,8 @@ static void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
     }
 }
 
+
+
 // Task data for Task_FieldMoveShowMonOutDoors
 #define tState       data[0]
 #define tWinHoriz    data[1]
@@ -3841,6 +3844,8 @@ static void FlyInFieldEffect_End(struct Task *task)
     }
 }
 
+
+
 #undef tState
 #undef tMonId
 #undef tBirdSpriteId
@@ -4174,6 +4179,8 @@ static void (*const sUseVsSeekerEffectFuncs[])(struct Task *task) = {
     UseVsSeeker_ResetPlayerGraphics,
     UseVsSeeker_CleanUpFieldEffect
 };
+
+
 
 u32 FldEff_UseVsSeeker(void)
 {

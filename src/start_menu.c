@@ -314,6 +314,12 @@ static void BuildStartMenuActions(void)
     {
         BuildMultiPartnerRoomStartMenu();
     }
+	//army navy hook
+	else if (FlagGet(FLAG_SYS_NOITEMS))
+{
+    BuildBattlePikeStartMenu();
+}
+//army navy hook
     else
     {
         if (DEBUG_OVERWORLD_MENU == TRUE && DEBUG_OVERWORLD_IN_MENU == TRUE)

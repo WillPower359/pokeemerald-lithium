@@ -1,0 +1,1795 @@
+NP_MapScripts::
+	.byte 0
+
+
+//ball check
+Debug_EventScript_BallNPCDebug::
+lock
+faceplayer										//
+//msgbox Financial_Text_Ultra, MSGBOX_DEFAULT
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_HEAVY_BALL		//
+special ChangePartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Guardhouse_Evenscripts_RightBall
+release
+end
+
+
+//FLAG_TEMP_A - checkpoint
+//FLAG_TEMP_B - checkpoint
+//FLAG_TEMP_E - node complete
+
+//VAR_TEMP_0 - temp
+//VAR_TEMP_1 - node open
+//VAR_TEMP_8 - rewards
+Eventscripts_RockNode::
+lock
+goto_if_eq VAR_TEMP_1, 1, Eventscripts_RockNodeStart
+msgbox NationalPark_Text_PickRock, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon										
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_HEAVY_BALL		//
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_RockNodeBegin
+	special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN	
+release
+end
+
+Eventscripts_RockNodeBegin:
+msgbox NationalPark_Text_StartRock, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 1				//node gate	
+goto Eventscripts_RockNodeStart
+
+
+Eventscripts_RockNodeStart:		
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_RockNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_RockNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN				//text to start
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_ROSE_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_DUSTY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_DUSTY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_DUSTY_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_RockNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_RockNode_CheckpointA:
+trainerbattle_no_intro TRAINER_RICKY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_RICKY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ROSE_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ROSE_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_RockNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_RockNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_LOLA_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_FERNANDO_5, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+
+//Water
+Eventscripts_WaterNode::
+lock
+goto_if_eq VAR_TEMP_1, 2, Eventscripts_WaterNodeStart
+msgbox NationalPark_Text_PickWater, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_DIVE_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_WaterNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_WaterNodeBegin:
+msgbox NationalPark_Text_StartWater, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 2
+goto Eventscripts_WaterNodeStart
+
+
+Eventscripts_WaterNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_WaterNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_WaterNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_LOLA_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_RICKY_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_WILTON_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_WILTON_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_WaterNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_WaterNode_CheckpointA:
+trainerbattle_no_intro TRAINER_WILTON_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_WINSTON_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_LOLA_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_BROOKE_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_WaterNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_WaterNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_BROOKE_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_THALIA_4, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+
+//Electric
+Eventscripts_ElectricNode::
+lock
+goto_if_eq VAR_TEMP_1, 3, Eventscripts_ElectricNodeStart
+msgbox NationalPark_Text_PickElectric, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_QUICK_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_ElectricNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_ElectricNodeBegin:
+msgbox NationalPark_Text_StartElectric, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 3
+goto Eventscripts_ElectricNodeStart
+
+
+Eventscripts_ElectricNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_ElectricNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_ElectricNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_BROOKE_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_WINSTON_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_WINSTON_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_STEVE_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_ElectricNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_ElectricNode_CheckpointA:
+trainerbattle_no_intro TRAINER_STEVE_4, Gymscripts_Text_NoComment
+
+trainerbattle_no_intro TRAINER_VALERIE_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_VALERIE_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_ElectricNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_ElectricNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_VALERIE_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_SAWYER_3, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+
+//Grass
+Eventscripts_GrassNode::
+lock
+goto_if_eq VAR_TEMP_1, 4, Eventscripts_GrassNodeStart
+msgbox NationalPark_Text_PickGrass, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_PARK_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_GrassNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_GrassNodeBegin:
+msgbox NationalPark_Text_StartGrass, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 4
+goto Eventscripts_GrassNodeStart
+
+
+Eventscripts_GrassNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_GrassNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_GrassNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_ABIGAIL_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CALVIN_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ETHAN_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ETHAN_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_GrassNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_GrassNode_CheckpointA:
+trainerbattle_no_intro TRAINER_JEFFREY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JEFFREY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CAMERON_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CAMERON_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_GrassNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_GrassNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_JACKI_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_GABRIELLE_3, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Dark
+Eventscripts_DarkNode::
+lock
+goto_if_eq VAR_TEMP_1, 5, Eventscripts_DarkNodeStart
+msgbox NationalPark_Text_PickDark, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_MOON_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_DarkNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_DarkNodeBegin:
+msgbox NationalPark_Text_StartDark, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 5
+goto Eventscripts_DarkNodeStart
+
+
+Eventscripts_DarkNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_DarkNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_DarkNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+
+trainerbattle_no_intro TRAINER_CAMERON_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_TIMOTHY_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CALVIN_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_DarkNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_DarkNode_CheckpointA:
+trainerbattle_no_intro TRAINER_ABIGAIL_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CALVIN_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_MARIA_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_MARIA_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_DarkNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_DarkNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_MARIA_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ISAIAH_3, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+
+
+
+
+//Psychic
+Eventscripts_PsychicNode::
+lock
+goto_if_eq VAR_TEMP_1, 6, Eventscripts_PsychicNodeStart
+msgbox NationalPark_Text_PickPsychic, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_DREAM_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_PsychicNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_PsychicNodeBegin:
+msgbox NationalPark_Text_StartPsychic, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 6
+goto Eventscripts_PsychicNodeStart
+
+
+Eventscripts_PsychicNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_PsychicNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_PsychicNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_KATELYN_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ELLIOT_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ELLIOT_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ELLIOT_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_PsychicNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_PsychicNode_CheckpointA:
+trainerbattle_no_intro TRAINER_KATELYN_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_BENJAMIN_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_KATELYN_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CYNDY_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_PsychicNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_PsychicNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_CYNDY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CYNDY_5, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+
+//Poison
+Eventscripts_PoisonNode::
+lock
+goto_if_eq VAR_TEMP_1, 7, Eventscripts_PoisonNodeStart
+msgbox NationalPark_Text_PickPoison, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_NEST_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_PoisonNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_PoisonNodeBegin:
+msgbox NationalPark_Text_StartPoison, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 7
+goto Eventscripts_PoisonNodeStart
+
+
+Eventscripts_PoisonNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_PoisonNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_PoisonNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_ANDRES_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ANDRES_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ANDRES_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CORY_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_PoisonNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_PoisonNode_CheckpointA:
+trainerbattle_no_intro TRAINER_CORY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CORY_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_PABLO_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_PABLO_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_PoisonNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_PoisonNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_PABLO_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_KIRA_AND_DAN_5, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Fire
+Eventscripts_FireNode::
+lock
+goto_if_eq VAR_TEMP_1, 8, Eventscripts_FireNodeStart
+msgbox NationalPark_Text_PickFire, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_SPORT_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_FireNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FireNodeBegin:
+msgbox NationalPark_Text_StartFire, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 8
+goto Eventscripts_FireNodeStart
+
+
+Eventscripts_FireNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_FireNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_FireNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_KAREN_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_WALTER_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_WALTER_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JERRY_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FireNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_FireNode_CheckpointA:
+trainerbattle_no_intro TRAINER_JERRY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JERRY_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ISABEL_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ISABEL_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FireNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FireNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_ISABEL_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_FERNANDO_3, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+
+//Ground
+Eventscripts_GroundNode::
+lock
+goto_if_eq VAR_TEMP_1, 9, Eventscripts_GroundNodeStart
+msgbox NationalPark_Text_PickGround, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_BEAST_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_GroundNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_GroundNodeBegin:
+msgbox NationalPark_Text_StartGround, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 9
+goto Eventscripts_GroundNodeStart
+
+
+Eventscripts_GroundNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_GroundNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_GroundNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_CINDY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_STEVE_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_TONY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_TONY_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_GroundNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_GroundNode_CheckpointA:
+trainerbattle_no_intro TRAINER_TONY_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_NOB_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CINDY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CINDY_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_GroundNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_GroundNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_CINDY_6, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ANNA_AND_MEG_4, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+//Flying
+Eventscripts_FlyingNode::
+lock
+goto_if_eq VAR_TEMP_1, 10, Eventscripts_FlyingNodeStart
+msgbox NationalPark_Text_PickFlying, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_FAST_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_FlyingNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FlyingNodeBegin:
+msgbox NationalPark_Text_StartFlying, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 10
+goto Eventscripts_FlyingNodeStart
+
+
+Eventscripts_FlyingNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_FlyingNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_FlyingNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_JACKSON_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JACKSON_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JACKSON_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JAMES_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FlyingNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_FlyingNode_CheckpointA:
+trainerbattle_no_intro TRAINER_JAMES_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JAMES_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_TRENT_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_TRENT_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FlyingNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FlyingNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_TRENT_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_KIRA_AND_DAN_4, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Bug
+Eventscripts_BugNode::
+lock
+goto_if_eq VAR_TEMP_1, 11, Eventscripts_BugNodeStart
+msgbox NationalPark_Text_PickBug, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_NET_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_BugNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_BugNodeBegin:
+msgbox NationalPark_Text_StartBug, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 11
+goto Eventscripts_BugNodeStart
+
+
+Eventscripts_BugNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_BugNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_BugNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_JESSICA_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_NOB_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_NOB_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_DALTON_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_BugNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_BugNode_CheckpointA:
+trainerbattle_no_intro TRAINER_DALTON_4, Gymscripts_Text_NoComment
+
+trainerbattle_no_intro TRAINER_JESSICA_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JESSICA_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_BugNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_BugNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_JACKI_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ANNA_AND_MEG_3, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Normal
+Eventscripts_NormalNode::
+lock
+goto_if_eq VAR_TEMP_1, 12, Eventscripts_NormalNodeStart
+msgbox NationalPark_Text_PickNormal, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_FRIEND_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_NormalNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_NormalNodeBegin:
+msgbox NationalPark_Text_StartNormal, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 12
+goto Eventscripts_NormalNodeStart
+
+
+Eventscripts_NormalNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_NormalNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_NormalNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_KOJI_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ROBERT_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_NICOLAS_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_NICOLAS_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_NormalNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_NormalNode_CheckpointA:
+trainerbattle_no_intro TRAINER_LYDIA_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ROBERT_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_LYDIA_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_LYDIA_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_NormalNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_NormalNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_CATHERINE_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ANNA_AND_MEG_5, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Ghost
+Eventscripts_GhostNode::
+lock
+goto_if_eq VAR_TEMP_1, 13, Eventscripts_GhostNodeStart
+msgbox NationalPark_Text_PickGhost, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_DUSK_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_GhostNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_GhostNodeBegin:
+msgbox NationalPark_Text_StartGhost, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 13
+goto Eventscripts_GhostNodeStart
+
+
+Eventscripts_GhostNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_GhostNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_GhostNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_MADELINE_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_BENJAMIN_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_BENJAMIN_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ISAIAH_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_GhostNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_GhostNode_CheckpointA:
+trainerbattle_no_intro TRAINER_MADELINE_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_DYLAN_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_MADELINE_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JENNY_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_GhostNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_GhostNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_JENNY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_AMY_AND_LIV_2, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Steel
+Eventscripts_SteelNode::
+lock
+goto_if_eq VAR_TEMP_1, 14, Eventscripts_SteelNodeStart
+msgbox NationalPark_Text_PickSteel, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_LUXURY_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_SteelNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_SteelNodeBegin:
+msgbox NationalPark_Text_StartSteel, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 14
+goto Eventscripts_SteelNodeStart
+
+
+Eventscripts_SteelNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_SteelNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_SteelNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+
+trainerbattle_no_intro TRAINER_WALTER_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_BERNIE_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_BERNIE_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_SteelNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_SteelNode_CheckpointA:
+trainerbattle_no_intro TRAINER_BERNIE_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ETHAN_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_JACKI_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_KAREN_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_SteelNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_SteelNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_KAREN_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_KIRA_AND_DAN_3, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+//Fighting
+Eventscripts_FightingNode::
+lock
+goto_if_eq VAR_TEMP_1, 15, Eventscripts_FightingNodeStart
+msgbox NationalPark_Text_PickFighting, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_LEVEL_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_FightingNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FightingNodeBegin:
+msgbox NationalPark_Text_StartFighting, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 15
+goto Eventscripts_FightingNodeStart
+
+
+Eventscripts_FightingNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_FightingNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_FightingNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_HALEY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ROBERT_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_LAO_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_LAO_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FightingNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_FightingNode_CheckpointA:
+trainerbattle_no_intro TRAINER_HALEY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_LAO_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_HALEY_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CRISTIN_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FightingNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FightingNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_CRISTIN_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_AMY_AND_LIV_6, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Fairy
+Eventscripts_FairyNode::
+lock
+goto_if_eq VAR_TEMP_1, 16, Eventscripts_FairyNodeStart
+msgbox NationalPark_Text_PickFairy, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_CHERISH_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_FairyNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FairyNodeBegin:
+msgbox NationalPark_Text_StartFairy, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 16
+goto Eventscripts_FairyNodeStart
+
+
+Eventscripts_FairyNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_FairyNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_FairyNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_DYLAN_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_NICOLAS_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_DIANA_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FairyNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_FairyNode_CheckpointA:
+trainerbattle_no_intro TRAINER_DYLAN_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_DIANA_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CATHERINE_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_FairyNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_FairyNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_DIANA_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_CATHERINE_5, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Ice
+Eventscripts_IceNode::
+lock
+goto_if_eq VAR_TEMP_1, 17, Eventscripts_IceNodeStart
+msgbox NationalPark_Text_PickIce, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_LURE_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_IceNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_IceNodeBegin:
+msgbox NationalPark_Text_StartIce, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 17
+goto Eventscripts_IceNodeStart
+
+
+Eventscripts_IceNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_IceNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_IceNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_ABIGAIL_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_MIGUEL_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_MIGUEL_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_MIGUEL_5, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_IceNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_IceNode_CheckpointA:
+trainerbattle_no_intro TRAINER_TIMOTHY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_TIMOTHY_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_SHELBY_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_SHELBY_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_IceNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_IceNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_SHELBY_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_GABRIELLE_5, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+//Dragon
+Eventscripts_DragonNode::
+lock
+goto_if_eq VAR_TEMP_1, 18, Eventscripts_DragonNodeStart
+msgbox NationalPark_Text_PickDragon, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+special ChooseMonForClassRibbon
+waitstate
+goto_if_ge VAR_0x8004, PARTY_SIZE, Decline_Dungeon
+ setvar VAR_0x8005, ITEM_LOVE_BALL
+special CheckSelectedPartyMonBall
+goto_if_eq VAR_RESULT, TRUE, Eventscripts_DragonNodeBegin
+special ShowSelectedMonName
+msgbox NationalPark_Text_NoMember, MSGBOX_SIGN
+release
+end
+
+Eventscripts_DragonNodeBegin:
+msgbox NationalPark_Text_StartDragon, MSGBOX_YESNO
+ compare VAR_RESULT, FALSE
+ goto_if_eq Decline_Dungeon
+ setvar VAR_TEMP_1, 18
+goto Eventscripts_DragonNodeStart
+
+
+Eventscripts_DragonNodeStart:
+checkflag FLAG_TEMP_B
+goto_if TRUE, Eventscripts_DragonNode_CheckpointB
+checkflag FLAG_TEMP_A
+goto_if TRUE, Eventscripts_DragonNode_CheckpointA
+msgbox NationalPark_Text_Start, MSGBOX_SIGN
+special StartPlayerTimer
+trainerbattle_no_intro TRAINER_EDWIN_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ISAIAH_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ERNEST_3, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ERNEST_4, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_A
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_DragonNode_CheckpointA
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+
+
+Eventscripts_DragonNode_CheckpointA:
+trainerbattle_no_intro TRAINER_EDWIN_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ERNEST_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_EDWIN_5, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ISAAC_3, Gymscripts_Text_NoComment
+setflag FLAG_TEMP_B
+  msgbox Gymscripts_Text_Break, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Eventscripts_DragonNode_CheckpointB
+msgbox Gymscripts_Text_TikTok, MSGBOX_SIGN
+release
+end
+
+Eventscripts_DragonNode_CheckpointB:
+msgbox Gymscripts_Text_BossWave, MSGBOX_SIGN
+trainerbattle_no_intro TRAINER_ISAAC_4, Gymscripts_Text_NoComment
+trainerbattle_no_intro TRAINER_ISAAC_5, Gymscripts_Text_NoComment
+msgbox Gymscripts_Text_SweetVictory, MSGBOX_SIGN
+clearflag FLAG_TEMP_A
+clearflag FLAG_TEMP_B
+goto Eventscripts_NationalPark_EndTimer
+
+
+
+//universal
+Eventscripts_NationalPark_EndTimer::
+setvar VAR_EXPEDITION_UTILITY, 0
+call_if_le VAR_RIVALRY, 16000, Dungeon_EventScripts_AddRival
+special EndPlayerTimer
+copyvar VAR_TEMP_0, VAR_RESULT
+buffernumberstring STR_VAR_1, VAR_TEMP_0
+msgbox Eventscripts_Text_EndTimer, MSGBOX_SIGN		//new text
+setflag FLAG_TEMP_19		//postmaster bypass
+call_if_le VAR_COURAGE, 16000, Dungeon_EventScripts_AddCourage
+goto_if_gt VAR_TEMP_0, 4680, NP_Eventscripts_End1
+goto_if_gt VAR_TEMP_0, 4070, NP_Eventscripts_End2
+goto_if_gt VAR_TEMP_0, 3080, NP_Eventscripts_End3
+goto_if_gt VAR_TEMP_0, 2675, NP_Eventscripts_End4
+goto_if_gt VAR_TEMP_0, 2330, NP_Eventscripts_End5
+goto_if_gt VAR_TEMP_0, 2025, NP_Eventscripts_End6
+goto_if_gt VAR_TEMP_0, 1760, NP_Eventscripts_End7
+goto_if_gt VAR_TEMP_0, 1500, NP_Eventscripts_End8
+goto_if_gt VAR_TEMP_0, 1270, NP_Eventscripts_End9
+addvar VAR_TEMP_3, 1								//national park special
+goto Eventscripts_End10
+
+NP_Eventscripts_End1:
+setvar VAR_TEMP_8, 1
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	//new text
+goto GetModifiedRewards
+
+NP_Eventscripts_End2:
+setvar VAR_TEMP_8, 2
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End3:
+setvar VAR_TEMP_8, 3
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End4:
+setvar VAR_TEMP_8, 4
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End5:
+setvar VAR_TEMP_8, 5
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End6:
+setvar VAR_TEMP_8, 6
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End7:
+setvar VAR_TEMP_8, 7
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End8:
+setvar VAR_TEMP_8, 8
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End9:
+setvar VAR_TEMP_8, 9
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Eventscripts_End10:
+setvar VAR_TEMP_8, 10
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox NationalPark_Text_GetScore, MSGBOX_DEFAULT	
+goto GetModifiedRewards
+
+NP_Routescripts_Check1:
+goto_if_set FLAG_TEMP_1, NP_Routescripts_RollTile
+return
+
+NP_Routescripts_Check2:
+goto_if_set FLAG_TEMP_2, NP_Routescripts_RollTile
+return
+
+NP_Routescripts_Check3:
+goto_if_set FLAG_TEMP_3, NP_Routescripts_RollTile
+return
+
+NP_Routescripts_Check4:
+goto_if_set FLAG_TEMP_4, NP_Routescripts_RollTile
+return
+
+NP_Routescripts_Check5:
+goto_if_set FLAG_TEMP_5, NP_Routescripts_RollTile
+return
+
+NP_Routescripts_Check6:
+goto_if_set FLAG_TEMP_6, NP_Routescripts_RollTile
+return
+
+NP_Routescripts_Check7:
+goto_if_set FLAG_TEMP_7, NP_Routescripts_RollTile
+return
+
+NP_Routescripts_Hunt1:
+setflag FLAG_TEMP_1
+return
+
+NP_Routescripts_Hunt2:
+setflag FLAG_TEMP_2
+return
+
+NP_Routescripts_Hunt3:
+setflag FLAG_TEMP_3
+return
+
+NP_Routescripts_Hunt4:
+setflag FLAG_TEMP_4
+return
+
+NP_Routescripts_Hunt5:
+setflag FLAG_TEMP_5
+return
+
+NP_Routescripts_Hunt6:
+setflag FLAG_TEMP_6
+return
+
+NP_Routescripts_Hunt7:
+setflag FLAG_TEMP_7
+return
+
+NP_Routescripts_WildHunt::
+msgbox Routescripts_Text_Wild2, MSGBOX_AUTOCLOSE
+call_if_eq VAR_TEMP_7, 1, NP_Routescripts_Hunt1
+call_if_eq VAR_TEMP_7, 2, NP_Routescripts_Hunt2
+call_if_eq VAR_TEMP_7, 3, NP_Routescripts_Hunt3
+call_if_eq VAR_TEMP_7, 4, NP_Routescripts_Hunt4
+call_if_eq VAR_TEMP_7, 5, NP_Routescripts_Hunt5
+call_if_eq VAR_TEMP_7, 6, NP_Routescripts_Hunt6
+call_if_eq VAR_TEMP_7, 7, NP_Routescripts_Hunt7
+goto NP_Routescripts_CheckRoll
+
+NP_Routescripts_CheckRoll:
+goto_if_unset FLAG_TEMP_1, NP_Routescripts_RollTile
+goto_if_unset FLAG_TEMP_2, NP_Routescripts_RollTile
+goto_if_unset FLAG_TEMP_3, NP_Routescripts_RollTile
+goto_if_unset FLAG_TEMP_4, NP_Routescripts_RollTile
+goto_if_unset FLAG_TEMP_5, NP_Routescripts_RollTile
+goto_if_unset FLAG_TEMP_6, NP_Routescripts_RollTile
+goto_if_unset FLAG_TEMP_7, NP_Routescripts_RollTile
+goto RoutescriptsNP_WildHunt_Legendary		//victory
+
+NP_Routescripts_RollTile:
+random 7
+copyvar VAR_TEMP_7, VAR_RESULT
+addvar VAR_TEMP_7, 1
+call_if_eq VAR_TEMP_7, 1, NP_Routescripts_Check1
+goto_if_eq VAR_TEMP_7, 2, NP_Routescripts_Check2
+goto_if_eq VAR_TEMP_7, 3, NP_Routescripts_Check3
+goto_if_eq VAR_TEMP_7, 4, NP_Routescripts_Check4
+goto_if_eq VAR_TEMP_7, 5, NP_Routescripts_Check5
+goto_if_eq VAR_TEMP_7, 6, NP_Routescripts_Check6
+goto_if_eq VAR_TEMP_7, 7, NP_Routescripts_Check7
+release
+end
+
+RoutescriptsNP_WildHunt_Legendary:
+random 18
+copyvar VAR_TEMP_D, VAR_RESULT
+call_if_eq VAR_TEMP_D, 1, RoutescriptsNP_WildHunt_LegendaryRock
+call_if_eq VAR_TEMP_D, 2, RoutescriptsNP_WildHunt_LegendaryElectric
+call_if_eq VAR_TEMP_D, 3, RoutescriptsNP_WildHunt_LegendaryFlying
+call_if_eq VAR_TEMP_D, 4, RoutescriptsNP_WildHunt_LegendaryFighting
+call_if_eq VAR_TEMP_D, 5, RoutescriptsNP_WildHunt_LegendaryGrass
+call_if_eq VAR_TEMP_D, 6, RoutescriptsNP_WildHunt_LegendaryDragon
+call_if_eq VAR_TEMP_D, 7, RoutescriptsNP_WildHunt_LegendaryDark
+call_if_eq VAR_TEMP_D, 8, RoutescriptsNP_WildHunt_LegendaryPsychic
+call_if_eq VAR_TEMP_D, 9, RoutescriptsNP_WildHunt_LegendaryFire
+call_if_eq VAR_TEMP_D, 10, RoutescriptsNP_WildHunt_LegendaryGround
+call_if_eq VAR_TEMP_D, 11, RoutescriptsNP_WildHunt_LegendaryFairy
+call_if_eq VAR_TEMP_D, 12, RoutescriptsNP_WildHunt_LegendaryWater
+call_if_eq VAR_TEMP_D, 13, RoutescriptsNP_WildHunt_LegendaryPoison
+call_if_eq VAR_TEMP_D, 14, RoutescriptsNP_WildHunt_LegendaryIce
+call_if_eq VAR_TEMP_D, 15, RoutescriptsNP_WildHunt_LegendarySteel
+call_if_eq VAR_TEMP_D, 16, RoutescriptsNP_WildHunt_LegendaryGhost
+call_if_eq VAR_TEMP_D, 17, RoutescriptsNP_WildHunt_LegendaryBug
+call_if_eq VAR_TEMP_D, 0, RoutescriptsNP_WildHunt_LegendaryNormal
+msgbox Routescripts_Text_Wild4, MSGBOX_AUTOCLOSE
+special GetLeadLevel
+special RandomWildBattle
+release
+end
+
+RoutescriptsNP_WildHunt_LegendaryRock:
+special RandLegendarySpeciesRock
+return
+
+RoutescriptsNP_WildHunt_LegendaryElectric:
+special RandLegendarySpeciesElectric
+return
+
+RoutescriptsNP_WildHunt_LegendaryFlying:
+special RandLegendarySpeciesFlying
+return
+
+RoutescriptsNP_WildHunt_LegendaryFighting:
+special RandLegendarySpeciesFighting
+return
+
+RoutescriptsNP_WildHunt_LegendaryGrass:
+special RandLegendarySpeciesGrass
+return
+
+RoutescriptsNP_WildHunt_LegendaryDragon:
+special RandLegendarySpeciesDragon
+return
+
+RoutescriptsNP_WildHunt_LegendaryDark:
+special RandLegendarySpeciesDark
+return
+
+RoutescriptsNP_WildHunt_LegendaryPsychic:
+special RandLegendarySpeciesPsychic
+return
+
+RoutescriptsNP_WildHunt_LegendaryFire:
+special RandLegendarySpeciesFire
+return
+
+RoutescriptsNP_WildHunt_LegendaryGround:
+special RandLegendarySpeciesGround
+return
+
+RoutescriptsNP_WildHunt_LegendaryFairy:
+special RandLegendarySpeciesFairy
+return
+
+RoutescriptsNP_WildHunt_LegendaryWater:
+special RandLegendarySpeciesWater
+return
+
+RoutescriptsNP_WildHunt_LegendaryPoison:
+special RandLegendarySpeciesPoison
+return
+
+RoutescriptsNP_WildHunt_LegendaryIce:
+special RandLegendarySpeciesIce
+return
+
+RoutescriptsNP_WildHunt_LegendarySteel:
+special RandLegendarySpeciesSteel
+return
+
+RoutescriptsNP_WildHunt_LegendaryGhost:
+special RandLegendarySpeciesGhost
+return
+
+RoutescriptsNP_WildHunt_LegendaryBug:
+special RandLegendarySpeciesBug
+return
+
+RoutescriptsNP_WildHunt_LegendaryNormal:
+special RandLegendarySpeciesNormal
+return
+
+NP_Eventscripts_SetDouble:
+setflag FLAG_DOUBLE_REWARDSFLAG
+return
+
+NP_Eventscripts_Master:
+finditem ITEM_MASTER_BALL
+return
+
+NP_Eventscripts_SetWild:
+goto_if_set FLAG_DAILY_FOUNTAIN, Decline_Dungeon
+setflag FLAG_DAILY_FOUNTAIN
+random 7
+copyvar VAR_TEMP_7, VAR_RESULT
+addvar VAR_TEMP_7, 1
+msgbox NationalPark_Text_Release, MSGBOX_DEFAULT
+return
+
+
+NP_Eventscripts_Fountain::
+lock
+goto_if_lt VAR_TEMP_3, 3, Decline_Dungeon
+call_if_gt VAR_TEMP_3, 2, NP_Eventscripts_SetWild
+call_if_gt VAR_TEMP_3, 3, NP_Eventscripts_SetDouble
+call_if_ge VAR_TEMP_3, 6, NP_Eventscripts_Master
+msgbox NationalPark_Text_Reach, MSGBOX_YESNO
+  compare VAR_RESULT, FALSE
+  goto_if_eq Decline_Dungeon
+buffernumberstring STR_VAR_2, VAR_TEMP_3
+msgbox NationalPark_Text_Feel, MSGBOX_DEFAULT
+copyvar VAR_TEMP_8, VAR_TEMP_3
+setvar VAR_TEMP_3, 0
+goto GetModifiedRewards
+
+
+NP_Eventscripts_FountainMan::
+lock
+faceplayer
+msgbox NationalPark_Text_FountainMan, MSGBOX_DEFAULT
+release
+end
+
+NationalPark_Text_FountainMan:
+.string "I love camping all over the park\n"
+.string "then coming back here to reflect.$"
+
+NationalPark_Text_GetScore:
+.string "You scored higher than {STR_VAR_2}\n trainers on the leaderboard.$"
+
+NationalPark_Text_NoMember:
+.string "{STR_VAR_1} is not a member.$"
+
+//fountain
+NationalPark_Text_Reach:
+.string "Reach into the fountain?$"
+
+NationalPark_Text_Release:
+.string "A unique pokemon settled \ninto the park.$"
+
+NationalPark_Text_Feel:
+.string "{STR_VAR_2} fish swim through your fingers.$"
+
+//node text
+NationalPark_Text_Start:
+.string "Let the games begin!$"
+
+
+
+NationalPark_Text_PickRock:
+.string "Sponsored by Kanto's Heavy Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartRock:
+.string "Welcome to the Heavy Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready to rock?$"
+
+NationalPark_Text_PickWater:
+.string "Sponsored by Kanto's Heavy Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartWater:
+.string "Welcome to the Dive Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready to ride the wave?$"
+
+
+NationalPark_Text_PickElectric:
+.string "Sponsored by Kanto's Quick Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartElectric:
+.string "Welcome to the Quick Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready to amp it up?$"
+
+NationalPark_Text_PickGrass:
+.string "Sponsored by Kanto's Park Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartGrass:
+.string "Welcome to the Park Club\n"
+.string "Challenge Node! Are you\p"
+.string "ready for some scenic competition?$"
+
+NationalPark_Text_PickDark:
+.string "Sponsored by Kanto's Moon Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartDark:
+.string "Welcome to the Moon Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready for the other side?$"
+
+NationalPark_Text_PickPsychic:
+.string "Sponsored by Kanto's Dream Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartPsychic:
+.string "Welcome to the Dive Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready for the illusion?$"
+
+NationalPark_Text_PickPoison:
+.string "Sponsored by Kanto's Nest Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartPoison:
+.string "Welcome to the Nest Club\n"
+.string "Challenge Node!\p"
+.string "Can you survive the hive?$"
+
+NationalPark_Text_PickFire:
+.string "Sponsored by Kanto's Sport Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartFire:
+.string "Welcome to the Sport Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready to blaze the competition?$"
+
+NationalPark_Text_PickGround:
+.string "Sponsored by Kanto's Beast Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartGround:
+.string "Welcome to the Beast Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready to go underground?$"
+
+//johto
+NationalPark_Text_PickFlying:
+.string "Sponsored by Johto's Fast Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartFlying:
+.string "Welcome to the Fast Club\n"
+.string "Challenge Node!\p"
+.string "Can you soar above the competition?$"
+
+NationalPark_Text_PickBug:
+.string "Sponsored by Johto's Net Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartBug:
+.string "Welcome to the Net Club\n"
+.string "Challenge Node!\p"
+.string "Can you ward off the swarm?$"
+
+NationalPark_Text_PickNormal:
+.string "Sponsored by Johto's Friend Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartNormal:
+.string "Welcome to the Friend Club\n"
+.string "Challenge Node!\p"
+.string "Want to battle the node?$"
+
+NationalPark_Text_PickGhost:
+.string "Sponsored by Johto's Dusk Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartGhost:
+.string "Welcome to the Dusk Club\n"
+.string "Challenge Node!\p"
+.string "Are you ready for a spooky spectacle?$"
+
+NationalPark_Text_PickSteel:
+.string "Sponsored by Johto's Luxury Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartSteel:
+.string "Welcome to the Luxury Club\n"
+.string "Challenge Node!\p"
+.string "Can you handle classy competition?$"
+
+NationalPark_Text_PickFighting:
+.string "Sponsored by Johto's Level Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartFighting:
+.string "Welcome to the Level Club\n"
+.string "Challenge Node!\p"
+.string "Ready for a brawl?$"
+
+NationalPark_Text_PickFairy:
+.string "Sponsored by Johto's Cherish Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartFairy:
+.string "Welcome to the Cherish Club\n"
+.string "Challenge Node!\p"
+.string "Battle amognst the stars?$"
+
+NationalPark_Text_PickIce:
+.string "Sponsored by Johto's Lure Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartIce:
+.string "Welcome to the Lure Club\n"
+.string "Challenge Node!\p"
+.string "Challenge the freezing foes?$"
+
+NationalPark_Text_PickDragon:
+.string "Sponsored by Johto's Love Club\n"
+.string "Present membership?$"
+
+NationalPark_Text_StartDragon:
+.string "Welcome to the Love Club\n"
+.string "Challenge Node!\p"
+.string "Battle the dragon hoarde?$"
+
+

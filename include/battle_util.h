@@ -188,6 +188,20 @@ enum SkyDropState
     SKY_DROP_STATUS_FREEZE_SLEEP,
 };
 
+//class system hook switchboard
+
+enum {
+    CLASS_DEFENDER,
+    CLASS_TACTICIAN,
+    CLASS_CHAMPION,
+    CLASS_DANCER,
+    CLASS_ENFORCER,
+    CLASS_WARLOCK,
+    NUM_CLASS_TYPES
+};
+//class system hook switchboard
+
+
 #define SKY_DROP_NO_TARGET 0xFF
 #define SKY_DROP_RELEASED_TARGET 0xFE
 
@@ -341,6 +355,7 @@ bool32 CanTargetPartner(u32 battlerAtk, u32 battlerDef);
 bool32 TargetFullyImmuneToCurrMove(u32 battlerAtk, u32 battlerDef);
 bool32 MoodyCantRaiseStat(u32 stat);
 bool32 MoodyCantLowerStat(u32 stat);
+bool8 HasClass(u32 battlerId, u8 classId);  //class system hook switchboard
 
 bool32 CanBeSlept(u32 battlerAtk, u32 battlerDef, u32 abilityDef, enum SleepClauseBlock isBlockedBySleepClause);
 bool32 CanBePoisoned(u32 battlerAtk, u32 battlerDef, u32 abilityAtk, u32 abilityDef);
@@ -383,6 +398,7 @@ u32 RestoreWhiteHerbStats(u32 battler);
 bool32 IsFutureSightAttackerInParty(u32 battlerAtk, u32 battlerDef, u32 move);
 bool32 HadMoreThanHalfHpNowDoesnt(u32 battler);
 void UpdateStallMons(void);
+u8 GetAveragePlayerPartyLevel(void);  //hook
 bool32 TryRestoreHPBerries(u32 battler, enum ItemCaseId caseId);
 
 #endif // GUARD_BATTLE_UTIL_H

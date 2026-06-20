@@ -59,6 +59,59 @@ Route118_EventScript_RouteSignMauville::
 Route118_EventScript_RouteSign119::
 	msgbox Route118_Text_RouteSign119, MSGBOX_SIGN
 	end
+	
+
+Route118_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route118_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+msgbox MayorsHouse_118Surf, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 4, PalletTown_Mayor
+call Route118_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route118_EventScript_Resetcall:
+cleartrainerflag 0x18e   //Perry
+cleartrainerflag 0x157   //Barny
+cleartrainerflag 0x198   //Chester
+cleartrainerflag 0xc4   //Dalton 1
+cleartrainerflag 0x158   //Wade
+cleartrainerflag 0x25   //Rose 1
+cleartrainerflag 0x2cb   //Deandre
+return
+
+
+Route118_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x18e   //Perry
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x157   //Barny
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x198   //Chester
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xc4   //Dalton 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x158   //Wade
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x25   //Rose 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2cb   //Deandre
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 4
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route118_EventScript_StevenTrigger0::
 	lockall
@@ -186,6 +239,7 @@ Route118_EventScript_Rose::
 
 Route118_EventScript_RegisterRose::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route118_Text_RoseRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_ROSE_1
@@ -217,6 +271,7 @@ Route118_EventScript_Dalton::
 
 Route118_EventScript_RegisterDalton::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route118_Text_DaltonRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_DALTON_1

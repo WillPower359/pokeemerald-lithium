@@ -79,6 +79,76 @@ Route114_EventScript_LanettesHouseSign::
 	msgbox Route114_Text_LanettesHouse, MSGBOX_SIGN
 	end
 
+Route114_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route114_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 7, PalletTown_Mayor
+call Route114_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+
+Route114_EventScript_Resetcall:
+cleartrainerflag 0x274   //Lenny
+cleartrainerflag 0x275   //Lucas 1
+cleartrainerflag 0xd6   //Shane
+cleartrainerflag 0x1d8   //Nancy
+cleartrainerflag 0x8f   //Steve 1
+cleartrainerflag 0xce   //Bernie 1
+cleartrainerflag 0x152   //Claude
+cleartrainerflag 0x156   //Nolan
+cleartrainerflag 0x2a7   //Tyra and Ivy
+cleartrainerflag 0x2c8   //Angelina
+cleartrainerflag 0x2ca   //Charlotte
+cleartrainerflag 0x2c9   //Kai
+//meteor falls
+cleartrainerflag 0x188   //Nicolas 1
+cleartrainerflag 0x2a9   //John and Jay 1
+return
+
+
+Route114_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x274   //Lenny
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x275   //Lucas 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xd6   //Shane
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1d8   //Nancy
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x8f   //Steve 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xce   //Bernie 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x152   //Claude
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x156   //Nolan
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2a7   //Tyra and Ivy
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2c8   //Angelina
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2ca   //Charlotte
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2c9   //Kai
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 7
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
+
+
 Route114_EventScript_Lenny::
 	trainerbattle_single TRAINER_LENNY, Route114_Text_LennyIntro, Route114_Text_LennyDefeat
 	msgbox Route114_Text_LennyPostBattle, MSGBOX_AUTOCLOSE
@@ -109,6 +179,7 @@ Route114_EventScript_Steve::
 
 Route114_EventScript_RegisterSteve::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route114_Text_SteveRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_STEVE_1
@@ -130,6 +201,7 @@ Route114_EventScript_Bernie::
 
 Route114_EventScript_RegisterBernie::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route114_Text_BernieRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_BERNIE_1

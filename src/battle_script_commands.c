@@ -67,6 +67,8 @@
 #include "config/battle.h"
 #include "data/battle_move_effects.h"
 
+#include "A File.h"
+
 // table to avoid ugly powing on gba (courtesy of doesnt)
 // this returns (i^2.5)/4
 // the quarters cancel so no need to re-quadruple them in actual calculation
@@ -1759,6 +1761,13 @@ static void AccuracyCheck(bool32 recalcDragonDarts, const u8 *nextInstr, const u
                                             GetBattlerAbility(battlerDef),
                                             holdEffectAtk,
                                             GetBattlerHoldEffect(battlerDef, TRUE));
+											
+			// Dancer class: -accuracy when attacking, +evasion when defending
+if (HasClass(gBattlerAttacker, CLASS_DANCER))
+    accuracy = accuracy * 75 / 100;  // 20% accuracy penalty
+
+if (HasClass(battlerDef, CLASS_DANCER))
+    accuracy = accuracy * 50 / 100;  // 50% evasion boost						
 
             if (!RandomPercentage(RNG_ACCURACY, accuracy))
             {
@@ -1855,6 +1864,24 @@ static void Cmd_ppreduce(void)
         if (gBattlerAttacker != gBattlerTarget && GetBattlerAbility(gBattlerTarget) == ABILITY_PRESSURE)
              ppToDeduct++;
     }
+
+
+    // class: warlock class: tactician PP hook
+
+
+    if (HasClass(gBattlerAttacker, CLASS_WARLOCK))
+    {
+        // Warlock does not consume PP
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
+
+    if (HasClass(gBattlerAttacker, CLASS_TACTICIAN))
+        ppToDeduct *= 2;
+
+
+    // class: warlock class: tactician PP hook
+
 
     if (!(gHitMarker & (HITMARKER_NO_PPDEDUCT | HITMARKER_NO_ATTACKSTRING)) && gBattleMons[gBattlerAttacker].pp[gCurrMovePos])
     {
@@ -2168,6 +2195,8 @@ static void Cmd_typecalc(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+
+
 static void Cmd_adjustdamage(void)
 {
     CMD_ARGS();
@@ -2253,11 +2282,38 @@ static void Cmd_adjustdamage(void)
             gLastUsedItem = gBattleMons[battlerDef].item;
             gBattleStruct->moveResultFlags[battlerDef] |= MOVE_RESULT_FOE_HUNG_ON;
         }
-        else if (B_AFFECTION_MECHANICS == TRUE && IsOnPlayerSide(battlerDef) && affectionScore >= AFFECTION_THREE_HEARTS)
-        {
-            if ((affectionScore == AFFECTION_FIVE_HEARTS && rand < 20)
-             || (affectionScore == AFFECTION_FOUR_HEARTS && rand < 15)
-             || (affectionScore == AFFECTION_THREE_HEARTS && rand < 10))
+ //       else if (B_AFFECTION_MECHANICS == TRUE && IsOnPlayerSide(battlerDef) && affectionScore >= AFFECTION_THREE_HEARTS)
+ //       {
+			
+        //    if ((affectionScore == AFFECTION_FIVE_HEARTS && rand < 20)
+        //     || (affectionScore == AFFECTION_FOUR_HEARTS && rand < 15)
+        //     || (affectionScore == AFFECTION_THREE_HEARTS && rand < 10))
+		
+				//class: champion/hero hook
+else if (B_AFFECTION_MECHANICS == TRUE && IsOnPlayerSide(battlerDef))
+{
+    u8 survivalChance = 0;
+
+    // Champion class always has a chance, even if no affection
+    if (HasClass(battlerDef, CLASS_CHAMPION))
+    {
+        survivalChance = 40;
+    }
+    else if (affectionScore == AFFECTION_FIVE_HEARTS)
+    {
+        survivalChance = 20;
+    }
+    else if (affectionScore == AFFECTION_FOUR_HEARTS)
+    {
+        survivalChance = 15;
+    }
+    else if (affectionScore == AFFECTION_THREE_HEARTS)
+    {
+        survivalChance = 10;
+    }
+
+    if (rand < survivalChance)
+		//class: champion/hero hook
             {
                 enduredHit = TRUE;
                 gBattleStruct->moveResultFlags[battlerDef] |= MOVE_RESULT_FOE_ENDURED_AFFECTION;
@@ -4941,7 +4997,7 @@ static void Cmd_getexp(void)
     {
     case 0: // check if should receive exp at all
         if (IsOnPlayerSide(gBattlerFainted)
-            || IsAiVsAiBattle()
+//            || IsAiVsAiBattle()				//specatator mode hook - allow exp
             || !BattleTypeAllowsExp())
         {
             gBattleScripting.getexpState = 6; // goto last case
@@ -7596,6 +7652,52 @@ static void Cmd_getswitchedmondata(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+//ascension hook
+void ApplyAscensionStats(struct BattlePokemon *dst, struct Pokemon *mon, u8 level)
+{
+    u8 hasAscension = GetMonData(mon, MON_DATA_MARINE_RIBBON, NULL);
+if (!hasAscension)
+    return;
+
+    const struct SpeciesInfo *info = &gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)];
+    u16 total = info->baseHP + info->baseAttack + info->baseDefense +
+                info->baseSpeed + info->baseSpAttack + info->baseSpDefense;
+    const u8 maxStat = 255;
+
+    if (total == 0)
+        return;
+
+    float scale = 700.0f / total;
+    u8 nature = GetNature(mon);
+    s8 natureMod;
+    u8 iv, ev;
+
+    #define APPLY(statId, baseField, dstField)                                       \
+    iv = GetMonData(mon, MON_DATA_##statId##_IV);                                \
+    ev = GetMonData(mon, MON_DATA_##statId##_EV);                                \
+    natureMod = 0;                                                               \
+    if (gNaturesInfo[nature].statUp == STAT_##statId)                            \
+        natureMod = 1;                                                           \
+    else if (gNaturesInfo[nature].statDown == STAT_##statId)                     \
+        natureMod = -1;                                                          \
+    dst->dstField = CalcScaledStat(STAT_##statId,                                \
+        min((u16)(info->baseField * scale + 0.5f), maxStat),                     \
+        iv, ev, level, natureMod, FALSE)
+
+APPLY(ATK,    baseAttack,   attack);
+APPLY(DEF,    baseDefense,  defense);
+APPLY(SPEED,  baseSpeed,    speed);
+APPLY(SPATK,  baseSpAttack, spAttack);
+APPLY(SPDEF,  baseSpDefense, spDefense);
+    #undef APPLY
+	
+    // Apply HP subsidy to Defense and Sp. Def
+    u16 hpSubsidy = (u16)(((scale - 1.0f) / 2.0f) * info->baseHP + 0.5f);
+    dst->defense += hpSubsidy;
+    dst->spDefense += hpSubsidy;
+}
+//ascension hook
+
 static void Cmd_switchindataupdate(void)
 {
     CMD_ARGS(u8 battler);
@@ -7613,7 +7715,24 @@ static void Cmd_switchindataupdate(void)
 
     for (i = 0; i < sizeof(struct BattlePokemon); i++)
         monData[i] = gBattleResources->bufferB[battler][4 + i];
-
+    // ascension hook
+    {
+        struct Pokemon *party = GetBattlerParty(battler);
+        u8 slot = gBattlerPartyIndexes[battler];
+		ApplyAscensionStats(&gBattleMons[battler], &party[slot], GetMonData(&party[slot], MON_DATA_LEVEL));
+    }
+	// Defender hook: Mark defender on switch-in
+{
+    struct Pokemon *party = GetBattlerParty(battler);      
+    u8 slot = gBattlerPartyIndexes[battler];
+    if (HasClass(battler, CLASS_DEFENDER))
+    {
+        u32 side = GetBattlerSide(battler);
+        gSideTimers[side].defenderTimer = 1;
+        gSideTimers[side].defenderTarget = battler;
+    }
+}
+    // ascension hook
     // Edge case: the sent out pokemon has 0 HP. This should never happen.
     if (!IsBattlerAlive(battler))
     {
@@ -8190,6 +8309,8 @@ static void SetDmgHazardsBattlescript(u8 battler, u8 multistringId)
         gBattlescriptCurrInstr = BattleScript_DmgHazardsOnFaintedBattler;
 }
 
+
+
 bool32 DoSwitchInAbilities(u32 battler)
 {
     return (TryPrimalReversion(battler)
@@ -8197,6 +8318,7 @@ bool32 DoSwitchInAbilities(u32 battler)
          || (gBattleWeather & B_WEATHER_ANY && HasWeatherEffect() && AbilityBattleEffects(ABILITYEFFECT_ON_WEATHER, battler, 0, 0, 0))
          || (gFieldStatuses & STATUS_FIELD_TERRAIN_ANY && AbilityBattleEffects(ABILITYEFFECT_ON_TERRAIN, battler, 0, 0, 0)));
 }
+
 
 static void UpdateSentMonFlags(u32 battler)
 {
@@ -8372,7 +8494,7 @@ static bool32 DoSwitchInEffectsForBattler(u32 battler)
             if (TryClearIllusion(i, ABILITYEFFECT_ON_SWITCHIN))
                 return TRUE;
         }
-
+	
         gDisableStructs[battler].stickyWebDone = FALSE;
         gDisableStructs[battler].spikesDone = FALSE;
         gDisableStructs[battler].toxicSpikesDone = FALSE;
@@ -8447,12 +8569,45 @@ static void Cmd_switchineffects(void)
         }
         break;
     default:
-        UpdateSentMonFlags(battler);
+        UpdateSentMonFlags(battler);		
+//        if (!DoSwitchInEffectsForBattler(battler))
+//            gBattlescriptCurrInstr = cmd->nextInstr;		
+				//class: enforcer hook
+				
+      if (HasClass(battler, CLASS_ENFORCER)
+         && !gSpecialStatuses[battler].switchInAbilityDone)
+        {
+            gSpecialStatuses[battler].switchInAbilityDone = TRUE;
+            gBattlerAttacker = battler;
+
+            u32 side = BATTLE_OPPOSITE(GetBattlerPosition(battler)) & BIT_SIDE;
+            u32 targetLeft = GetBattlerAtPosition(side);
+            u32 targetRight = GetBattlerAtPosition(side + BIT_FLANK);
+
+            // Apply stat drops silently or trigger animation for each
+            if (IsBattlerAlive(targetLeft))
+            {
+                gBattlerTarget = targetLeft;
+                BattleScriptPushCursorAndCallback(BattleScript_EnforcerActivates);
+                return;
+            }
+            if (IsBattlerAlive(targetRight))
+            {
+                gBattlerTarget = targetRight;
+                BattleScriptPushCursorAndCallback(BattleScript_EnforcerActivates);
+                return;
+            }
+
+            // Fall through if no targets alive
+        }
         if (!DoSwitchInEffectsForBattler(battler))
-            gBattlescriptCurrInstr = cmd->nextInstr;
+            gBattlescriptCurrInstr = cmd->nextInstr;		
+//class: enforcer hook
         break;
-    }
-}
+	}
+}	
+    
+
 
 static void Cmd_trainerslidein(void)
 {
@@ -8807,7 +8962,30 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
         const struct TrainerMon *party = GetTrainerPartyFromId(trainerId);
         if (party == NULL)
             return 20;
-        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
+//        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
+//levelizer hook
+if (FlagGet(FLAG_FORCE_LEVEL))
+{
+    lastMonLevel = GetAveragePlayerPartyLevel();
+
+    if (FlagGet(FLAG_HEROIC_LEVEL))
+        lastMonLevel = (lastMonLevel * 5) / 4;
+    
+    if (FlagGet(FLAG_MASTER_LEVEL))
+        lastMonLevel = (lastMonLevel * 6) / 4;
+	
+}
+else
+{
+    lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
+}
+
+    if (lastMonLevel > MAX_LEVEL)
+            lastMonLevel = MAX_LEVEL;
+		
+	if (lastMonLevel > 50)		//money cap heroic hook
+    lastMonLevel = 50;
+//levelizer hook
         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
@@ -8817,6 +8995,21 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
         else
             moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * trainerMoney;
     }
+//just appended
+if (FlagGet(FLAG_HEROIC_LEVEL))
+{
+    // multiply by 3/2 with friendly rounding
+    moneyReward = (moneyReward * 3 + 1) / 2;
+}	
+//end just appended
+
+//modifier hook
+if (FlagGet(FLAG_MODIFIER_ITEMS))
+{
+    // multiply by 3/2 with friendly rounding
+    moneyReward = (moneyReward * 3 + 1) / 2;
+}
+//modifier hook
 
     return moneyReward;
 }
@@ -13366,13 +13559,13 @@ static void Cmd_counterdamagecalculator(void)
         && sideAttacker != sideTarget
         && gBattleMons[gProtectStructs[gBattlerAttacker].physicalBattlerId].hp)
     {
-        gBattleStruct->moveDamage[gBattlerTarget] = gProtectStructs[gBattlerAttacker].physicalDmg * 2;
+//        gBattleStruct->moveDamage[gBattlerTarget] = gProtectStructs[gBattlerAttacker].physicalDmg * 2;
 
         if (IsAffectedByFollowMe(gBattlerAttacker, sideTarget, gCurrentMove))
             gBattlerTarget = gSideTimers[sideTarget].followmeTarget;
         else
             gBattlerTarget = gProtectStructs[gBattlerAttacker].physicalBattlerId;
-
+ gBattleStruct->moveDamage[gBattlerTarget] = gProtectStructs[gBattlerAttacker].physicalDmg * 2;			//defender hook
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
     else
@@ -13393,12 +13586,13 @@ static void Cmd_mirrorcoatdamagecalculator(void)
         && sideAttacker != sideTarget
         && gBattleMons[gProtectStructs[gBattlerAttacker].specialBattlerId].hp)
     {
-        gBattleStruct->moveDamage[gBattlerTarget] = gProtectStructs[gBattlerAttacker].specialDmg * 2;
+//        gBattleStruct->moveDamage[gBattlerTarget] = gProtectStructs[gBattlerAttacker].specialDmg * 2;
 
         if (IsAffectedByFollowMe(gBattlerAttacker, sideTarget, gCurrentMove))
             gBattlerTarget = gSideTimers[sideTarget].followmeTarget;
         else
             gBattlerTarget = gProtectStructs[gBattlerAttacker].specialBattlerId;
+	 gBattleStruct->moveDamage[gBattlerTarget] = gProtectStructs[gBattlerAttacker].specialDmg * 2;  //defender hook
 
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
@@ -16990,6 +17184,10 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
 
         *expAmount = value + 1;
     }
+//Modifier exp hook
+    if (FlagGet(FLAG_MODIFIER_MONS) && *expAmount > 0)
+        *expAmount = (*expAmount * 3 + 1) / 2;
+//Modifier exp hook
 }
 
 void BS_ItemRestoreHP(void)

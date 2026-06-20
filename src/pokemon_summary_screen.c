@@ -1842,12 +1842,31 @@ void ExtractMonSkillStatsData(struct Pokemon *mon, struct PokeSummary *sum)
         sum->mintNature = GetMonData(mon, MON_DATA_HIDDEN_NATURE);
         sum->currentHP = GetMonData(mon, MON_DATA_HP);
         sum->maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+		
+		//ascension hook
+		if (GetMonData(mon, MON_DATA_MARINE_RIBBON, NULL))
+{
+    struct BattlePokemon temp;
+    u8 level = GetMonData(mon, MON_DATA_LEVEL);
+    memset(&temp, 0, sizeof(temp));
+    ApplyAscensionStats(&temp, mon, level);
+
+    sum->atk    = temp.attack;
+    sum->def    = temp.defense;
+    sum->spatk  = temp.spAttack;
+    sum->spdef  = temp.spDefense;
+    sum->speed  = temp.speed;
+}
+else
+{
+	//ascension hook
         sum->atk = GetMonData(mon, MON_DATA_ATK);
         sum->def = GetMonData(mon, MON_DATA_DEF);
         sum->spatk = GetMonData(mon, MON_DATA_SPATK);
         sum->spdef = GetMonData(mon, MON_DATA_SPDEF);
         sum->speed = GetMonData(mon, MON_DATA_SPEED);
     }
+	}
     else
     {
         sum->nature = GetNature(mon);
@@ -3738,25 +3757,70 @@ static void PrintHeldItemName(void)
     PrintTextOnWindowWithFont(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_HELD_ITEM), text, x, 1, 0, 0, fontId);
 }
 
+//static void PrintRibbonCount(void)
+//{
+//    const u8 *text;
+//    int x;
+
+//    if (sMonSummaryScreen->summary.ribbonCount == 0)
+//    {
+//        text = gText_None;
+//    }
+//    else
+//    {
+//        ConvertIntToDecimalStringN(gStringVar1, sMonSummaryScreen->summary.ribbonCount, STR_CONV_MODE_RIGHT_ALIGN, 2);
+//        StringExpandPlaceholders(gStringVar4, gText_RibbonsVar1);
+//        text = gStringVar4;
+//    }
+
+//    x = GetStringCenterAlignXOffset(FONT_NORMAL, text, 70) + 6;
+//    PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT), text, x, 1, 0, 0);
+//}
+
+//class system display hook
+static const u8 sText_ClassGuardian[] = _("Guardian");
+static const u8 sText_ClassHunter[]   = _("Hunter");
+static const u8 sText_ClassHero[]     = _("Hero");
+static const u8 sText_ClassDancer[]   = _("Dancer");
+static const u8 sText_ClassEnforcer[] = _("Enforcer");
+static const u8 sText_ClassWarlock[]  = _("Warlock");
+
+static const u8 *GetMonClassText(struct Pokemon *mon)
+{
+    if (GetMonData(mon, MON_DATA_LAND_RIBBON, NULL))     // 26
+        return sText_ClassGuardian;
+    if (GetMonData(mon, MON_DATA_SKY_RIBBON, NULL))      // 27
+        return sText_ClassHunter;
+    if (GetMonData(mon, MON_DATA_COUNTRY_RIBBON, NULL))  // 28
+        return sText_ClassHero;
+    if (GetMonData(mon, MON_DATA_NATIONAL_RIBBON, NULL)) // 29
+        return sText_ClassDancer;
+    if (GetMonData(mon, MON_DATA_EARTH_RIBBON, NULL))    // 30
+        return sText_ClassEnforcer;
+    if (GetMonData(mon, MON_DATA_WORLD_RIBBON, NULL))    // 31
+        return sText_ClassWarlock;
+
+    return gText_None;
+}
+
 static void PrintRibbonCount(void)
 {
-    const u8 *text;
+    const u8 *classText;
+    u8 *txtPtr;
     int x;
 
-    if (sMonSummaryScreen->summary.ribbonCount == 0)
-    {
-        text = gText_None;
-    }
-    else
-    {
-        ConvertIntToDecimalStringN(gStringVar1, sMonSummaryScreen->summary.ribbonCount, STR_CONV_MODE_RIGHT_ALIGN, 2);
-        StringExpandPlaceholders(gStringVar4, gText_RibbonsVar1);
-        text = gStringVar4;
-    }
+    classText = GetMonClassText(&sMonSummaryScreen->currentMon);
+    txtPtr = StringCopy(gStringVar4, classText);
 
-    x = GetStringCenterAlignXOffset(FONT_NORMAL, text, 70) + 6;
-    PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT), text, x, 1, 0, 0);
+    if (classText != gText_None
+     && GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_MARINE_RIBBON, NULL)) // 25 ascended
+        StringCopy(txtPtr, COMPOUND_STRING("+"));
+
+    x = GetStringCenterAlignXOffset(FONT_NORMAL, gStringVar4, 70) + 6;
+    PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT), gStringVar4, x, 1, 0, 0);
 }
+
+//class system display hook
 
 static void BufferStat(u8 *dst, u8 statIndex, u32 stat, u32 strId, u32 n)
 {
@@ -3889,7 +3953,14 @@ static void PrintExpPointsNextLevel(void)
     int x;
     u32 expToNextLevel;
 
-    ConvertIntToDecimalStringN(gStringVar1, sum->exp, STR_CONV_MODE_RIGHT_ALIGN, 7);
+    //ConvertIntToDecimalStringN(gStringVar1, sum->exp, STR_CONV_MODE_RIGHT_ALIGN, 7);
+	//KOs hook
+u8 cool = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_COOL);
+u8 sheen = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_SHEEN);
+u32 koCount = (sheen * 256) + cool;
+
+ConvertIntToDecimalStringN(gStringVar1, koCount, STR_CONV_MODE_RIGHT_ALIGN, 5); 
+	//KOs hook
     x = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar1, 42) + 2;
     PrintTextOnWindow(windowId, gStringVar1, x, 1, 0, 0);
 

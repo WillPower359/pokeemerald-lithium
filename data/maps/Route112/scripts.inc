@@ -52,6 +52,43 @@ Route112_EventScript_MtChimneySign::
 	msgbox Route112_Text_MtChimneySign, MSGBOX_SIGN
 	end
 
+Route112_JynxReset::
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route112_Routescripts_JynxChallenging
+cleartrainerflag 0x272   //Brice
+cleartrainerflag 0x273   //Trent 1
+cleartrainerflag 0xd5   //Larry
+cleartrainerflag 0x1d7   //Carol
+cleartrainerflag 0x2ea   //Bryant
+cleartrainerflag 0x2eb   //Shayla
+setflag FLAG_TEMP_18
+setvar VAR_TEMP_8, 0
+msgbox PalletTown_JynxKiss, MSGBOX_SIGN
+release
+end
+
+
+Route112_Routescripts_JynxChallenging:
+checktrainerflag 0x272   //Brice
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0x273   //Trent 1
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0xd5   //Larry
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0x1d7   //Carol
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0x2ea   //Bryant
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0x2eb   //Shayla
+   call_if TRUE, RouteScripts_JynxIncrement
+goto_if_eq VAR_TEMP_8, 0, Routescripts_JynxNoLove
+copyvar VAR_0x8005, VAR_TEMP_8
+msgbox Routescripts_Text_JinxHand, MSGBOX_SIGN
+clearflag FLAG_TEMP_18
+goto Routescripts_HiddenLoot_Machine
+
 Route112_EventScript_RouteSignLavaridge::
 	msgbox Route112_Text_RouteSignLavaridge, MSGBOX_SIGN
 	end
@@ -75,6 +112,7 @@ Route112_EventScript_Trent::
 
 Route112_EventScript_RegisterTrent::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route112_Text_TrentRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_TRENT_1

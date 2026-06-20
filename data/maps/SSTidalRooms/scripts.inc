@@ -17,6 +17,20 @@ SSTidalRooms_EventScript_ExplainSnatch::
 	msgbox SSTidalRooms_Text_ExplainSnatch, MSGBOX_DEFAULT
 	release
 	end
+	
+	SSTidalRooms_EventScript_RouteReset::
+	cleartrainerflag 0x126   //Colton
+cleartrainerflag 0xff   //Micah
+cleartrainerflag 0x100   //Thomas
+cleartrainerflag 0x281   //Lea and Jed
+cleartrainerflag 0x8a   //Garret
+cleartrainerflag 0x77   //Naomi
+cleartrainerflag 0x1ee   //Phillip
+cleartrainerflag 0x1ef   //Leonard
+	msgbox SSTidalRooms_Text_Lifevest, MSGBOX_DEFAULT
+	release
+	end
+	
 
 SSTidalRooms_EventScript_Bed::
 	lockall
@@ -172,4 +186,8 @@ SSTidalRooms_Text_ExplainSnatch:
 	.string "SNATCH steals the beneficial effects\n"
 	.string "of certain moves before they can be\l"
 	.string "used by a foe or ally.$"
+	
+	SSTidalRooms_Text_Lifevest:
+	.string "It's a lifevest. Your enemies will\n"
+		.string "need it more than you.$"
 

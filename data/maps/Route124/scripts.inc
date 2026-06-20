@@ -9,6 +9,60 @@ Route124_OnTransition:
 Route124_EventScript_HuntersHouseSign::
 	msgbox Route124_Text_HuntersHouse, MSGBOX_SIGN
 	end
+	
+Route124_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route124_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 20, PalletTown_Mayor			//new
+call Route124_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route124_EventScript_Resetcall:
+cleartrainerflag 0x9f   //Spencer
+cleartrainerflag 0xa0   //Roland
+cleartrainerflag 0x1c1   //Jenny 1
+cleartrainerflag 0x1c2   //Grace
+cleartrainerflag 0xae   //Chad
+cleartrainerflag 0x2af   //Lila And Roy 1
+cleartrainerflag 0xf   //Declan
+cleartrainerflag 0x253   //Isabella
+return
+
+
+
+Route124_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x9f   //Spencer
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0xa0   //Roland
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x1c1   //Jenny 1
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x1c2   //Grace
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0xae   //Chad
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x2af   //Lila And Roy 1
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0xf   //Declan
+   call_if FALSE, RouteMod_EventScript_Increment 
+checktrainerflag 0x253   //Isabella
+   call_if FALSE, RouteMod_EventScript_Increment 
+goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 4
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route124_EventScript_Spencer::
 	trainerbattle_single TRAINER_SPENCER, Route124_Text_SpencerIntro, Route124_Text_SpencerDefeat
@@ -30,6 +84,7 @@ Route124_EventScript_Jenny::
 
 Route124_EventScript_RegisterJenny::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route124_Text_JennyRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_JENNY_1
@@ -80,6 +135,7 @@ Route124_EventScript_Roy::
 
 Route124_EventScript_RegisterRoy::
 	msgbox Route124_Text_LilaRoyRegister, MSGBOX_DEFAULT
+		giveitem ITEM_TRAINER_CREST
 	register_matchcall TRAINER_LILA_AND_ROY_1
 	release
 	end

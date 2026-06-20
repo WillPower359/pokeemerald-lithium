@@ -16,7 +16,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .catchRate = 45,
         .expYield = 62,
         .evYield_Attack = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -268,7 +268,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .catchRate = 45,
         .expYield = 62,
         .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -523,7 +523,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .expYield = 62,
         .evYield_Speed = 1,
         .evYield_SpDefense = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -2533,6 +2533,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sFlappleTeachableLearnset,
         .formSpeciesIdTable = sFlappleFormSpeciesIdTable,
         .formChangeTable = sFlappleFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_HYDRAPPLE})
     },
 
 #if P_GIGANTAMAX_FORMS
@@ -2656,6 +2657,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sAppletunTeachableLearnset,
         .formSpeciesIdTable = sAppletunFormSpeciesIdTable,
         .formChangeTable = sAppletunFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_HYDRAPPLE})
     },
 
 #if P_GIGANTAMAX_FORMS
@@ -2842,6 +2844,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         )
         .levelUpLearnset = sHydrappleLevelUpLearnset,
         .teachableLearnset = sHydrappleTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_APPLIN})
     },
 #endif //P_GEN_9_CROSS_EVOS
 #endif //P_FAMILY_APPLIN
@@ -3477,6 +3480,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sToxtricityAmpedTeachableLearnset,
         .formSpeciesIdTable = sToxtricityFormSpeciesIdTable,
         .formChangeTable = sToxtricityAmpedFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_TOXTRICITY_LOW_KEY}),
     },
 
 #if P_GIGANTAMAX_FORMS
@@ -3596,6 +3600,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sToxtricityLowKeyTeachableLearnset,
         .formSpeciesIdTable = sToxtricityFormSpeciesIdTable,
         .formChangeTable = sToxtricityAmpedFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_TOXTRICITY_AMPED}),
     },
 
 #if P_GIGANTAMAX_FORMS
@@ -7199,6 +7204,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sKubfuTeachableLearnset,
         .evolutions = EVOLUTION({EVO_SCRIPT_TRIGGER, 0, SPECIES_URSHIFU_SINGLE_STRIKE},
                                 {EVO_SCRIPT_TRIGGER, 1, SPECIES_URSHIFU_RAPID_STRIKE},
+								{EVO_ITEM, ITEM_UPGRADE, SPECIES_URSHIFU_RAPID_STRIKE},
                                 {EVO_ITEM, ITEM_SCROLL_OF_DARKNESS, SPECIES_URSHIFU_SINGLE_STRIKE},
                                 {EVO_ITEM, ITEM_SCROLL_OF_WATERS,   SPECIES_URSHIFU_RAPID_STRIKE}),
     },
@@ -7268,6 +7274,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sUrshifuSingleStrikeTeachableLearnset,
         .formSpeciesIdTable = sUrshifuFormSpeciesIdTable,
         .formChangeTable = sUrshifuSingleStrikeFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_URSHIFU_RAPID_STRIKE})
     },
 
 #if P_GIGANTAMAX_FORMS
@@ -7395,6 +7402,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sUrshifuRapidStrikeTeachableLearnset,
         .formSpeciesIdTable = sUrshifuFormSpeciesIdTable,
         .formChangeTable = sUrshifuRapidStrikeFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_URSHIFU_SINGLE_STRIKE})
     },
 
 #if P_GIGANTAMAX_FORMS
@@ -7920,6 +7928,8 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sCalyrexLevelUpLearnset,
         .teachableLearnset = sCalyrexTeachableLearnset,
         .formSpeciesIdTable = sCalyrexFormSpeciesIdTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_ICE_STONE, SPECIES_CALYREX_ICE},
+		{EVO_ITEM, ITEM_DUSK_STONE, SPECIES_CALYREX_SHADOW}),
     },
 
 #if P_FUSION_FORMS
@@ -7989,6 +7999,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sCalyrexIceLevelUpLearnset,
         .teachableLearnset = sCalyrexIceTeachableLearnset,
         .formSpeciesIdTable = sCalyrexFormSpeciesIdTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_CALYREX_SHADOW}),
     },
 
     [SPECIES_CALYREX_SHADOW] =
@@ -8057,6 +8068,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sCalyrexShadowLevelUpLearnset,
         .teachableLearnset = sCalyrexShadowTeachableLearnset,
         .formSpeciesIdTable = sCalyrexFormSpeciesIdTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_CALYREX_ICE}),
     },
 #endif //P_FUSION_FORMS
 #endif //P_FAMILY_CALYREX

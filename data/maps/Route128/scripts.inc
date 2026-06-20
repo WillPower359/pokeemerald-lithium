@@ -184,6 +184,7 @@ Route128_EventScript_Isaiah::
 
 Route128_EventScript_RegisterIsaiah::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route128_Text_IsaiahRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_ISAIAH_1
@@ -205,6 +206,7 @@ Route128_EventScript_Katelyn::
 
 Route128_EventScript_RegisterKatelyn::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route128_Text_KatelynRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_KATELYN_1
@@ -240,6 +242,58 @@ Route128_EventScript_Carlee::
 	trainerbattle_single TRAINER_CARLEE, Route128_Text_CarleeIntro, Route128_Text_CarleeDefeat
 	msgbox Route128_Text_CarleePostBattle, MSGBOX_AUTOCLOSE
 	end
+
+Route128_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route128_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 1, PalletTown_Mayor
+call Route128_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route128_EventScript_Resetcall:
+cleartrainerflag 0x178   //Isaiah 1
+cleartrainerflag 0x182   //Katelyn 1
+cleartrainerflag 0x29e   //Alexa
+cleartrainerflag 0x29f   //Ruben
+cleartrainerflag 0x2a1   //Wayne
+cleartrainerflag 0x242   //Harrison
+cleartrainerflag 0x1d0   //Carlee
+return
+
+
+
+Route128_EventScript_Challenging:
+//route 128
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x178   //Isaiah 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x182   //Katelyn 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x29e   //Alexa
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x29f   //Ruben
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2a1   //Wayne
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x242   //Harrison
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1d0   //Carlee
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 4
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route128_Text_ArchieWhatHappened:
 	.string "ARCHIE: What happened…\n"

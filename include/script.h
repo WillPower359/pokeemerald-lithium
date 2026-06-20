@@ -61,6 +61,7 @@ const u8 *GetRamScript(u8 objectId, const u8 *script);
 bool32 ValidateSavedRamScript(void);
 u8 *GetSavedRamScriptIfValid(void);
 void InitRamScript_NoObjectEvent(u8 *script, u16 scriptSize);
+void SetVarSimple(u16 varId, u16 value); //Wild & Shiny Hook
 
 // srccmd.h
 void SetMovingNpcId(u16 npcId);
@@ -173,5 +174,10 @@ static inline void Script_CheckEffectInstrumentedCallNative(void (*func)(struct 
     if (Script_IsAnalyzingEffects() && (((uintptr_t)func) & 0xE000000) != 0xA000000)
         Script_GotoBreak_Internal();
 }
-
+// Wild & Shiny Hook
+void VarSetSimple(u16 id, u16 value);
+u16 VarGet(u16 id);
 #endif // GUARD_SCRIPT_H
+
+
+

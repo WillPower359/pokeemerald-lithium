@@ -266,6 +266,15 @@ LavaridgeTown_EventScript_TownSign::
 	end
 
 LavaridgeTown_EventScript_GymSign::
+cleartrainerflag 0xc9   //Cole
+cleartrainerflag 0xcb   //Axle
+cleartrainerflag 0xcd   //Keegan
+cleartrainerflag 0x28a   //Danielle
+cleartrainerflag 0x288   //Gerald
+cleartrainerflag 0xcc   //Jace
+cleartrainerflag 0xca   //Jeff
+cleartrainerflag 0x1f5   //Eli
+
 	msgbox LavaridgeTown_Text_GymSign, MSGBOX_SIGN
 	end
 

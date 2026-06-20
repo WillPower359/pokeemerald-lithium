@@ -685,5 +685,11 @@ extern const u8 EventScript_LostSignal[];
 extern const u8 EventScript_TooDark[];
 extern const u8 EventScript_MovedTooFast[];
 
+//weather hooks
+extern const u8 EventScript_UseRainDance[];
+extern const u8 EventScript_UseSunnyDay[];
+extern const u8 EventScript_UseSandstorm[];
+extern const u8 EventScript_UseHail[];
+
 
 #endif // GUARD_EVENT_SCRIPTS_H

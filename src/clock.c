@@ -104,3 +104,61 @@ void StartWallClock(void)
     SetMainCallback2(CB2_StartWallClock);
     gMain.savedCallback = ReturnFromStartWallClock;
 }
+
+// stock hook
+#define STOCK_PRICE_START   65000
+#define STOCK_PRICE_END     45000
+
+// 6-hour window
+#define STOCK_WINDOW        (6 * 3600)   // 21600 sec
+
+void UpdateStockPrice(void)
+{
+    u32 daySec =
+          gLocalTime.hours * 3600
+        + gLocalTime.minutes * 60
+        + gLocalTime.seconds;
+
+    // Seconds since start of current 6-hour block
+    u32 t = daySec % STOCK_WINDOW;
+
+    u32 delta = STOCK_PRICE_START - STOCK_PRICE_END;
+    u32 drop  = (u64)t * delta / STOCK_WINDOW;
+    u32 price = STOCK_PRICE_START - drop;
+
+    VarSet(VAR_STOCK_PRICE, price);
+}
+
+
+u32 GetFinancialDayCount(void)
+{
+    u32 day = gLocalTime.days;
+
+    VarSet(VAR_TEMP_0, day);
+    return day;
+}
+
+
+//challenge timer
+static u32 sPlayerTimerStart = 0;
+static bool8 sPlayerTimerActive = FALSE;
+
+void StartPlayerTimer(void)
+{
+    sPlayerTimerStart = gMain.vblankCounter1;
+    sPlayerTimerActive = TRUE;
+}
+
+void EndPlayerTimer(void)
+{
+    if (!sPlayerTimerActive)
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+
+    u32 elapsed = gMain.vblankCounter1 - sPlayerTimerStart;
+    gSpecialVar_Result = elapsed / 60;
+    sPlayerTimerActive = FALSE;
+}
+

@@ -1987,6 +1987,10 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
 
 u16 MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u32 level)
 {
+	    // Ascension hook: prevent level-up learnsets
+    if (GetMonData(mon, MON_DATA_MARINE_RIBBON, NULL))
+        return MOVE_NONE;
+	// Ascension hook: prevent level-up learnsets
     u32 retVal = MOVE_NONE;
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
@@ -2171,6 +2175,7 @@ u8 GetBoxMonGender(struct BoxPokemon *boxMon)
     case MON_GENDERLESS:
         return gSpeciesInfo[species].genderRatio;
     }
+
 
     if (gSpeciesInfo[species].genderRatio > (personality & 0xFF))
         return MON_FEMALE;
@@ -5301,6 +5306,12 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
         if (mod > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP)
             // 50% increase, rounding down
             mod = (150 * mod) / 100;
+			
+// Modifier friendship boost
+if (mod > 0 && FlagGet(FLAG_MODIFIER_DAMAGE))
+    mod *= 2;   // double positive friendship gains on hard mode
+// Modifier friendship boost
+
 
         friendship += mod;
         if (mod > 0)
@@ -5360,8 +5371,8 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
 
     for (i = 0; i < NUM_STATS; i++)
     {
-        if (totalEVs >= currentEVCap)
-            break;
+//        if (totalEVs >= currentEVCap)   //uncapping 510 EV limit
+//            break;
 
         if (CheckPartyHasHadPokerus(mon, 0))
             multiplier = 2;
@@ -5410,6 +5421,33 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
 
         if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
             evIncrease *= 2;
+		
+//EV Modifier hook
+        if (FlagGet(FLAG_MODIFIER_STATS))  // your master
+        {
+            switch (i)
+            {
+            case STAT_HP:    if (FlagGet(FLAG_STATS_HP))  evIncrease += 2; break;
+            case STAT_ATK:   if (FlagGet(FLAG_STATS_ATK)) evIncrease += 2; break;
+            case STAT_DEF:   if (FlagGet(FLAG_STATS_DEF)) evIncrease += 2; break;
+            case STAT_SPATK: if (FlagGet(FLAG_STATS_SPA)) evIncrease += 2; break;
+            case STAT_SPDEF: if (FlagGet(FLAG_STATS_SPD)) evIncrease += 2; break;
+            case STAT_SPEED: if (FlagGet(FLAG_STATS_SPE)) evIncrease += 2; break;
+            }
+        }
+
+        // ... existing cap checks
+        if (totalEVs + (s16)evIncrease > currentEVCap)
+            evIncrease = ((s16)evIncrease + currentEVCap) - (totalEVs + evIncrease);
+
+        if (evs[i] + (s16)evIncrease > MAX_PER_STAT_EVS)
+        {
+            int val1 = (s16)evIncrease + MAX_PER_STAT_EVS;
+            int val2 = evs[i] + evIncrease;
+            evIncrease = val1 - val2;
+        }
+//EV Modifier hook
+
 
         if (totalEVs + (s16)evIncrease > currentEVCap)
             evIncrease = ((s16)evIncrease + currentEVCap) - (totalEVs + evIncrease);
@@ -5622,73 +5660,79 @@ static const u16 sUniversalMoves[] =
 u8 CanLearnTeachableMove(u16 species, u16 move)
 {
     if (species == SPECIES_EGG)
-    {
         return FALSE;
-    }
-    else if (species == SPECIES_MEW)
-    {
-        switch (move)
-        {
-        case MOVE_BADDY_BAD:
-        case MOVE_BOUNCY_BUBBLE:
-        case MOVE_BUZZY_BUZZ:
-        case MOVE_DRAGON_ASCENT:
-        case MOVE_FLOATY_FALL:
-        case MOVE_FREEZY_FROST:
-        case MOVE_GLITZY_GLOW:
-        case MOVE_RELIC_SONG:
-        case MOVE_SAPPY_SEED:
-        case MOVE_SECRET_SWORD:
-        case MOVE_SIZZLY_SLIDE:
-        case MOVE_SPARKLY_SWIRL:
-        case MOVE_SPLISHY_SPLASH:
-        case MOVE_VOLT_TACKLE:
-        case MOVE_ZIPPY_ZAP:
-            return FALSE;
-        default:
-            return TRUE;
-        }
-    }
-    else
-    {
-        u32 i, j;
-        const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
-        for (i = 0; i < ARRAY_COUNT(sUniversalMoves); i++)
-        {
-            if (sUniversalMoves[i] == move)
-            {
-                if (!gSpeciesInfo[species].tmIlliterate)
-                {
-                    if (move == MOVE_TERA_BLAST && GET_BASE_SPECIES_ID(species) == SPECIES_TERAPAGOS)
-                        return FALSE;
-                    if (GET_BASE_SPECIES_ID(species) == SPECIES_PYUKUMUKU && (move == MOVE_HIDDEN_POWER || move == MOVE_RETURN || move == MOVE_FRUSTRATION))
-                        return FALSE;
-                    return TRUE;
-                }
-                else
-                {
-                    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
-
-                    if (P_TM_LITERACY < GEN_6)
-                        return FALSE;
-
-                    for (j = 0; j < MAX_LEVEL_UP_MOVES && learnset[j].move != LEVEL_UP_MOVE_END; j++)
-                    {
-                        if (learnset[j].move == move)
-                            return TRUE;
-                    }
-                    return FALSE;
-                }
-            }
-        }
-        for (i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
-        {
-            if (teachableLearnset[i] == move)
-                return TRUE;
-        }
-        return FALSE;
-    }
+    
+    return TRUE;
 }
+//{
+//    if (species == SPECIES_EGG)
+//    {
+//        return FALSE;
+//    }
+//    else if (species == SPECIES_MEW)
+//    {
+//        switch (move)
+//        {
+//        case MOVE_BADDY_BAD:
+//        case MOVE_BOUNCY_BUBBLE:
+//        case MOVE_BUZZY_BUZZ:
+//        case MOVE_DRAGON_ASCENT:
+//       case MOVE_FLOATY_FALL:
+//        case MOVE_FREEZY_FROST:
+//        case MOVE_GLITZY_GLOW:
+//        case MOVE_RELIC_SONG:
+//        case MOVE_SAPPY_SEED:
+//        case MOVE_SECRET_SWORD:
+//        case MOVE_SIZZLY_SLIDE:
+//        case MOVE_SPARKLY_SWIRL:
+//        case MOVE_SPLISHY_SPLASH:
+//        case MOVE_VOLT_TACKLE:
+//        case MOVE_ZIPPY_ZAP:
+//            return FALSE;
+//        default:
+//            return TRUE;
+//        }
+//    }
+//    else
+//    {
+//        u32 i, j;
+//        const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
+//        for (i = 0; i < ARRAY_COUNT(sUniversalMoves); i++)
+//        {
+//            if (sUniversalMoves[i] == move)
+//            {
+//                if (!gSpeciesInfo[species].tmIlliterate)
+//                {
+//                    if (move == MOVE_TERA_BLAST && GET_BASE_SPECIES_ID(species) == SPECIES_TERAPAGOS)
+//                        return FALSE;
+//                    if (GET_BASE_SPECIES_ID(species) == SPECIES_PYUKUMUKU && (move == MOVE_HIDDEN_POWER || move == MOVE_RETURN || move == MOVE_FRUSTRATION))
+//                        return FALSE;
+//                    return TRUE;
+//                }
+//                else
+//                {
+//                    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+//
+//                    if (P_TM_LITERACY < GEN_6)
+//                        return FALSE;
+//
+//                    for (j = 0; j < MAX_LEVEL_UP_MOVES && learnset[j].move != LEVEL_UP_MOVE_END; j++)
+//                    {
+//                        if (learnset[j].move == move)
+//                            return TRUE;
+//                    }
+//                    return FALSE;
+//                }
+//            }
+//        }
+//        for (i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
+//        {
+//            if (teachableLearnset[i] == move)
+//                return TRUE;
+//        }
+//        return FALSE;
+//    }
+//}
 
 u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
 {
@@ -5696,6 +5740,7 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
+	bool8 isAscended = GetMonData(mon, MON_DATA_MARINE_RIBBON, NULL);		//ascension hook
     const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
     int i, j, k;
 
@@ -5711,7 +5756,9 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
 
         moveLevel = learnset[i].level;
 
-        if (moveLevel <= level)
+        //if (moveLevel <= level)
+			if (moveLevel <= level || isAscended)		//ascension hook
+
         {
             for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != learnset[i].move; j++)
                 ;
@@ -5749,6 +5796,7 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, 0);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
+	bool8 isAscended = GetMonData(mon, MON_DATA_MARINE_RIBBON, NULL);		//ascension hook
     const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
     int i, j, k;
 
@@ -5767,7 +5815,8 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 
         moveLevel = learnset[i].level;
 
-        if (moveLevel <= level)
+        //if (moveLevel <= level)
+		if (moveLevel <= level || isAscended)		//ascension hook
         {
             for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != learnset[i].move; j++)
                 ;
@@ -5981,7 +6030,8 @@ bool8 IsMoveHM(u16 move)
     while (sHMMoves[i] != HM_MOVES_END)
     {
         if (sHMMoves[i++] == move)
-            return TRUE;
+//            return TRUE;
+		return FALSE;  //HM override
     }
     return FALSE;
 }

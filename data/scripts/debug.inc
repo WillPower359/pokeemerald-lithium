@@ -136,19 +136,282 @@ Debug_EventScript_Text_OffensiveIVs:
 Debug_EventScript_Text_DefensiveIVs:
 	.string "HP IVs: {STR_VAR_1}, DEF IVs: {STR_VAR_2}, SPDEF IVs: {STR_VAR_3}$"
 
+//nuz buddy
+Debug_HelpScript_None:
+msgbox Nuz_Text_None, MSGBOX_DEFAULT
+release
+end
+
+Debug_HelpScript_ScaleWild:
+addvar VAR_TEMP_1, 5
+return
+
+//1
+Debug_HelpScript_Nuz1:
+buffernumberstring STR_VAR_1, 2
+msgbox Nuz_Text_Next, MSGBOX_DEFAULT
+msgbox Nuz_Text_Pick, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Debug_HelpScript_Nuz1Wild
+checkitem ITEM_TRAINER_CREST 2
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 2
+special ChooseStarter
+special ClearStarterSpecies
+msgbox Nuz_Text_Buffer, MSGBOX_DEFAULT
+setflag FLAG_NUZLOCK2
+special AveragePlayerParty
+release
+end
+
+Debug_HelpScript_Nuz1Wild:
+buffernumberstring STR_VAR_1, 5
+msgbox Nuz_Text_Wild, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+checkitem ITEM_TRAINER_CREST 5
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 5
+setflag FLAG_NUZLOCK2
+random 1475
+copyvar VAR_TEMP_0, VAR_RESULT
+addvar VAR_TEMP_0, 1
+special GetLeadLevel
+call_if_le VAR_TEMP_1, 95, Debug_HelpScript_ScaleWild
+special RandomWildBattle
+release
+end
+
+//2
+Debug_HelpScript_Nuz2:
+buffernumberstring STR_VAR_1, 3
+msgbox Nuz_Text_Next, MSGBOX_DEFAULT
+msgbox Nuz_Text_Pick, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Debug_HelpScript_Nuz2Wild
+checkitem ITEM_TRAINER_CREST 3
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 3
+special ChooseStarter
+special ClearStarterSpecies
+msgbox Nuz_Text_Buffer, MSGBOX_DEFAULT
+setflag FLAG_NUZLOCK3
+special AveragePlayerParty
+release
+end
+
+Debug_HelpScript_Nuz2Wild:
+buffernumberstring STR_VAR_1, 6
+msgbox Nuz_Text_Wild, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+checkitem ITEM_TRAINER_CREST 6
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 6
+setflag FLAG_NUZLOCK3
+random 1475
+copyvar VAR_TEMP_0, VAR_RESULT
+addvar VAR_TEMP_0, 1
+special GetLeadLevel
+call_if_le VAR_TEMP_1, 95, Debug_HelpScript_ScaleWild
+special RandomWildBattle
+release
+end
+
+//3
+Debug_HelpScript_Nuz3:
+buffernumberstring STR_VAR_1, 6
+msgbox Nuz_Text_Next, MSGBOX_DEFAULT
+msgbox Nuz_Text_Pick, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Debug_HelpScript_Nuz3Wild
+checkitem ITEM_TRAINER_CREST 6
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 6
+special ChooseStarter
+special ClearStarterSpecies
+msgbox Nuz_Text_Buffer, MSGBOX_DEFAULT
+setflag FLAG_NUZLOCK4
+special AveragePlayerParty
+release
+end
+
+Debug_HelpScript_Nuz3Wild:
+buffernumberstring STR_VAR_1, 9
+msgbox Nuz_Text_Wild, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+checkitem ITEM_TRAINER_CREST 9
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 9
+setflag FLAG_NUZLOCK4
+random 1475
+copyvar VAR_TEMP_0, VAR_RESULT
+addvar VAR_TEMP_0, 1
+special GetLeadLevel
+call_if_le VAR_TEMP_1, 95, Debug_HelpScript_ScaleWild
+special RandomWildBattle
+release
+end
+
+//4
+Debug_HelpScript_Nuz4:
+buffernumberstring STR_VAR_1, 8
+msgbox Nuz_Text_Next, MSGBOX_DEFAULT
+msgbox Nuz_Text_Pick, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Debug_HelpScript_Nuz4Wild
+checkitem ITEM_TRAINER_CREST 8
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 8
+special ChooseStarter
+special ClearStarterSpecies
+msgbox Nuz_Text_Buffer, MSGBOX_DEFAULT
+clearflag FLAG_NUZLOCK1
+clearflag FLAG_NUZLOCK2
+clearflag FLAG_NUZLOCK3
+clearflag FLAG_NUZLOCK4
+special AveragePlayerParty
+msgbox Nuz_Text_Reset, MSGBOX_DEFAULT
+release
+end
+
+Debug_HelpScript_Nuz4Wild:
+buffernumberstring STR_VAR_1, 11
+msgbox Nuz_Text_Wild, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+checkitem ITEM_TRAINER_CREST 11
+goto_if_eq VAR_RESULT, FALSE, Class_Eventscripts_NotEnough
+removeitem ITEM_TRAINER_CREST 11
+clearflag FLAG_NUZLOCK1
+clearflag FLAG_NUZLOCK2
+clearflag FLAG_NUZLOCK3
+clearflag FLAG_NUZLOCK4
+msgbox Nuz_Text_Reset, MSGBOX_DEFAULT
+random 1475
+copyvar VAR_TEMP_0, VAR_RESULT
+addvar VAR_TEMP_0, 1
+special GetLeadLevel
+special RandomWildBattle
+release
+end
+
 Debug_EventScript_Script_1::
+lock
+goto_if_set FLAG_NUZLOCK4, Debug_HelpScript_Nuz4
+goto_if_set FLAG_NUZLOCK3, Debug_HelpScript_Nuz3
+goto_if_set FLAG_NUZLOCK2, Debug_HelpScript_Nuz2
+goto_if_set FLAG_NUZLOCK1, Debug_HelpScript_Nuz1
+msgbox Nuz_Text_Start, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+msgbox Nuz_Text_Cost, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+checkitem ITEM_MYSTERY_SEAL
+goto_if_eq VAR_RESULT, FALSE, Debug_HelpScript_None
+removeitem ITEM_MYSTERY_SEAL
+special SendWholePartyToPC
+special ChooseStarter
+special ClearStarterSpecies
+buffernumberstring STR_VAR_1, 2
+msgbox Nuz_Text_Next, MSGBOX_DEFAULT
+setflag FLAG_NUZLOCK1
 	release
 	end
 
+//game stats
 Debug_EventScript_Script_2::
+lock
+msgbox Debug_Text_Stats, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+buffernumberstring STR_VAR_1, VAR_HONOR
+buffernumberstring STR_VAR_2, VAR_COURAGE
+buffernumberstring STR_VAR_3, VAR_MASTERY
+msgbox Debug_Text_MainStats, MSGBOX_DEFAULT
+buffernumberstring STR_VAR_1, VAR_EXPEDITION_KANTO
+buffernumberstring STR_VAR_2, VAR_EXPEDITION_JOHTO
+buffernumberstring STR_VAR_3, VAR_EXPEDITION_HOENN
+msgbox Host_Text_Expedition, MSGBOX_DEFAULT
+buffernumberstring STR_VAR_1, VAR_RIVALRY
+buffernumberstring STR_VAR_3, VAR_STREET_CREDIT
+msgbox Debug_Text_OtherStats, MSGBOX_DEFAULT
 	release
 	end
+
+//abridge kanto
+Debug_HelpScript_No:
+msgbox Abridge_Text_No, MSGBOX_DEFAULT
+release
+end
 
 Debug_EventScript_Script_3::
+lock
+goto_if_set FLAG_AUTO_KANTO, Decline_Dungeon
+msgbox Abridge_Text_Ask, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+msgbox Abridge_Text_Tell, MSGBOX_DEFAULT
+setvar VAR_TEMP_B, 0
+call_if_set FLAG_BADGE_ROCK, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_WATER, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_ELECTRIC, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_GRASS, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_PSYCHIC, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_DARK, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_POISON, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_GROUND, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_FIRE, PalletScripts_IncrementB
+buffernumberstring STR_VAR_1, VAR_TEMP_B
+buffernumberstring STR_VAR_2, VAR_EXPEDITION_KANTO
+buffernumberstring STR_VAR_3, VAR_MASTERY
+msgbox Abridge_Text_Read, MSGBOX_DEFAULT
+goto_if_lt VAR_TEMP_B, 3, Debug_HelpScript_No
+goto_if_lt VAR_EXPEDITION_KANTO, 10, Debug_HelpScript_No
+goto_if_lt VAR_MASTERY, 10, Debug_HelpScript_No
+msgbox Abridge_Text_Confirm, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+setflag FLAG_BADGE_ROCK
+setflag FLAG_BADGE_WATER
+setflag FLAG_BADGE_ELECTRIC
+setflag FLAG_BADGE_GRASS
+setflag FLAG_BADGE_PSYCHIC
+setflag FLAG_BADGE_DARK
+setflag FLAG_BADGE_POISON
+setflag FLAG_BADGE_GROUND
+setflag FLAG_BADGE_FIRE
+setflag FLAG_AUTO_KANTO
+msgbox Abridge_Text_Kanto, MSGBOX_DEFAULT
 	release
 	end
 
+//abridge johto
 Debug_EventScript_Script_4::
+lock
+goto_if_set FLAG_AUTO_JOHTO, Decline_Dungeon
+msgbox Abridge_Text_Ask, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+msgbox Abridge_Text_Tell, MSGBOX_DEFAULT
+setvar VAR_TEMP_B, 0
+call_if_set FLAG_BADGE_FLYING, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_BUG, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_NORMAL, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_GHOST, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_STEEL, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_FAIRY, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_FIGHTING, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_ICE, PalletScripts_IncrementB
+call_if_set FLAG_BADGE_DRAGON, PalletScripts_IncrementB
+buffernumberstring STR_VAR_1, VAR_TEMP_B
+buffernumberstring STR_VAR_2, VAR_EXPEDITION_JOHTO
+buffernumberstring STR_VAR_3, VAR_MASTERY
+msgbox Abridge_Text_Read, MSGBOX_DEFAULT
+goto_if_lt VAR_TEMP_B, 3, Debug_HelpScript_No
+goto_if_lt VAR_EXPEDITION_JOHTO, 10, Debug_HelpScript_No
+goto_if_lt VAR_MASTERY, 10, Debug_HelpScript_No
+msgbox Abridge_Text_Confirm, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+setflag FLAG_BADGE_FLYING
+setflag FLAG_BADGE_BUG
+setflag FLAG_BADGE_NORMAL
+setflag FLAG_BADGE_GHOST
+setflag FLAG_BADGE_STEEL
+setflag FLAG_BADGE_FAIRY
+setflag FLAG_BADGE_FIGHTING
+setflag FLAG_BADGE_ICE
+setflag FLAG_BADGE_DRAGON
+setflag FLAG_AUTO_JOHTO
+msgbox Abridge_Text_Johto, MSGBOX_DEFAULT
 	release
 	end
 

@@ -17,6 +17,7 @@ Route107_EventScript_Tony::
 Route107_EventScript_TonyRegisterMatchCallAfterBattle::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
+	giveitem ITEM_TRAINER_CREST
 	msgbox Route107_Text_TonyRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_TONY_1
 	release
@@ -38,8 +39,13 @@ Route107_EventScript_Beth::
 	end
 
 Route107_EventScript_Lisa::
-	trainerbattle_double TRAINER_LISA_AND_RAY, Route107_Text_LisaIntro, Route107_Text_LisaDefeated, Route107_Text_LisaNotEnoughPokemon
+	trainerbattle_double TRAINER_LISA_AND_RAY, Route107_Text_LisaIntro, Route107_Text_LisaDefeated, Route107_Text_LisaNotEnoughPokemon, Route107_Loot_LisaDefeated
 	msgbox Route107_Text_LisaPostBattle, MSGBOX_AUTOCLOSE
+	end
+	
+	Route107_Loot_LisaDefeated::
+	giveitem ITEM_TRAINER_CREST
+	release
 	end
 
 Route107_EventScript_Ray::

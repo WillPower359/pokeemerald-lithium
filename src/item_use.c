@@ -47,6 +47,7 @@
 #include "constants/songs.h"
 #include "constants/map_types.h"
 
+
 static void SetUpItemUseCallback(u8);
 static void FieldCB_UseItemOnField(void);
 static void Task_CallItemUseOnFieldCallback(u8);
@@ -822,6 +823,7 @@ void ItemUseOutOfBattle_Medicine(u8 taskId)
     gItemUseCB = ItemUseCB_Medicine;
     SetUpItemUseCallback(taskId);
 }
+
 
 void ItemUseOutOfBattle_AbilityCapsule(u8 taskId)
 {

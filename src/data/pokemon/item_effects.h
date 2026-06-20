@@ -459,3 +459,12 @@ const u8 gItemEffect_TamatoBerry[10] = {
     [6] = ITEM6_SUBTRACT_EV,
     EV_BERRY_FRIENDSHIP_CHANGE,
 };
+
+
+//hook custom item - rage bar
+const u8 gItemEffect_RageBar[10] = {
+    [1] = STAT_ATK | STAT_DEF | STAT_SPEED | STAT_SPATK | STAT_SPDEF,
+    [5] = ITEM5_FRIENDSHIP_ALL,
+    [6] = 1,  // Friendship change low
+    [7] = 1,  // Friendship change mid
+};

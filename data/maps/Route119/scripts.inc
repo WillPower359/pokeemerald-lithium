@@ -316,6 +316,87 @@ Route119_EventScript_RouteSignFortree::
 Route119_EventScript_WeatherInstituteSign::
 	msgbox Route119_Text_WeatherInstitute, MSGBOX_SIGN
 	end
+	
+Route119_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route119_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 3, PalletTown_Mayor
+call Route119_EventScript_Resetcall		
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route119_EventScript_Resetcall:
+cleartrainerflag 0xdf   //Brent
+cleartrainerflag 0xe0   //Donald
+cleartrainerflag 0xe1   //Taylor
+cleartrainerflag 0x26a   //Doug
+cleartrainerflag 0x26b   //Greg
+cleartrainerflag 0x26c   //Kent
+cleartrainerflag 0x228   //Jackson 1
+cleartrainerflag 0x22f   //Catherine 1
+cleartrainerflag 0x18f   //Hugh
+cleartrainerflag 0x190   //Phil
+cleartrainerflag 0x19f   //Yasu
+cleartrainerflag 0x1a0   //Takashi
+cleartrainerflag 0x28b   //Hideo
+cleartrainerflag 0x2b5   //Chris
+cleartrainerflag 0x2f7   //Fabian
+cleartrainerflag 0x2f8   //Dayton
+cleartrainerflag 0x2f9   //Rachel
+return
+
+
+
+Route119_EventScript_Challenging:
+setvar VAR_TEMP_D, 0
+checktrainerflag 0xdf   //Brent
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0xe0   //Donald
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0xe1   //Taylor
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x26a   //Doug
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x26b   //Greg
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x26c   //Kent
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x228   //Jackson 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x22f   //Catherine 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x18f   //Hugh
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x190   //Phil
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x19f   //Yasu
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x1a0   //Takashi
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x28b   //Hideo
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2b5   //Chris
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2f7   //Fabian
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2f8   //Dayton
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2f9   //Rachel
+   call_if FALSE, RouteMod_EventScript_IncrementD
+   goto_if_gt VAR_TEMP_D, 0, PalletTown_EventScript_StillChallengingD
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 9
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route119_EventScript_Brent::
 	trainerbattle_single TRAINER_BRENT, Route119_Text_BrentIntro, Route119_Text_BrentDefeat
@@ -357,6 +438,7 @@ Route119_EventScript_Jackson::
 
 Route119_EventScript_RegisterJackson::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route119_Text_JacksonRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_JACKSON_1
@@ -378,6 +460,7 @@ Route119_EventScript_Catherine::
 
 Route119_EventScript_RegisterCatherine::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route119_Text_CatherineRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_CATHERINE_1

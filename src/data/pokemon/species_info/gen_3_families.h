@@ -16,7 +16,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 62 : 65,
         .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -304,7 +304,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 62 : 65,
         .evYield_SpAttack = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -632,7 +632,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 62 : 65,
         .evYield_Attack = 1,
-        .genderRatio = PERCENT_FEMALE(12.5),
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -1671,6 +1671,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sBeautiflyLevelUpLearnset,
         .teachableLearnset = sBeautiflyTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_DUSTOX})
     },
 
     [SPECIES_CASCOON] =
@@ -1852,6 +1853,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sDustoxLevelUpLearnset,
         .teachableLearnset = sDustoxTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_BEAUTIFLY})
     },
 #endif //P_FAMILY_WURMPLE
 
@@ -2878,6 +2880,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .teachableLearnset = sGardevoirTeachableLearnset,
         .formSpeciesIdTable = sGardevoirFormSpeciesIdTable,
         .formChangeTable = sGardevoirFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_GALLADE})
     },
 
 #if P_MEGA_EVOLUTIONS
@@ -3027,6 +3030,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .teachableLearnset = sGalladeTeachableLearnset,
         .formSpeciesIdTable = sGalladeFormSpeciesIdTable,
         .formChangeTable = sGalladeFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_GARDEVOIR})
     },
 
 #if P_MEGA_EVOLUTIONS
@@ -3799,6 +3803,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sNinjaskLevelUpLearnset,
         .teachableLearnset = sNinjaskTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_SHEDINJA}),
     },
 
     [SPECIES_SHEDINJA] =
@@ -3869,6 +3874,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sShedinjaLevelUpLearnset,
         .teachableLearnset = sShedinjaTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_NINJASK}),
     },
 #endif //P_FAMILY_NINCADA
 
@@ -10537,6 +10543,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .teachableLearnset = sGlalieTeachableLearnset,
         .formSpeciesIdTable = sGlalieFormSpeciesIdTable,
         .formChangeTable = sGlalieFormChangeTable,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_FROSLASS})
     },
 
 #if P_MEGA_EVOLUTIONS
@@ -10676,6 +10683,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sFroslassLevelUpLearnset,
         .teachableLearnset = sFroslassTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_GLALIE})
     },
 #endif //P_GEN_4_CROSS_EVOS
 #endif //P_FAMILY_SNORUNT
@@ -11060,6 +11068,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sHuntailLevelUpLearnset,
         .teachableLearnset = sHuntailTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_GOREBYSS})
     },
 
     [SPECIES_GOREBYSS] =
@@ -11130,6 +11139,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sGorebyssLevelUpLearnset,
         .teachableLearnset = sGorebyssTeachableLearnset,
+		.evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_HUNTAIL})
     },
 #endif //P_FAMILY_CLAMPERL
 

@@ -7687,6 +7687,32 @@ BattleScript_IntimidateInReverse::
 	modifybattlerstatstage BS_TARGET, STAT_ATK, INCREASE, 1, BattleScript_IntimidateLoopIncrement, ANIM_ON
 	call BattleScript_TryIntimidateHoldEffects
 	goto BattleScript_IntimidateLoopIncrement
+	
+		
+BattleScript_EnforcerActivates::
+    copybyte sBATTLER, BS_TARGET
+    setbyte gBattlerTarget, 0
+BattleScript_EnforcerLoop:
+    jumpifbyteequal gBattlerTarget, gBattlerAttacker, BattleScript_EnforcerLoopIncrement
+    jumpiftargetally BattleScript_EnforcerLoopIncrement
+    jumpifabsent BS_TARGET, BattleScript_EnforcerLoopIncrement
+    jumpifstatus2 BS_TARGET, STATUS2_SUBSTITUTE, BattleScript_EnforcerLoopIncrement
+    copybyte sBATTLER, gBattlerAttacker
+    setstatchanger STAT_ATK, 1, TRUE
+    statbuffchange STAT_CHANGE_NOT_PROTECT_AFFECTED | STAT_CHANGE_ALLOW_PTR, BattleScript_EnforcerLoopIncrement
+    setgraphicalstatchangevalues
+    playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+    waitmessage B_WAIT_TIME_LONG
+    setstatchanger STAT_SPATK, 1, TRUE
+    statbuffchange STAT_CHANGE_NOT_PROTECT_AFFECTED | STAT_CHANGE_ALLOW_PTR, BattleScript_EnforcerLoopIncrement
+    setgraphicalstatchangevalues
+    playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+    waitmessage B_WAIT_TIME_LONG
+
+BattleScript_EnforcerLoopIncrement:
+    addbyte gBattlerTarget, 1
+    jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_EnforcerLoop
+    end3
 
 BattleScript_SupersweetSyrupActivates::
  	savetarget

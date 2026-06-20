@@ -13,6 +13,38 @@ Route102_EventScript_RouteSignPetalburg::
 	msgbox Route102_Text_RouteSignPetalburg, MSGBOX_SIGN
 	end
 
+Route102_JynxReset::
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route102_Routescripts_JynxChallenging
+    cleartrainerflag 0x13E  // Calvin 1
+    cleartrainerflag 0x267  // Rick
+    cleartrainerflag 0x25B  // Tiana
+    cleartrainerflag 0x14D  // Allen
+setflag FLAG_TEMP_18
+setvar VAR_TEMP_8, 0
+msgbox PalletTown_JynxKiss, MSGBOX_SIGN
+release
+end
+
+
+Route102_Routescripts_JynxChallenging:
+checktrainerflag 0x13E  // Calvin 1
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0x267  // Rick
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0x25B  // Tiana
+   call_if TRUE, RouteScripts_JynxIncrement
+checktrainerflag 0x14D  // Allen
+   call_if TRUE, RouteScripts_JynxIncrement
+
+goto_if_eq VAR_TEMP_8, 0, Routescripts_JynxNoLove
+copyvar VAR_0x8005, VAR_TEMP_8
+msgbox Routescripts_Text_JinxHand, MSGBOX_SIGN
+clearflag FLAG_TEMP_18
+goto Routescripts_HiddenLoot_Machine
+
 Route102_EventScript_Boy::
 	msgbox Route102_Text_CatchWholeBunchOfPokemon, MSGBOX_NPC
 	end
@@ -29,6 +61,7 @@ Route102_EventScript_Calvin::
 	end
 
 Route102_EventScript_CalvinRegisterMatchCallAfterBattle::
+giveitem ITEM_TRAINER_CREST
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	goto_if_set FLAG_HAS_MATCH_CALL, Route102_EventScript_CalvinRegisterMatchCall
@@ -72,6 +105,8 @@ Route102_EventScript_Allen::
 	trainerbattle_single TRAINER_ALLEN, Route102_Text_AllenIntro, Route102_Text_AllenDefeated
 	msgbox Route102_Text_AllenPostBattle, MSGBOX_AUTOCLOSE
 	end
+	
+
 
 Route102_Text_WatchMeCatchPokemon:
 	.string "WALLY: {PLAYER}…\n"
@@ -107,3 +142,6 @@ Route102_Text_RouteSignOldale:
 Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} PETALBURG CITY$"
+	
+
+

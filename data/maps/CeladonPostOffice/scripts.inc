@@ -1,0 +1,152 @@
+CeladonPostOffice_MapScripts::
+	.byte 0
+
+//Vermilion
+Vermilion_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Vermilion_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Vermilion_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_VERMILION
+	goto_if TRUE, Vermilion_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Vermilion_Eventscripts_International
+		
+Vermilion_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_VERMILION
+	clearflag FLAG_DOMESTIC_CARRYINGKANTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Vermilion_Eventscripts_International
+	
+Vermilion_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_VERMILION
+goto_if TRUE, PostOffice_Eventscripts_PreVermilion
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreVermilion:
+clearflag FLAG_INTERNATIONAL_VERMILION
+goto PostOffice_Eventscripts_Postman
+
+
+//Celadon
+Celadon_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Celadon_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Celadon_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_CELADON
+	goto_if TRUE, Celadon_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Celadon_Eventscripts_International
+		
+Celadon_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_CELADON
+	clearflag FLAG_DOMESTIC_CARRYINGKANTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Celadon_Eventscripts_International
+	
+Celadon_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_CELADON
+goto_if TRUE, PostOffice_Eventscripts_PreCeladon
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreCeladon:
+clearflag FLAG_INTERNATIONAL_CELADON
+goto PostOffice_Eventscripts_Postman
+
+//Saffron
+Saffron_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Saffron_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Saffron_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_SAFFRON
+	goto_if TRUE, Saffron_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Saffron_Eventscripts_International
+		
+Saffron_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_SAFFRON
+	clearflag FLAG_DOMESTIC_CARRYINGKANTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Saffron_Eventscripts_International
+	
+Saffron_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_SAFFRON
+goto_if TRUE, PostOffice_Eventscripts_PreSaffron
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreSaffron:
+clearflag FLAG_INTERNATIONAL_SAFFRON
+goto PostOffice_Eventscripts_Postman
+
+//Cinnabar
+Cinnabar_Eventscripts_Postman::
+lock
+faceplayer
+msgbox PostOffice_Text_Postman, MSGBOX_YESNO
+  compare VAR_RESULT, TRUE
+  goto_if_eq Cinnabar_Eventscripts_PostmanDomestic
+msgbox PostOffice_Text_PostmanDecline, MSGBOX_DEFAULT
+release
+end
+
+Cinnabar_Eventscripts_PostmanDomestic:
+	checkflag FLAG_DOMESTIC_CINNABAR
+	goto_if TRUE, Cinnabar_Eventscripts_HasDomestic
+	msgbox PostOffice_Text_PostmanNoMail1, MSGBOX_DEFAULT
+	goto Cinnabar_Eventscripts_International
+		
+Cinnabar_Eventscripts_HasDomestic:
+addmoney 10000
+	msgbox PostOffice_Text_Postman3, MSGBOX_DEFAULT
+	clearflag FLAG_DOMESTIC_CINNABAR
+	clearflag FLAG_DOMESTIC_CARRYINGKANTO
+call_if_eq VAR_DOMESTIC_POSTAGE, 1, PostOffice_Eventscripts_Domestic1
+call_if_eq VAR_DOMESTIC_POSTAGE, 2, PostOffice_Eventscripts_Domestic2
+	goto Cinnabar_Eventscripts_International
+	
+Cinnabar_Eventscripts_International:
+checkflag FLAG_INTERNATIONAL_CINNABAR
+goto_if TRUE, PostOffice_Eventscripts_PreCinnabar
+msgbox PostOffice_Text_PostmanNoMail2, MSGBOX_DEFAULT
+release
+end
+
+PostOffice_Eventscripts_PreCinnabar:
+clearflag FLAG_INTERNATIONAL_CINNABAR
+goto PostOffice_Eventscripts_Postman
+

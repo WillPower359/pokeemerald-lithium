@@ -801,6 +801,11 @@ static const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
     [FIELD_MOVE_MILK_DRINK]   = MOVE_MILK_DRINK,
     [FIELD_MOVE_SOFT_BOILED]  = MOVE_SOFT_BOILED,
     [FIELD_MOVE_SWEET_SCENT]  = MOVE_SWEET_SCENT,
+	[FIELD_MOVE_RAIN_DANCE] = MOVE_RAIN_DANCE,//weather hook
+[FIELD_MOVE_SUNNY_DAY]  = MOVE_SUNNY_DAY,
+[FIELD_MOVE_SANDSTORM]  = MOVE_SANDSTORM,
+[FIELD_MOVE_HAIL]       = MOVE_HAIL,  //weather hook
+
 #if OW_DEFOG_FIELD_MOVE == TRUE
     [FIELD_MOVE_DEFOG]        = MOVE_DEFOG,
 #endif
@@ -829,6 +834,10 @@ struct
     [FIELD_MOVE_MILK_DRINK]   = {SetUpFieldMove_SoftBoiled,  PARTY_MSG_NOT_ENOUGH_HP},
     [FIELD_MOVE_SOFT_BOILED]  = {SetUpFieldMove_SoftBoiled,  PARTY_MSG_NOT_ENOUGH_HP},
     [FIELD_MOVE_SWEET_SCENT]  = {SetUpFieldMove_SweetScent,  PARTY_MSG_CANT_USE_HERE},
+	[FIELD_MOVE_RAIN_DANCE]  = {SetUpFieldMove_RainDance, PARTY_MSG_CANT_USE_HERE},  //weather hook
+    [FIELD_MOVE_SUNNY_DAY]   = {SetUpFieldMove_SunnyDay, PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_SANDSTORM]   = {SetUpFieldMove_Sandstorm, PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_HAIL]        = {SetUpFieldMove_Hail, PARTY_MSG_CANT_USE_HERE},  //weather hook
 #if OW_DEFOG_FIELD_MOVE == TRUE
     [FIELD_MOVE_DEFOG]        = {SetUpFieldMove_Defog,       PARTY_MSG_CANT_USE_HERE},
 #endif

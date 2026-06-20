@@ -121,13 +121,13 @@
 #define VICTORY_RIBBON       22
 #define ARTIST_RIBBON        23
 #define EFFORT_RIBBON        24
-#define MARINE_RIBBON        25
-#define LAND_RIBBON          26
-#define SKY_RIBBON           27
-#define COUNTRY_RIBBON       28
-#define NATIONAL_RIBBON      29
-#define EARTH_RIBBON         30
-#define WORLD_RIBBON         31
+#define MARINE_RIBBON        25  //Ascension
+#define LAND_RIBBON          26  //class: Defender
+#define SKY_RIBBON           27  //class: Tactician
+#define COUNTRY_RIBBON       28  //class: Champion/Hero
+#define NATIONAL_RIBBON      29  //class: Dancer
+#define EARTH_RIBBON         30  //class: Enforcer
+#define WORLD_RIBBON         31  //class: Warlock
 
 #define FIRST_GIFT_RIBBON MARINE_RIBBON
 #define LAST_GIFT_RIBBON  WORLD_RIBBON
@@ -213,9 +213,9 @@
 #define MAX_PER_STAT_IVS 31
 #define MAX_IV_MASK 31
 #define USE_RANDOM_IVS (MAX_PER_STAT_IVS + 1)
-#define MAX_PER_STAT_EVS ((P_EV_CAP >= GEN_6) ? 252 : 255)
-#define MAX_TOTAL_EVS 510
-#define EV_ITEM_RAISE_LIMIT ((I_VITAMIN_EV_CAP >= GEN_8) ? MAX_PER_STAT_EVS : 100)
+#define MAX_PER_STAT_EVS ((P_EV_CAP >= GEN_6) ? 255 : 255)
+#define MAX_TOTAL_EVS 1530
+#define EV_ITEM_RAISE_LIMIT ((I_VITAMIN_EV_CAP >= GEN_8) ? MAX_PER_STAT_EVS : 200)
 
 // Move category defines.
 #define DAMAGE_CATEGORY_PHYSICAL    0

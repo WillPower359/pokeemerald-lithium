@@ -1,0 +1,63 @@
+{
+  "id": "MAP_DIGLETTS_CAVE_2",
+  "name": "DiglettsCave_2",
+  "layout": "LAYOUT_DIGLETTS_CAVE_2",
+  "music": "MUS_RG_SEVII_ROUTE",
+  "region_map_section": "MAPSEC_DIGLETTS_CAVE",
+  "requires_flash": true,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "x": 30,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Script_RocketBase_Rob",
+      "flag": "FLAG_ROBS_BURGLERY"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 21,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_DIGLETTS_DEPTHS1",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 30,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_DIGLETTS_CAVE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_DIGLETTS_CAVE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 31,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_TRB4",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

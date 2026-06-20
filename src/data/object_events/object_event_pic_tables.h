@@ -410,6 +410,30 @@ static const struct SpriteFrameImage sPicTable_Artist[] = {
     overworld_ascending_frames(gObjectEventPic_Artist, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Oak[] = {
+    overworld_frame(gObjectEventPic_Oak, 2, 4, 0),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 1),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 2),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 3),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 4),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 5),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 6),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 7),
+	overworld_frame(gObjectEventPic_Oak, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_Rocket[] = {
+    overworld_frame(gObjectEventPic_Rocket, 2, 4, 0),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 1),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 2),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 3),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 4),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 5),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 6),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 7),
+	overworld_frame(gObjectEventPic_Rocket, 2, 4, 8),
+};
+
 static const struct SpriteFrameImage sPicTable_MayNormal[] = {
     overworld_ascending_frames(gObjectEventPic_MayNormalRunning, 2, 4),
 };
@@ -1320,6 +1344,7 @@ static const struct SpriteFrameImage sPicTable_SkittyOld[] = {
 static const struct SpriteFrameImage sPicTable_PoochyenaOld[] = {
     overworld_ascending_frames(gObjectEventPic_PoochyenaOld, 4, 4),
 };
+
 
 static const struct SpriteFrameImage sPicTable_LugiaOld[] = {
     overworld_frame(gObjectEventPic_LugiaOld, 4, 4, 0),

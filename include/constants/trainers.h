@@ -108,7 +108,26 @@
 #define TRAINER_PIC_LEAF                  90
 #define TRAINER_PIC_RS_BRENDAN            91
 #define TRAINER_PIC_RS_MAY                92
-#define TRAINER_PIC_COUNT                 93
+#define TRAINER_PIC_OAK                   93
+#define TRAINER_PIC_GARY                  94
+#define TRAINER_PIC_ROCKET_F              95
+#define TRAINER_PIC_ROCKET_M              96
+#define TRAINER_PIC_TEAM_ROCKET           97
+#define TRAINER_PIC_BROCK                 98
+#define TRAINER_PIC_MISTY                 99
+#define TRAINER_PIC_LT_SURGE              100
+#define TRAINER_PIC_ERIKA                 101
+#define TRAINER_PIC_SABRINA               102
+#define TRAINER_PIC_KOGA                  103
+#define TRAINER_PIC_BLAINE                104
+#define TRAINER_PIC_GIOVANNI              105
+#define TRAINER_PIC_AGATHA                106
+#define TRAINER_PIC_BRUNO                 107
+#define TRAINER_PIC_LANCE                 108
+#define TRAINER_PIC_LORELEI               109
+#define TRAINER_PIC_THUG                 110
+#define TRAINER_PIC_SCIENTIST               111
+#define TRAINER_PIC_COUNT                 112
 
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_BRENDAN                0
@@ -351,7 +370,10 @@
 #define TRAINER_CLASS_PIKE_QUEEN     0x3f
 #define TRAINER_CLASS_PYRAMID_KING   0x40
 #define TRAINER_CLASS_RS_PROTAG      0x41
-#define TRAINER_CLASS_COUNT          0x42
+#define TRAINER_CLASS_TEAM_KANTO     0x42
+#define TRAINER_CLASS_TEAM_JOHTO     0x43
+#define TRAINER_CLASS_TEAM_ROCKET    0x44
+#define TRAINER_CLASS_COUNT          0x45
 
 #define TRAINER_ENCOUNTER_MUSIC_MALE         0 // standard male encounter music
 #define TRAINER_ENCOUNTER_MUSIC_FEMALE       1 // standard female encounter music

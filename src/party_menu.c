@@ -76,6 +76,8 @@
 #include "constants/party_menu.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "A File.h"
+#include "script_pokemon_util.h"
 
 enum {
     MENU_SUMMARY,
@@ -146,6 +148,10 @@ enum {
     FIELD_MOVE_MILK_DRINK,
     FIELD_MOVE_SOFT_BOILED,
     FIELD_MOVE_SWEET_SCENT,
+	FIELD_MOVE_RAIN_DANCE,  //weather hook
+    FIELD_MOVE_SUNNY_DAY,
+    FIELD_MOVE_SANDSTORM,
+    FIELD_MOVE_HAIL,        //weather hook
 #if OW_DEFOG_FIELD_MOVE == TRUE
     FIELD_MOVE_DEFOG,
 #endif
@@ -181,10 +187,18 @@ enum {
 
 #define HM_MOVES_END 0xFFFF
 
+//weather hook
+bool8 SetUpFieldMove_RainDance(void);
+bool8 SetUpFieldMove_SunnyDay(void);
+bool8 SetUpFieldMove_Sandstorm(void);
+bool8 SetUpFieldMove_Hail(void);
+//weather hook
+
 static const u16 sHMMoves[] =
 {
     MOVE_CUT, MOVE_FLY, MOVE_SURF, MOVE_STRENGTH, MOVE_FLASH,
-    MOVE_ROCK_SMASH, MOVE_WATERFALL, MOVE_DIVE, HM_MOVES_END
+    MOVE_ROCK_SMASH, MOVE_WATERFALL, MOVE_DIVE, 
+	HM_MOVES_END
 };
 
 enum {
@@ -405,6 +419,9 @@ static void Task_FieldMoveExitAreaYesNo(u8);
 static void Task_HandleFieldMoveExitAreaYesNoInput(u8);
 static void Task_FieldMoveWaitForFade(u8);
 static u16 GetFieldMoveMonSpecies(void);
+static void Task_ShowSweetHeartMessage(u8 taskId);  //heal item hook
+static void Task_ChooseMonForClassRibbon(u8 taskId);  //class system hook
+static void CB2_ReturnClassRibbonSelection(void);  //class system hook
 static void UpdatePartyMonHPBar(u8, struct Pokemon *);
 static void SpriteCB_UpdatePartyMonIcon(struct Sprite *);
 static void SpriteCB_BouncePartyMonIcon(struct Sprite *);
@@ -1597,7 +1614,8 @@ static bool8 DoesSelectedMonKnowHM(u8 *slotPtr)
         while (sHMMoves[j] != HM_MOVES_END)
         {
             if (sHMMoves[j++] == move)
-                return TRUE;
+//                return TRUE;
+return FALSE;  //HM override hook
         }
     }
     return FALSE;
@@ -2860,6 +2878,8 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
         for (i = 0; i < sPartyMenuInternal->numActions; i++)
             sPartyMenuInternal->actions[i] = sPartyMenuActions[action][i];
     }
+	//start weather hook
+//end weather hook - scrapped not needed here.
 }
 
 static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
@@ -4210,6 +4230,28 @@ void CB2_ReturnToPartyMenuFromFlyMap(void)
     InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, TRUE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, CB2_ReturnToFieldWithOpenMenu);
 }
 
+
+//fly special hook
+static void Task_OpenFlyMapAfterFade(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        DestroyTask(taskId);
+        SetMainCallback2(CB2_OpenFlyMap);
+    }
+}
+
+void FieldMoveFly(void)
+{
+    LockPlayerFieldControls(); // pause script engine while fade runs
+    FadeScreen(FADE_TO_BLACK, 0);
+    CreateTask(Task_OpenFlyMapAfterFade, 0);
+}
+
+
+//fly special hook
+
+
 static void FieldCallback_Waterfall(void)
 {
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
@@ -4742,13 +4784,56 @@ void ItemUseCB_BattleChooseMove(u8 taskId, TaskFunc task)
     gTasks[taskId].func = Task_HandleWhichMoveInput;
 }
 
+
 void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
 {
     u16 hp = 0;
     struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
     u16 item = gSpecialVar_ItemId;
+	// IV Item Hook
+	u32 oldStatus = GetMonData(mon, MON_DATA_STATUS);
+switch (item)
+{
+case ITEM_PROTEIN:
+case ITEM_IRON:
+case ITEM_CARBOS:
+case ITEM_CALCIUM:
+case ITEM_ZINC:
+case ITEM_HP_UP:
+if (!CheckBagHasItem(item, 1))
+{
+    PlaySE(SE_SELECT);
+    DisplayPartyMenuMessage(gText_CantUseHere, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gPartyMenuUseExitCallback = FALSE;
+    gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+    return;
+}
+    if (TryApplyIVBoost(mon, item))
+    {
+        PlaySE(SE_USE_ITEM);
+        RemoveBagItem(item, 1);
+        GetMonNickname(mon, gStringVar1);
+        GetMedicineItemEffectMessage(item, oldStatus);  // still works!
+        DisplayPartyMenuMessage(gStringVar4, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gPartyMenuUseExitCallback = TRUE;
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        return;
+    }
+    else
+    {
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gPartyMenuUseExitCallback = FALSE;
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        return;
+    }
+}
+	//IV Hook
     bool8 canHeal, cannotUse;
-    u32 oldStatus = GetMonData(mon, MON_DATA_STATUS);
+//    u32 oldStatus = GetMonData(mon, MON_DATA_STATUS);
 
     if (NotUsingHPEVItemOnShedinja(mon, item) == FALSE)
     {
@@ -4896,6 +4981,7 @@ void Task_AbilityCapsule(u8 taskId)
         break;
     }
 }
+
 
 void ItemUseCB_AbilityCapsule(u8 taskId, TaskFunc task)
 {
@@ -6002,6 +6088,7 @@ void ItemUseCB_DynamaxCandy(u8 taskId, TaskFunc task)
 #define tHadEffect    data[1]
 #define tLastSlotUsed data[2]
 
+
 void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task)
 {
     sPartyMenuInternal->tUsedOnSlot = FALSE;
@@ -6014,7 +6101,17 @@ static void UseSacredAsh(u8 taskId)
 {
     struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
     u16 hp;
-
+// sweet heart hook
+if (gSpecialVar_ItemId == ITEM_SWEET_HEART)
+{
+	ExecuteTableBasedItemEffect(mon, gSpecialVar_ItemId, gPartyMenu.slotId, 0);
+    HealPlayerParty();
+    PlaySE(SE_PC_LOGIN);
+    RemoveBagItem(gSpecialVar_ItemId, 1);
+gTasks[taskId].func = Task_ShowSweetHeartMessage;
+    return;
+}
+// sweet heart hook
     if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
     {
         gTasks[taskId].func = Task_SacredAshLoop;
@@ -6080,6 +6177,14 @@ static void Task_SacredAshDisplayHPRestored(u8 taskId)
     ScheduleBgCopyTilemapToVram(2);
     gTasks[taskId].func = Task_SacredAshLoop;
 }
+//heal item hook
+static void Task_ShowSweetHeartMessage(u8 taskId)
+{
+    DisplayPartyMenuMessage(gText_PartyWasHealed, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+}
+//heal item hook
 
 #undef tUsedOnSlot
 #undef tHadEffect
@@ -7243,6 +7348,251 @@ void ChooseMonForWirelessMinigame(void)
 {
     InitPartyMenu(PARTY_MENU_TYPE_MINIGAME, PARTY_LAYOUT_SINGLE, PARTY_ACTION_MINIGAME, FALSE, PARTY_MSG_CHOOSE_MON_OR_CANCEL, Task_HandleChooseMonInput, CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
+
+
+//class system hook
+#define VAR_RIBBON_ID VAR_0x8000
+#define FIRST_CLASS_RIBBON LAND_RIBBON
+#define LAST_CLASS_RIBBON  WORLD_RIBBON
+
+static const u8 sRibbonMonDataIds[] = {
+    [25] = MON_DATA_MARINE_RIBBON,
+    [26] = MON_DATA_LAND_RIBBON,
+    [27] = MON_DATA_SKY_RIBBON,
+    [28] = MON_DATA_COUNTRY_RIBBON,
+    [29] = MON_DATA_NATIONAL_RIBBON,
+    [30] = MON_DATA_EARTH_RIBBON,
+    [31] = MON_DATA_WORLD_RIBBON,
+};
+
+bool8 HasGiftRibbon(void)
+{
+    u16 ribbon = VarGet(VAR_RIBBON_ID);
+    struct Pokemon *mon = &gPlayerParty[0];
+    if (ribbon >= 25 && ribbon <= 31)
+        gSpecialVar_Result = GetMonData(mon, sRibbonMonDataIds[ribbon], NULL);
+    else
+        gSpecialVar_Result = 0;
+    return FALSE;
+}
+
+bool8 GiveGiftRibbon(void)
+{
+    u16 ribbon = VarGet(VAR_RIBBON_ID);
+    struct Pokemon *mon = &gPlayerParty[0];
+    if (ribbon >= 25 && ribbon <= 31)
+    {
+        u8 val = 1;
+        SetMonData(mon, sRibbonMonDataIds[ribbon], &val);
+    }
+    return FALSE;
+}
+
+bool8 ClearSelectedPartyMonClass(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+
+    if (slot >= PARTY_SIZE)
+        return FALSE;            // cancelled selection
+
+    struct Pokemon *mon = &gPlayerParty[slot];
+
+    u8 zero = 0;
+
+    // Clear ONLY class ribbons: LAND → WORLD (26 → 31)
+    for (u16 r = FIRST_CLASS_RIBBON; r <= LAST_CLASS_RIBBON; r++)
+    {
+        SetMonData(mon, sRibbonMonDataIds[r], &zero);
+    }
+
+    return FALSE;
+}
+
+bool8 SelectedPartyMonIsAscended(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+
+    gSpecialVar_Result = 0;          // assume false
+
+    if (slot >= PARTY_SIZE)
+        return FALSE;                // cancelled selection
+
+    struct Pokemon *mon = &gPlayerParty[slot];
+
+    if (GetMonData(mon, MON_DATA_MARINE_RIBBON, NULL) != 0)
+        gSpecialVar_Result = 1;      // ascended
+
+    return FALSE;
+}
+
+
+bool8 IsSelectedMonLevel100(void)
+{
+    u8 slot = gSpecialVar_0x8004;   // correct slot source
+
+    gSpecialVar_Result = 0;         // default: false
+
+    if (slot >= PARTY_SIZE)
+        return FALSE;               // cancelled selection
+
+    struct Pokemon *mon = &gPlayerParty[slot];
+    u8 level = GetMonData(mon, MON_DATA_LEVEL, NULL);
+
+    if (level >= 100)               // allow >= for safety
+        gSpecialVar_Result = 1;
+
+    return FALSE;                   // specials always return FALSE
+}
+
+bool8 ResetSelectedMonToLevel2(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+    if (slot >= PARTY_SIZE)
+        return FALSE;
+
+    struct Pokemon *mon = &gPlayerParty[slot];
+
+    u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u8 growthRate = gSpeciesInfo[species].growthRate;
+
+    // EXP required to BE level 2
+    u32 newExp = gExperienceTables[growthRate][1];
+
+    SetMonData(mon, MON_DATA_EXP, &newExp);
+    CalculateMonStats(mon);   // level becomes 2 here
+
+    u16 maxHP = GetMonData(mon, MON_DATA_MAX_HP, NULL);
+    SetMonData(mon, MON_DATA_HP, &maxHP);
+
+    return FALSE;
+}
+
+bool8 ClearSelectedPartyMonAscension(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+
+    if (slot >= PARTY_SIZE)
+        return FALSE;
+
+    struct Pokemon *mon = &gPlayerParty[slot];
+
+    u8 zero = 0;
+    SetMonData(mon, MON_DATA_MARINE_RIBBON, &zero);
+
+    return FALSE;
+}
+
+
+bool8 SelectedPartyMonHasClassRibbon(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+    struct Pokemon *mon;
+
+    gSpecialVar_Result = 0;  // assume false
+
+    if (slot >= PARTY_SIZE)
+        return FALSE;        // canceled selection
+
+    mon = &gPlayerParty[slot];
+
+    // Loop ONLY class ribbons: LAND → WORLD (26 → 31)
+    for (u16 r = FIRST_CLASS_RIBBON; r <= LAST_CLASS_RIBBON; r++)
+    {
+        if (GetMonData(mon, sRibbonMonDataIds[r], NULL) != 0)
+        {
+            gSpecialVar_Result = 1;  // found an existing class
+            break;
+        }
+    }
+
+    return FALSE;
+}
+
+bool8 ShowSelectedMonName(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+
+    if (slot >= PARTY_SIZE)
+    {
+        // Safe fallback for cancelled selection
+        StringCopy(gStringVar1, gText_Cancel3);
+        return FALSE;
+    }
+
+    struct Pokemon *mon = &gPlayerParty[slot];
+
+    // Get nickname into gStringVar1
+    GetMonNickname(mon, gStringVar1);
+
+    // Nickname fallback logic:
+    // If first character is EOS, nickname is empty → use species name instead.
+    if (gStringVar1[0] == EOS)
+    {
+        u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+        const u8 *speciesName = GetSpeciesName(species);
+        StringCopy(gStringVar1, speciesName);
+    }
+
+    return FALSE;
+}
+
+
+// Called from script via `special ChooseMonForClassRibbon`
+void ChooseMonForClassRibbon(void)
+{
+    LockPlayerFieldControls();
+    FadeScreen(FADE_TO_BLACK, 0);
+    CreateTask(Task_ChooseMonForClassRibbon, 10);
+}
+
+static void Task_ChooseMonForClassRibbon(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+
+        InitPartyMenu(
+            PARTY_MENU_TYPE_FIELD,
+            PARTY_LAYOUT_SINGLE,
+            PARTY_ACTION_CHOOSE_AND_CLOSE,
+            FALSE,
+            PARTY_MSG_CHOOSE_MON,
+            Task_HandleChooseMonInput,
+            CB2_ReturnClassRibbonSelection);
+
+        DestroyTask(taskId);
+    }
+}
+
+static void CB2_ReturnClassRibbonSelection(void)
+{
+    u8 slot = GetCursorSelectionMonId();
+    if (slot >= PARTY_SIZE)
+        slot = PARTY_NOTHING_CHOSEN;
+
+    gSpecialVar_0x8004 = slot;
+
+    gFieldCallback2 = CB2_FadeFromPartyMenu;
+    SetMainCallback2(CB2_ReturnToField);
+}
+
+
+bool8 GiveSelectedMonClassRibbon(void)
+{
+    u8 slot = gSpecialVar_0x8004;               // which mon was selected
+    struct Pokemon *mon = &gPlayerParty[slot];
+
+    u16 ribbon = VarGet(VAR_RIBBON_ID);         // class ribbon ID (25–31)
+
+    if (ribbon < 25 || ribbon > 31)
+        return FALSE;   // invalid ribbon, do nothing
+
+    u8 val = 1;
+    SetMonData(mon, sRibbonMonDataIds[ribbon], &val);
+
+    return FALSE;       // proper special behavior
+}
+//class system hook
 
 static u8 GetPartyLayoutFromBattleType(void)
 {

@@ -17,6 +17,8 @@ extern const u8 gText_ExpandedPlaceholder_Groudon[];
 extern const u8 gText_ExpandedPlaceholder_Brendan[];
 extern const u8 gText_ExpandedPlaceholder_May[];
 
+extern const u8 gText_IVItemStatRose[];
+
 extern const u8 gText_FromSpace[];
 
 extern const u8 gText_Lv50[];
@@ -97,6 +99,7 @@ extern const u8 gText_QuitTheGame[];
 extern const u8 gText_YouveGot9999Coins[];
 extern const u8 gText_YouveRunOutOfCoins[];
 extern const u8 gText_ReelTimeHelp[];
+extern const u8 gText_NoMoreLeft[];
 
 extern const u8 gText_First[];
 extern const u8 gText_Second[];
@@ -189,6 +192,7 @@ extern const u8 gText_InGameClockUsable[];
 extern const u8 gText_Day[];
 extern const u8 gText_Colon3[];
 extern const u8 gText_Confirm2[];
+extern const u8 gText_Days[];
 extern const u8 gText_PresentTime[];
 extern const u8 gText_PreviousTime[];
 extern const u8 gText_ResetRTCConfirmCancel[];
@@ -300,6 +304,7 @@ extern const u8 gText_DontRemoveCableTurnOff[];
 extern const u8 gText_LinkStandby2[];
 
 // item menu screen text
+extern const u8 gText_PartyWasHealed[];  //hook
 extern const u8 gText_CloseBag[];
 extern const u8 gText_NumberItem_HM[];
 extern const u8 gText_NumberItem_TMBerry[];
@@ -334,6 +339,7 @@ extern const u8 gText_PkmnCantParticipate[];
 extern const u8 gText_PkmnNotHolding[];
 extern const u8 gText_ThrowAwayItem[];
 extern const u8 gText_ItemThrownAway[];
+extern const u8 gText_TeachWhichPokemon2[];  //custom: PART WAYS
 extern const u8 gText_SendMailToPC[];
 extern const u8 gText_MailSentToPC[];
 extern const u8 gText_PCMailboxFull[];
@@ -693,6 +699,7 @@ extern const u8 gText_Switch[];
 extern const u8 gText_RentalPkmn[];
 extern const u8 gText_TypeSlash[];
 extern const u8 gText_HP4[];
+extern const u8 gText_EmptyString8[];  //HEAL
 extern const u8 gText_Attack3[];
 extern const u8 gText_Defense3[];
 extern const u8 gText_SpAtk4[];
@@ -716,6 +723,7 @@ extern const u8 gText_XNatureFatefulEncounter[];
 extern const u8 gText_XNatureProbablyMetAt[];
 extern const u8 gText_XNatureObtainedInTrade[];
 extern const u8 gText_EmptyString5[];
+extern const u8 gText_Events[];
 extern const u8 gText_EggWillTakeALongTime[];
 extern const u8 gText_EggAboutToHatch[];
 extern const u8 gText_EggWillHatchSoon[];
@@ -2057,6 +2065,7 @@ extern const u8 gText_AndImproveTheBardsSong[];
 extern const u8 gText_TheBardsSong2[];
 extern const u8 gText_FindWordsThatDescribeYour[];
 extern const u8 gText_FeelingsRightNow[];
+extern const u8 gText_WithFourPhrases[];
 extern const u8 gText_WhatsHipAndHappening[];
 extern const u8 gText_CombineTwoWordsOrPhrases[];
 extern const u8 gText_AndMakeATrendySaying[];
@@ -2067,6 +2076,7 @@ extern const u8 gText_TheQuizAnswerIs[];
 extern const u8 gText_OutOfTheListedChoices[];
 extern const u8 gText_SelectTheAnswerToTheQuiz[];
 extern const u8 gText_TheAnswerColon[];
+extern const u8 gText_TheQuizColon[];
 extern const u8 gText_AndCreateAQuiz[];
 extern const u8 gText_IsThisQuizOK[];
 extern const u8 gText_PickAWordOrPhraseAnd[];

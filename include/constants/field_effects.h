@@ -134,6 +134,10 @@
 #define FLDEFF_PAL_TAG_UNKNOWN            0x1011
 #define FLDEFF_PAL_TAG_CAVE_DUST          0x1012
 #define FLDEFF_PAL_TAG_FIELD_MOVE_MON     0x8400
+#define FLDEFF_USE_RAIN_DANCE  0x3C  //weather hooks
+#define FLDEFF_USE_SUNNY_DAY   0x3D
+#define FLDEFF_USE_SANDSTORM   0x3E
+#define FLDEFF_USE_HAIL        0x3F //weather hooks
 
 // tile tags, for field effects that may have many copies on screen at once
 #define FLDEFF_TILE_TAG_SHADOW_SMALL        0x1400

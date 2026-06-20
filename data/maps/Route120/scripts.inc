@@ -257,6 +257,76 @@ Route120_EventScript_BridgeKecleon::
 Route120_EventScript_RouteSignFortree::
 	msgbox Route120_Text_RouteSignFortree, MSGBOX_SIGN
 	end
+	
+Route120_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route120_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 10, PalletTown_Mayor
+call Route120_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+
+Route120_EventScript_Resetcall:
+cleartrainerflag 0x195   //Colin
+cleartrainerflag 0x196   //Robert 1
+cleartrainerflag 0x229   //Lorenzo
+cleartrainerflag 0x230   //Jenna
+cleartrainerflag 0xe2   //Jeffrey 1
+cleartrainerflag 0x5f   //Jennifer
+cleartrainerflag 0x2d   //Chip
+cleartrainerflag 0x1b3   //Clarissa
+cleartrainerflag 0x1b4   //Angelica
+cleartrainerflag 0x28c   //Keigo
+cleartrainerflag 0x28d   //Riley
+cleartrainerflag 0x2fa   //Leonel
+cleartrainerflag 0x2fb   //Callie
+return
+
+
+
+Route120_EventScript_Challenging:
+setvar VAR_TEMP_D, 0
+checktrainerflag 0x195   //Colin
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x196   //Robert 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x229   //Lorenzo
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x230   //Jenna
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0xe2   //Jeffrey 1
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x5f   //Jennifer
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2d   //Chip
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x1b3   //Clarissa
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x1b4   //Angelica
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x28c   //Keigo
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x28d   //Riley
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2fa   //Leonel
+   call_if FALSE, RouteMod_EventScript_IncrementD
+checktrainerflag 0x2fb   //Callie
+   call_if FALSE, RouteMod_EventScript_IncrementD
+   goto_if_gt VAR_TEMP_D, 0, PalletTown_EventScript_StillChallengingD
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 7
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route120_EventScript_RouteSign121::
 	msgbox Route120_Text_RouteSign121, MSGBOX_SIGN
@@ -277,6 +347,7 @@ Route120_EventScript_Robert::
 
 Route120_EventScript_RegisterRobert::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route120_Text_RobertRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_ROBERT_1
@@ -308,6 +379,7 @@ Route120_EventScript_Jeffrey::
 
 Route120_EventScript_RegisterJeffrey::
 	special PlayerFaceTrainerAfterBattle
+		giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route120_Text_JeffreyRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_JEFFREY_1

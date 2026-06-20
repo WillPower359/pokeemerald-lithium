@@ -24,8 +24,11 @@
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/weather.h"
+#include "A File.h"
 
 extern const u8 EventScript_SprayWoreOff[];
+extern u8 GetAveragePlayerPartyLevel(void);  //leveled wilds hook
+
 
 #define MAX_ENCOUNTER_RATE 2880
 
@@ -490,6 +493,7 @@ u8 PickWildMonNature(void)
     return Random() % NUM_NATURES;
 }
 
+
 void CreateWildMon(u16 species, u8 level)
 {
     bool32 checkCuteCharm = TRUE;
@@ -523,14 +527,34 @@ void CreateWildMon(u16 species, u8 level)
         CreateMonWithGenderNatureLetter(&gEnemyParty[0], species, level, USE_RANDOM_IVS, gender, PickWildMonNature(), 0);
         return;
     }
+	//shiny hook placeholder
 
-    CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, PickWildMonNature());
+  CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, PickWildMonNature());
 }
 #ifdef BUGFIX
 #define TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildPokemon, type, ability, ptr, count) TryGetAbilityInfluencedWildMonIndex(wildPokemon, type, ability, ptr, count)
 #else
 #define TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildPokemon, type, ability, ptr, count) TryGetAbilityInfluencedWildMonIndex(wildPokemon, type, ability, ptr)
 #endif
+
+//leveled wilds hook
+static u8 ApplyWildLevelMode(u8 level)
+{
+    u32 avg = GetAveragePlayerPartyLevel();
+
+    if (FlagGet(FLAG_WILDS_CASUAL))
+        level = (avg * 85) / 100;
+    else if (FlagGet(FLAG_WILDS_SURVIVAL))
+        level = (avg * 125) / 100;
+
+    if (level < 1)
+        level = 1;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+
+    return level;
+}
+//leveled wilds hook
 
 static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags)
 {
@@ -581,14 +605,38 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum 
     }
 
     level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
+	level = ApplyWildLevelMode(level);								//leveled wilds hook
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
-    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
+//    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
+//    return TRUE;
+//wild randomizer hook
+{
+    u16 species = wildMonInfo->wildPokemon[wildMonIndex].species;
+
+    if (FlagGet(FLAG_WILD_RANDOM4) && pokepool4Count != 0)
+        species = pokepool4[Random() % pokepool4Count];
+    else if (FlagGet(FLAG_WILD_RANDOM5) && pokepool5Count != 0)
+        species = pokepool5[Random() % pokepool5Count];
+    else if (FlagGet(FLAG_WILD_RANDOM6) && pokepool6Count != 0)
+        species = pokepool6[Random() % pokepool6Count];
+    else if (FlagGet(FLAG_WILD_RANDOM7) && pokepool7Count != 0)
+        species = pokepool7[Random() % pokepool7Count];
+    else if (FlagGet(FLAG_WILD_RANDOM8) && pokepool8Count != 0)
+        species = pokepool8[Random() % pokepool8Count];
+    else if (FlagGet(FLAG_WILD_RANDOM9) && pokepool9Count != 0)
+        species = pokepool9[Random() % pokepool9Count];
+
+    CreateWildMon(species, level);
     return TRUE;
 }
+//wild randomizer hook
+}
+
+
 
 static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 rod)
 {

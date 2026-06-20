@@ -48,6 +48,7 @@ void DisplayPartyMenuStdMessage(u32 stringId);
 bool8 FieldCallback_PrepareFadeInFromMenu(void);
 bool8 FieldCallback_PrepareFadeInForTeleport(void);
 void CB2_ReturnToPartyMenuFromFlyMap(void);
+void FieldMoveFly(void); //follower hook
 void LoadHeldItemIcons(void);
 void DrawHeldItemIconsForTrade(u8 *partyCounts, u8 *partySpriteIds, u8 whichParty);
 void LoadPartyMenuAilmentGfx(void);
@@ -86,6 +87,17 @@ void ChooseMonForMoveTutor(void);
 void ChooseMonForWirelessMinigame(void);
 void OpenPartyMenuInBattle(u8 partyAction);
 void ChooseMonForInBattleItem(void);
+void ChooseMonForClassRibbon(void);		//class hook start
+u8 SelectedPartyMonHasClassRibbon(void);	
+bool8 ShowSelectedMonName(void);
+bool8 SelectedPartyMonIsAscended(void);
+bool8 ResetSelectedMonToLevel2(void);
+bool8 HasGiftRibbon(void);
+bool8 GiveGiftRibbon(void);
+bool8 GiveSelectedMonClassRibbon(void);
+bool8 ClearSelectedPartyMonClass(void);
+bool8 ClearSelectedPartyMonAscension(void);
+bool8 IsSelectedMonLevel100(void);			//class hook end
 void BufferBattlePartyCurrentOrder(void);
 void BufferBattlePartyCurrentOrderBySide(u8 battler, u8 flankId);
 void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2);

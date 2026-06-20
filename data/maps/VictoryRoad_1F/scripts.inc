@@ -117,6 +117,80 @@ VictoryRoad_1F_EventScript_Katelynn::
 	trainerbattle_single TRAINER_KATELYNN, VictoryRoad_1F_Text_KatelynnIntro, VictoryRoad_1F_Text_KatelynnDefeat
 	msgbox VictoryRoad_1F_Text_KatelynnPostBattle, MSGBOX_AUTOCLOSE
 	end
+	
+VictoryRoad_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_CHALLENGE_TORCH_VICTORYROAD
+   goto_if TRUE, VictoryRoad_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 26, PalletTown_Mayor
+call VictoryRoad_EventScript_Resetcall		//
+msgbox MayorsHouse_MimesTorch, MSGBOX_DEFAULT
+setflag FLAG_CHALLENGE_TORCH_VICTORYROAD
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+
+VictoryRoad_EventScript_Resetcall:
+cleartrainerflag 0x4f   //Edgar
+cleartrainerflag 0x50   //Albert
+cleartrainerflag 0x60   //Hope
+cleartrainerflag 0x144   //Quincy
+cleartrainerflag 0x145   //Katelynn
+cleartrainerflag 0x62   //Michelle
+cleartrainerflag 0x21c   //Mitchell
+cleartrainerflag 0x222   //Halle
+cleartrainerflag 0x52   //Vito
+cleartrainerflag 0x53   //Owen
+cleartrainerflag 0x63   //Caroline
+cleartrainerflag 0x64   //Julie
+cleartrainerflag 0x26   //Felix
+cleartrainerflag 0x1a1   //Dianne
+return
+
+
+
+VictoryRoad_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x4f   //Edgar
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x50   //Albert
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x60   //Hope
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x144   //Quincy
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x145   //Katelynn
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x62   //Michelle
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x21c   //Mitchell
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x222   //Halle
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x52   //Vito
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x53   //Owen
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x63   //Caroline
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x64   //Julie
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x26   //Felix
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1a1   //Dianne
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 7
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_CHALLENGE_TORCH_VICTORYROAD
+goto GetModifiedRewards
+
 
 VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:
 	.string "WALLY: Hi! {PLAYER}!\p"

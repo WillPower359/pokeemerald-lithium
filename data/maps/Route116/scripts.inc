@@ -114,6 +114,65 @@ Route116_Movement_DevonEmployeeExitEast:
 Route116_EventScript_RouteSignRustboro::
 	msgbox Route116_Text_RouteSignRustboro, MSGBOX_SIGN
 	end
+	
+Route116_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route11_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 15, PalletTown_Mayor
+call Route116_EventScript_Resetcall		//
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route116_EventScript_Resetcall:
+cleartrainerflag 0x142   //Joey
+cleartrainerflag 0x269   //Jose
+cleartrainerflag 0x111   //Jerry 1
+cleartrainerflag 0x277   //Clark
+cleartrainerflag 0x25d   //Janice
+cleartrainerflag 0x118   //Karen 1
+cleartrainerflag 0x2b7   //Sarah
+cleartrainerflag 0x2b6   //Dawson
+cleartrainerflag 0x2f1   //Devan
+cleartrainerflag 0x2f2   //Johnson
+return
+
+
+
+Route116_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x142   //Joey
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x269   //Jose
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x111   //Jerry 1
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x277   //Clark
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x25d   //Janice
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x118   //Karen 1
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2b7   //Sarah
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2b6   //Dawson
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2f1   //Devan
+call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2f2   //Johnson
+call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 5
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
 
 Route116_EventScript_RusturfTunnelSign::
 	msgbox Route116_Text_RusturfTunnelSign, MSGBOX_SIGN
@@ -248,6 +307,7 @@ Route116_EventScript_Jerry::
 	end
 
 Route116_EventScript_TryRegisterJerryAfterBattle::
+giveitem ITEM_TRAINER_CREST
 	goto_if_set FLAG_HAS_MATCH_CALL, Route116_EventScript_RegisterJerryAfterBattle
 	release
 	end
@@ -299,6 +359,7 @@ Route116_EventScript_Karen::
 	end
 
 Route116_EventScript_TryRegisterKarenAfterBattle::
+giveitem ITEM_TRAINER_CREST
 	goto_if_set FLAG_HAS_MATCH_CALL, Route116_EventScript_RegisterKarenAfterBattle
 	release
 	end

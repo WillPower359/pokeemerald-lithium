@@ -30,6 +30,66 @@ Route115_EventScript_RouteSignRustboro::
 Route115_EventScript_MeteorFallsSign::
 	msgbox Route115_Text_MeteorFallsSign, MSGBOX_SIGN
 	end
+	
+Route115_EventScript_RouteMod::	
+lock
+faceplayer
+checkflag FLAG_TEMP_18
+   goto_if TRUE, Route115_EventScript_Challenging
+msgbox PalletTown_Text_Challenge, MSGBOX_YESNO
+goto_if_eq VAR_RESULT, NO, Decline_Dungeon
+call PalletTown_EventScript_StopCheating
+call_if_eq  VAR_CAMPAIGN_HOENN, 14, PalletTown_Mayor
+call Route115_EventScript_Resetcall
+setflag FLAG_TEMP_18
+setvar VAR_EXPEDITION_UTILITY, 1
+goto ViridianForest_EventScript_ReadyRumble		//new
+
+Route115_EventScript_Resetcall:
+cleartrainerflag 0x133   //Timothy 1
+cleartrainerflag 0xb6   //Koichi
+cleartrainerflag 0xb7   //Nob 1
+cleartrainerflag 0x1ab   //Cyndy 1
+cleartrainerflag 0x201   //Hector
+cleartrainerflag 0x2ec   //Kyra
+cleartrainerflag 0x2ed   //Jaiden
+cleartrainerflag 0x2ee   //Alix
+cleartrainerflag 0x2ef   //Helene
+cleartrainerflag 0x2f0   //Marlene
+return
+
+
+
+Route115_EventScript_Challenging:
+setvar VAR_TEMP_1, 0
+checktrainerflag 0x133   //Timothy 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xb6   //Koichi
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0xb7   //Nob 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x1ab   //Cyndy 1
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x201   //Hector
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2ec   //Kyra
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2ed   //Jaiden
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2ee   //Alix
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2ef   //Helene
+   call_if FALSE, RouteMod_EventScript_Increment
+checktrainerflag 0x2f0   //Marlene
+   call_if FALSE, RouteMod_EventScript_Increment
+   goto_if_gt VAR_TEMP_1, 0, PalletTown_EventScript_StillChallenging
+  msgbox PalletTown_Text_ChallengeWon, MSGBOX_DEFAULT
+setvar VAR_TEMP_8, 5
+buffernumberstring STR_VAR_2, VAR_TEMP_8
+msgbox PalletTown_Text_ChallengeRating, MSGBOX_DEFAULT	
+clearflag FLAG_TEMP_18
+goto GetModifiedRewards
+
 
 Route115_EventScript_Timothy::
 	trainerbattle_single TRAINER_TIMOTHY_1, Route115_Text_TimothyIntro, Route115_Text_TimothyDefeat, Route115_EventScript_RegisterTimothy
@@ -41,6 +101,7 @@ Route115_EventScript_Timothy::
 
 Route115_EventScript_RegisterTimothy::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route115_Text_TimothyRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_TIMOTHY_1
@@ -67,6 +128,7 @@ Route115_EventScript_Nob::
 
 Route115_EventScript_RegisterNob::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route115_Text_NobRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_NOB_1
@@ -88,6 +150,7 @@ Route115_EventScript_Cyndy::
 
 Route115_EventScript_RegisterCyndy::
 	special PlayerFaceTrainerAfterBattle
+	giveitem ITEM_TRAINER_CREST
 	waitmovement 0
 	msgbox Route115_Text_CyndyRegister, MSGBOX_DEFAULT
 	register_matchcall TRAINER_CYNDY_1
